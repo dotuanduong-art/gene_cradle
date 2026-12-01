@@ -29,6 +29,10 @@ PR: task 4 #21, task 5 #22.
 
 ## Giai đoạn 2 — Quái
 - [x] Task 6 — `Enemy` (state machine enum: Idle, Patrol, Chase, Windup, Attack, Recover, Stunned, Dead), `Senses` (tầm + tầm nhìn, bỏ qua người chơi đang Đào bùn qua `Hurtbox.Hidden`), choáng theo ngưỡng (không khóa choáng), đẩy lùi, `ContactDamage`, `MeleeAttack`, `FlockAgent` + `FlockMath` (boids, tối đa 40/phòng). Importer đọc mọi dòng Kẻ địch + sheet mới `AI quái`. Làm: implementer (sonnet) theo spec phiên chính. Review: đạt (sửa thêm: rung tại chỗ khi đuổi, khóa choáng). Test: EditMode 93/93, PlayMode 44/44.
+- [x] Task 7 — 10 loài: Marrella, Isoxys (khép vỏ), Bọ ba thùy (cuộn, chỉ pogo lọt), Sứa lược (trôi, phát sáng), Ottoia (phục kích dưới bùn), Hallucigenia (chặn đòn từ trên), Wiwaxia (vảy = giáp, vỡ khi choáng), Leanchoilia (quét xa), Haikouichthys hoang (bầy đuổi cắn), Vauxia (hút). `Health.Blocks`, `BottomCrawler`. Editor script `Gene/Build Enemy Prefabs` dựng sprite PH_ + prefab ở `Enemies/Species/<Loài>/`. Làm: implementer (sonnet); phiên chính sửa 1 lỗi biên dịch, dựng prefab. Review: sửa Vauxia giữ người chơi không thoát được, tầm đòn cận chiến tính cả trục y. Test: EditMode 96/96, PlayMode 56/56. PR #23 (task 6).
+  Còn: Haikouichthys giật DNA (TODO, DNA chưa là vật rơi). Placeholder quái còn trơn (khối màu) — nâng ở giai đoạn 4.
+
+**Giai đoạn 2 xong.**
 
 ## Chỉ đạo thêm của người dùng (2026-12-01)
 - Asset: tự dựng placeholder trước, nhưng phải **đầy đủ** (mỗi thứ game cần đều có hình thay thế, không bỏ trống). Được tìm mẹo trên mạng để dựng màn và UI/UX cho hoàn chỉnh.
@@ -36,9 +40,10 @@ PR: task 4 #21, task 5 #22.
 - Placeholder vẫn theo CLAUDE.md: hình học tạo bằng code, `Art/_Placeholder/PH_*`, màu lấy từ palette vùng.
 
 ## Task tiếp theo
-- Task 7 — 10 loài quái (không gồm boss) + prefab placeholder (Editor script). Nhánh `feature/species`.
+- Giai đoạn 3, task 8 — Boss: Hurdia, Năm Mắt, cặp Amplectobelua, Anomalocaris 3 pha (phiên chính tự làm).
 
 ## Quyết định [AI-chốt, cần xem lại]
+- D47: hành vi 10 loài, Isoxys khép vỏ 1 s, giáp vảy Wiwaxia 3, Vauxia hút 2.
 - D46: khung AI quái, sheet `AI quái` (choáng 1,2 s, đẩy lùi 6, quên mục tiêu 2 s, số bầy).
 - D45: oxy nạp lại 1 giây, vùng tối 0,05, nhìn 1,5 ô (Mắt kép 6), NeverSleep.
 - D44: cột hiệu ứng đặc điểm, sát thương gai 3, `legacy_factor` 0,25, di sản không đổi sát thương cắn.
@@ -46,5 +51,6 @@ PR: task 4 #21, task 5 #22.
 
 ## Vấn đề còn mở
 - Cần chơi thử: trang bị Vỏ khoáng thấy bơi chậm ~15%, đòn 2 chỉ mất 1 ô (chưa có UI, cần menu tiến hóa ở giai đoạn 5).
+- Cần chơi thử: Vauxia hút có thoát được dễ không; bọ ba thùy cuộn ép phải pogo; Ottoia bùn sủi 1 giây có kịp né.
 - Cần chơi thử: độ tối vùng tối (0,05) và vòng sáng 1,5 ô có đủ thấy đường không; nhịp mất máu khi hết oxy.
 - Cần chơi thử: dash qua dòng chảy, Đào bùn trên tilemap thật, đi qua cửa có tường/sàn gần điểm xuất hiện (khi có graybox).

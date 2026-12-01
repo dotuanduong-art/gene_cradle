@@ -13,7 +13,8 @@ namespace Gene.Enemies
         private void FixedUpdate()
         {
             if (!_senses.TryFindPlayer(transform.position, _data.DetectRange, out var player) || !player.TryGetComponent(out Rigidbody2D body)) return;
-            body.MovePosition(Vector2.MoveTowards(body.position, transform.position, _rules.VauxiaPullSpeed * Time.fixedDeltaTime));
+            // Shift the position, not MovePosition: on a dynamic body MovePosition replaces the player's own velocity for the step, so they could never swim free.
+            body.position = Vector2.MoveTowards(body.position, transform.position, _rules.VauxiaPullSpeed * Time.fixedDeltaTime);
         }
     }
 }

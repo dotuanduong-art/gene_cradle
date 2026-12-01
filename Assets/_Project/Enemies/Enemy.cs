@@ -199,7 +199,7 @@ namespace Gene.Enemies
         }
 
         /// <summary>Default: the target is within the reach of the species' MeleeAttack (false without one).</summary>
-        protected virtual bool InAttackRange(Hurtbox target) => _melee && Vector2.Distance(Body.position, target.transform.position) <= _melee.Reach;
+        protected virtual bool InAttackRange(Hurtbox target) => _melee && _melee.InReach((Vector2)target.transform.position - Body.position);
 
         /// <summary>Default: strike with the species' MeleeAttack, if it has one.</summary>
         protected virtual void PerformAttack()

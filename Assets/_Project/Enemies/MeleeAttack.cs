@@ -15,6 +15,10 @@ namespace Gene.Enemies
         /// <summary>How far from the enemy's centre the box reaches sideways.</summary>
         public float Reach => Mathf.Abs(_localCenter.x) + _size.x * 0.5f;
 
+        /// <summary>Would a strike toward a target at this offset (target minus attacker) land? The box mirrors on x, not on y.</summary>
+        public bool InReach(Vector2 offset) =>
+            Mathf.Abs(offset.x) <= Reach && Mathf.Abs(offset.y - _localCenter.y) <= _size.y * 0.5f;
+
         public void Strike(Vector2 toward)
         {
             if (!_enemy) _enemy = GetComponent<Enemy>();

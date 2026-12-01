@@ -244,6 +244,20 @@ namespace Gene.Tests.PlayMode
         }
 
         [UnityTest]
+        public IEnumerator Vauxia_PlayerSwimmingAway_Escapes()
+        {
+            SpawnVauxia(Far + new Vector2(4f, 0f)); // range 5: the player starts 4 inside it
+            var keys = new TestKeys();
+            try
+            {
+                keys.Hold(UnityEngine.InputSystem.Key.A);
+                yield return new WaitForSeconds(2f);
+                Assert.Less(_playerBody.position.x, Far.x - 1f, "swimming beats the pull");
+            }
+            finally { keys.Remove(); }
+        }
+
+        [UnityTest]
         public IEnumerator Vauxia_IgnoresPlayerOutOfRange()
         {
             SpawnVauxia(Far + new Vector2(8f, 0f));
