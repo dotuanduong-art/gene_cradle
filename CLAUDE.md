@@ -126,6 +126,9 @@ Assets/_Project/
   Scenes/     Boot.unity + ChapterN/Room_<Vùng>_<Số>.unity
 Assets/Tests/ EditMode/, PlayMode/
 ```
+- `Docs/Refs/` (ảnh ref AI, ref khoa học, log) nằm **ngoài `Assets/`**, không bao giờ vào build (DECISIONS D50, D51).
+- Placeholder `PH_*` được vẽ bằng code theo ảnh ref đã khóa trong `Docs/Refs/locked/` (bóng đen, palette, viền, tầng sáng, frame), không chỉ hình học trơn (D52).
+- **Không gen ảnh** (ElevenLabs hay công cụ khác, tốn credit thật) khi người chưa yêu cầu; agent không tự chọn ảnh vào `locked/`.
 
 ### Quy tắc kiến trúc
 - Mỗi feature có Assembly Definition riêng. Chỉ phụ thuộc theo một chiều, không có vòng phụ thuộc; giao tiếp ngang hàng qua `EventBus` với sự kiện có kiểu.

@@ -31,7 +31,8 @@ def main():
     values = openpyxl.load_workbook(SRC, data_only=True)
     OUT.mkdir(parents=True, exist_ok=True)
     for old in OUT.glob("*.csv"):  # sheet bị xóa/đổi tên thì CSV cũ không còn sót lại
-        old.unlink()
+        if old.name != "RefMap.csv":  # RefMap.csv viết tay, không nằm trong Balance.xlsx (D52)
+            old.unlink()
 
     errors = []
     for ws in values.worksheets:

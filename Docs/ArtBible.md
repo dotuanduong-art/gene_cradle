@@ -90,7 +90,7 @@ Người chơi phải biết một sinh vật nguy hiểm hay không chỉ bằn
 | Dạng | Kích thước | Đặc điểm hình ảnh |
 | --- | --- | --- |
 | Khối tế bào (mở đầu) | 12×12 | Tròn, trong mờ, nhân ngọc ở giữa |
-| Dây sống (Cambri) | 24×12 | Thân lươn, khối cơ hình chữ V nhìn thấy, vây đuôi |
+| Mẫu Lỗi (Cambri) | 24×12 | Theo D54: mã gen lỗi mang gen Elder Thing, không bắt buộc giống một loài cổ đại. Thon, bơi, hướng về phía trước, mắt luôn thấy, vân ngọc gen Elder Thing; thiết kế chốt theo ảnh ref đã khóa (`Docs/Refs/locked/ch1_hero.png`) |
 | Cá vây thùy (Devon) | 40×16 | Vây dày có xương, đầu dẹt, mắt trên đỉnh đầu |
 | Thú nhỏ (Phấn trắng) | 24×16 | Lông, tai to, mắt lớn phát sáng ban đêm |
 | Vượn người (Băng hà) | 24×40 | Đứng thẳng, lông dày, cầm công cụ |
@@ -157,7 +157,7 @@ AI được dùng để ra bản nháp nhanh, nhưng mọi asset vào game đề
 4. **Vẽ lại trong Aseprite:** chuyển về đúng palette, sửa viền, số tầng sáng, mắt, đường cong.
 5. **Animation:** vẽ keyframe trước, rồi đến frame trung gian. AI chỉ dùng gợi ý tư thế; frame cuối cùng do người vẽ.
 6. **Thử trong game:** đặt vào phòng thật, kiểm tra trên nền tối nhất và sáng nhất của vùng.
-7. **Ghi nguồn:** đánh dấu asset có dùng AI hay không trong bảng theo dõi asset (dùng cho khai báo Steam).
+7. **Ghi nguồn:** đánh dấu asset có dùng AI hay không trong bảng theo dõi asset (dùng cho khai báo Steam), thêm cột "định hướng bằng ảnh AI" (D51).
 
 **Checklist duyệt asset**
 
