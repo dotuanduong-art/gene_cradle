@@ -12,6 +12,7 @@ namespace Gene.Player
         [SerializeField] private SpriteRenderer _sprite;
 
         private PlayerContext _ctx;
+        private float _bouncedAt = float.NegativeInfinity;
         private readonly ILocomotion _locomotion = new SwimLocomotion(); // only Medium.Water exists in chapter 1
 
         public BodyProfile Profile => _profile;
@@ -35,6 +36,17 @@ namespace Gene.Player
             if (MoveInput.x != 0f) _sprite.flipX = MoveInput.x < 0f; // PH_Player faces right
         }
 
-        private void FixedUpdate() => _locomotion.Tick(_ctx, MoveInput, Time.fixedDeltaTime);
+        private void FixedUpdate()
+        {
+            if (Pogo.HoldsVelocity(Time.time - _bouncedAt, _profile.PogoNoDecelTime)) return;
+            _locomotion.Tick(_ctx, MoveInput, Time.fixedDeltaTime);
+        }
+
+        /// <summary>Pogo (T13): Y velocity set to the bounce speed, then held for PogoNoDecelTime.</summary>
+        public void Bounce()
+        {
+            _ctx.Rb.linearVelocity = Pogo.Bounce(_ctx.Rb.linearVelocity, _profile.PogoBounceSpeed);
+            _bouncedAt = Time.time;
+        }
     }
 }
