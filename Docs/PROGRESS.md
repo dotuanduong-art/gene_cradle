@@ -45,7 +45,7 @@ PR: task 4 #21, task 5 #22.
 - Ví dụ người dùng nêu: nền nhiều lớp, mỗi lớp trôi với tốc độ khác nhau khi nhân vật bơi. Art Bible §5 đã chốt 5 lớp: tiền cảnh 1,2 / gameplay 1,0 / trang trí gần 0,8 / nền giữa 0,5 / nền xa 0,2. Làm theo Art Bible (đủ 3 lớp nền người dùng nói, thêm tiền cảnh).
 - Placeholder vẫn theo CLAUDE.md: hình học tạo bằng code, `Art/_Placeholder/PH_*`, màu lấy từ palette vùng.
 
-- [x] Task 8b — cặp Amplectobelua (lao chéo; một con chết thì con kia nhanh ×1,3), Anomalocaris 3 pha (lao/quét càng → bật vùng tối, đánh từ bóng tối/tóm → tắt tối, lao 3 lần mất dấu khi người chơi đào, đuổi xuống vùng thiếu oxy rồi kiệt sức), đấu trường kết thúc chapter phát `ChapterCompleted`. Prefab PH Amplectobelua, Anomalocaris. Làm: phiên chính. Review opus: sửa đòn xen kẽ bị lặp sau choáng, thiếu đường oxy gây lỗi. Test: EditMode 98/98, PlayMode 73/73. PR: (xem bên dưới).
+- [x] Task 8b — cặp Amplectobelua (lao chéo; một con chết thì con kia nhanh ×1,3), Anomalocaris 3 pha (lao/quét càng → bật vùng tối, đánh từ bóng tối/tóm → tắt tối, lao 3 lần mất dấu khi người chơi đào, đuổi xuống vùng thiếu oxy rồi kiệt sức), đấu trường kết thúc chapter phát `ChapterCompleted`. Prefab PH Amplectobelua, Anomalocaris. Làm: phiên chính. Review opus: sửa đòn xen kẽ bị lặp sau choáng, thiếu đường oxy gây lỗi. Test: EditMode 98/98, PlayMode 73/73. PR #28.
 
 **Giai đoạn 3 xong.**
 
