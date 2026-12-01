@@ -29,11 +29,13 @@ namespace Gene.Enemies
 
         protected override IEnumerator Act()
         {
+            var second = _second;
+            _second = !_second; // before the pattern: a stun cuts the pattern short and must not make it repeat
             switch (Phase)
             {
-                case 1: yield return _second ? Claw(Attack("anomalocaris_claw_sweep")) : ChargeAcross(Attack("anomalocaris_charge")); break;
+                case 1: yield return second ? Claw(Attack("anomalocaris_claw_sweep")) : ChargeAcross(Attack("anomalocaris_charge")); break;
                 case 2:
-                    if (_second) yield return Claw(Attack("anomalocaris_dark_strike"));
+                    if (second) yield return Claw(Attack("anomalocaris_dark_strike"));
                     else
                     {
                         var grab = Attack("anomalocaris_grab");
@@ -42,9 +44,8 @@ namespace Gene.Enemies
                         yield return Grab(grab, _grabCenter, _grabSize, _mouth);
                     }
                     break;
-                default: yield return _second ? OxygenChase() : TripleCharge(); break;
+                default: yield return second ? OxygenChase() : TripleCharge(); break;
             }
-            _second = !_second;
         }
 
         private IEnumerator ChargeAcross(BossAttack attack)
@@ -83,7 +84,7 @@ namespace Gene.Enemies
                     Body.linearVelocity = ToTarget.normalized * Data.Speed;
                 }
                 yield return new WaitForFixedUpdate();
-                if (Body.position.y >= _hypoxiaLine.position.y) above += Time.fixedDeltaTime;
+                if (!_hypoxiaLine || Body.position.y >= _hypoxiaLine.position.y) above += Time.fixedDeltaTime;
                 else if ((below += Time.fixedDeltaTime) >= limit)
                 {
                     Stun(Rules.StunTime); // exhausted; restarts the loop, ending this coroutine

@@ -138,6 +138,25 @@ namespace Gene.Tests.PlayMode
         }
 
         [UnityTest]
+        public IEnumerator Anomalocaris_AfterTheChaseEndsInAStun_TheNextPatternIsTheTripleCharge()
+        {
+            const float speed = 4f;
+            _bossRules = Make<BossRules>(("_chargeSpeedFactor", 2.5f), ("_grabHoldTime", 0.6f), ("_grabEscapePresses", 3),
+                ("_anomalocarisOxygenTime", 0.5f));
+            var line = NewObject("Line").transform;
+            line.position = Far + new Vector2(0f, 50f);
+            var boss = SpawnAnomalocaris(Data(health: 100, speed: speed, recovery: 0.2f), Far + new Vector2(-12f, 0f), null, line, secondPattern: true);
+            boss.GetComponent<Health>().TakeDamage(new DamageInfo(70, Vector2.right));
+            boss.Engage(PlayerHurtbox);
+
+            yield return new WaitForSeconds(0.7f);
+            Assert.IsTrue(boss.IsStunned, "the chase ended in exhaustion");
+            var max = new List<float>();
+            yield return SampleMaxSpeed(boss.GetComponent<Rigidbody2D>(), _rules.StunTime + 0.5f, max);
+            Assert.AreEqual(speed * _bossRules.ChargeSpeedFactor, max[0], 0.05f, "charged, not chased again");
+        }
+
+        [UnityTest]
         public IEnumerator Arena_ThatEndsTheChapter_RaisesChapterCompletedOnTheWin()
         {
             var boss = SpawnAnomalocaris(Data(health: 10), Far + new Vector2(-8f, 6f), null, NewObject("Line").transform);
