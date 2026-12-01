@@ -12,7 +12,7 @@ Sổ quyết định. Mỗi dòng: ngày, quyết định, lý do. Quyết đị
 | --- | --- | --- | --- | --- |
 | D01 | Thứ tự ưu tiên tài liệu | Balance > LDD > Art Bible > TDD > GDD | Tài liệu chi tiết hơn và gần code hơn thì thắng | CLAUDE.md |
 | D02 | Kế hoạch M0 | Duyệt 3 thay đổi: thêm T4 khung asmdef; kéo importer cân bằng lên trước locomotion; cài Editor là việc của người | Xem `PLAN_M0.md` | PLAN_M0.md |
-| D03 | Phiên bản Unity | Khóa `6000.3.4f1`. Không bao giờ mở project bằng bản 6.6 | Máy có cả 6.3 và 6.6; mở nhầm sẽ nâng cấp project không quay lại được | CLAUDE.md |
+| D03 | Phiên bản Unity | **Đã thay thế bởi D36.** Khóa `6000.3.4f1`. Không bao giờ mở project bằng bản 6.6 | Máy có cả 6.3 và 6.6; mở nhầm sẽ nâng cấp project không quay lại được | CLAUDE.md |
 | D04 | Phụ thuộc assembly | `Core` ← `Combat`, `Evolution` ← `Player`. Chỉ phụ thuộc một chiều, không vòng; giao tiếp ngang hàng qua EventBus | Mã mẫu TDD cần `Player` dùng `AbilityData` và `Health` | CLAUDE.md, TDD |
 | D05 | Vị trí BodyProfile | Class ở `Player/`, asset ở `Data/` | Dạng cơ thể là dữ liệu của nhân vật | TDD |
 | D06 | Nguồn số cân bằng | `tools/xlsx_to_csv.py` (openpyxl, chạy ngoài Unity) xuất mỗi sheet của `Balance.xlsx` thành `Docs/Balance/<sheet>.csv`, lấy giá trị đã tính. Mỗi sheet dữ liệu có cột `Id` ASCII làm khóa. Importer trong Unity chỉ đọc CSV | Người chỉnh trong bảng tính; Unity không phải đọc xlsx | CLAUDE.md, TDD, Balance.xlsx |
@@ -50,3 +50,9 @@ Sổ quyết định. Mỗi dòng: ngày, quyết định, lý do. Quyết đị
 | D33 | Báo trước đòn của elite | Elite dùng cùng mốc với mini-boss: 0,4 giây (bổ sung D15) | D15 chưa nói elite | ArtBible |
 | D34 | Pogo | Vận tốc nảy 10 unit/s (thay số 8 ở D08). Không áp giảm tốc bơi trong 0,1 giây đầu sau khi nảy (`pogo_no_decel_time`) | Với 8 unit/s và giảm tốc 30 unit/s² pogo chỉ lên được khoảng 1 ô | Balance, TDD |
 | D35 | Phụ thuộc Python | `tools/requirements.txt` ghi openpyxl cho `tools/xlsx_to_csv.py` | Cài lại được trên máy khác | tools/ |
+
+## 2026-12-01 — Đổi phiên bản Unity
+
+| # | Chủ đề | Quyết định | Lý do | File sửa |
+| --- | --- | --- | --- | --- |
+| D36 | Phiên bản Unity (thay D03) | Khóa `6000.6.8f1` (Unity 6.6, bản Update). Không mở project bằng bản khác và không tự nâng cấp. Khi bản LTS kế tiếp ra thì nâng cấp lên một lần (quyết định riêng) và khóa luôn từ đó | Máy chỉ dùng bản 6000.6.8f1; Unity khuyên dùng bản Update cho dự án mới. Đánh đổi: bản Update có thời gian hỗ trợ ngắn hơn LTS | CLAUDE.md, TDD, PLAN_M0 |
