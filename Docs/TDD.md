@@ -4,11 +4,11 @@ Dec 1, 2026 · @(͡• ͜ʖ ͡•) dw
 
 ## 1. Tổng quan kỹ thuật
 
-Dùng Unity 6.3 LTS với URP 2D, khóa phiên bản suốt dự án. Unity 6.3 LTS được hỗ trợ đến tháng 12/2027, đủ cho lộ trình 24 tháng; Unity 6.0 LTS hết hỗ trợ tháng 10/2026 nên không dùng. Kiến trúc ưu tiên đơn giản, hướng dữ liệu (data-driven), để cả người lẫn AI đọc và sửa được dễ dàng. ([nguồn](https://unity.com/releases/unity-6-releases))
+Dùng Unity 6.6 (bản Update `6000.6.8f1`) với URP 2D, khóa phiên bản (DECISIONS D36). Unity khuyên dùng bản Update cho dự án mới; đánh đổi là thời gian hỗ trợ ngắn hơn LTS, nên khi bản LTS kế tiếp ra thì nâng cấp lên một lần và khóa luôn từ đó. Kiến trúc ưu tiên đơn giản, hướng dữ liệu (data-driven), để cả người lẫn AI đọc và sửa được dễ dàng. ([nguồn](https://unity.com/releases/unity-6-releases))
 
 | Mục | Lựa chọn |
 | --- | --- |
-| Engine | Unity 6.3 LTS, khóa bản `6000.3.4f1` (không mở bằng 6.6) |
+| Engine | Unity 6.6, khóa bản `6000.6.8f1` (không mở bằng bản khác, không tự nâng cấp) |
 | Render pipeline | URP với 2D Renderer (ánh sáng 2D, shader graph) |
 | Ngôn ngữ | C# |
 | Nền tảng | Windows, macOS, Linux/Steam Deck; Switch sau |
@@ -378,7 +378,7 @@ Mỗi vòng 2 tuần kết thúc bằng một bản build chơi được; phản
 ```markdown
 # Gene Cradle – quy tắc cho AI agent
 - Đọc Docs/TDD.md và Docs/GDD.md trước khi sửa code.
-- Unity 6.3 LTS, URP 2D, C#. PPU = 16, độ phân giải nội bộ 640x360.
+- Unity 6.6 (`6000.6.8f1`), URP 2D, C#. PPU = 16, độ phân giải nội bộ 640x360.
 - Code đặt trong Assets/_Project/<Feature>/, mỗi feature có asmdef riêng.
 - Không viết cứng số cân bằng: dùng ScriptableObject trong Data/.
 - Các hệ thống giao tiếp qua EventBus, không gọi thẳng nhau.
