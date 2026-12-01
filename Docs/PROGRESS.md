@@ -52,6 +52,12 @@ PR: task 4 #21, task 5 #22.
 ## Giai đoạn 4
 - [x] 4a — nền parallax 5 lớp (Art Bible §5), PNG placeholder theo palette từng vùng, prefab `PH_Background_<vùng>`. Làm: implementer (sonnet); phiên chính sửa 1 lỗi biên dịch test. Review sonnet: sửa mốc camera khi chuyển phòng. PR #29.
 - [x] 4b — thành phần sự kiện: rương DNA, đền năng lực, cửa tắt, thảm sập, bùn H2S, lở bùn, bóng Anomalocaris, bàn/cửa ánh sáng; 4 dòng balance; `Gene/Build World Prefabs`. Làm: implementer (sonnet); phiên chính sửa fixture importer. Review sonnet: đạt. Test: EditMode 101/101, PlayMode 81/81. PR #30.
+- [ ] 4c — graybox chương 1 (đặc tả: spec_graybox.md trong scratchpad phiên trước; bản sao nội dung nằm trong commit message không có, đọc `Editor/Graybox/RoomDef.cs`). Nhánh `feature/graybox` (đã push): builder + định dạng RoomDef + 6 phòng V1 + test dữ liệu. Đã kiểm trong Editor: biên dịch sạch, EditMode 108/108, `Gene/Build Chapter 1 Graybox` dựng 6 phòng, chỉ 2 cửa hỏng (sang V2 chưa có). Còn: V2+V3 (`feature/graybox-v23`) và V4+V5 (`feature/graybox-v45`) chưa viết (dừng vì hết hạn mức); cảnh báo "Full Rect" do sprite PH_Tile dùng Tiled; gán Map_Ch1 vào RoomService ở Boot; review, PR.
+
+## Giai đoạn 5 (đang làm)
+- Nhánh `feature/ui-foundation` (đã push): package Localization 1.5.14 (kéo theo Addressables), locale vi/en, bảng chuỗi "UI" rỗng; EditorBuildSettings thêm 2 config object của Localization/Addressables.
+- Nhánh `feature/ui-core` (đã push, CHƯA biên dịch): UI-1 dở dang — GamePause, hitstop tôn trọng pause, action map UI, peek/end session, đếm số lần chết. Còn: Loc + importer CSV, UIRouter, UIBuilder, màn Tiêu đề/Chọn khe/Tạm dừng/Kết thúc chapter, test. Sau đó UI-2 HUD, UI-3 Bản đồ/Bách khoa/Menu tiến hóa, UI-4 Cài đặt chạy song song.
+- AI-chốt cần ghi DECISIONS (D56): phím Tương tác = F / tay cầm B (GDD 4.1 không có); font tạm là font mặc định UI Toolkit, cần chọn font pixel có đủ dấu tiếng Việt.
 
 ## Task tiếp theo
 - Giai đoạn 4 — graybox V1–V5: nền parallax 5 lớp, thành phần sự kiện (rương DNA, đền năng lực, lối tắt, thảm sập, H2S, lở bùn, bóng Anomalocaris, câu đố ánh sáng), rồi dựng phòng bằng Editor script.
