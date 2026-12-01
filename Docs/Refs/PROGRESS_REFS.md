@@ -41,9 +41,9 @@ Flow ElevenLabs: `us1FKxy3ttyLg14aGcVo` ("GeneCradle ch1 batch1"). Model: gpt-im
 | 4 | `explore/batch1/04_terrain_v1.png` | 190 | xong (nền trong suốt, có chữ) |
 | 5 | `explore/batch1/05_bg_layers_v1.png` | 190 | xong |
 | 6 | `explore/batch1/06_props_ch1.png` | 190 | xong (có chữ) |
-| 7 | sheet quái nhóm 1 | ~433 (ước tính, có ảnh đầu vào) | **chờ người tải `explore/batch1/input_sci_group1.png` lên picker** |
+| 7 | `explore/batch1/07_creatures_g1.png` | 433 | xong (ảnh đầu vào: `input_sci_group1.png` người tải lên) |
 
-Đã tiêu: 1.140 credit. Contact sheet: `review/batch1_contact.png`. Nhận xét từng ảnh: `log.csv`.
+Đã tiêu: 1.573 credit (còn ~4.936). **CỬA 1: đang chờ người chọn.** Contact sheet: `review/batch1_contact.png`. Nhận xét từng ảnh: `log.csv`.
 
 **Đo được:** ô "24×12" trong ảnh nhân vật thật ra ~60×30 px; thu nhỏ thật xuống 24×12 thì cả 3 hướng thành khối màu, chỉ A còn thấy mắt.
 
