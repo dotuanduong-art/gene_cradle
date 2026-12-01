@@ -8,6 +8,8 @@ namespace Gene.Player
     [RequireComponent(typeof(PlayerController))]
     public sealed class BiteAttack : MonoBehaviour
     {
+        private const string BounceableTag = "Bounceable";
+
         [SerializeField] private InputActionReference _bite;
         [SerializeField] private Hitbox _hitbox;
         [SerializeField] private SpriteRenderer _visual;
@@ -42,7 +44,16 @@ namespace Gene.Player
             // A range×range box just outside the body edge, on the bite side.
             var halfBody = Vector2.Scale(_body.size * 0.5f, new Vector2(Mathf.Abs(direction.x), Mathf.Abs(direction.y)));
             var center = _body.offset + direction * (halfBody.magnitude + p.BiteRange * 0.5f);
-            _hitbox.Strike(center, Vector2.one * p.BiteRange, new DamageInfo(p.BiteDamage, direction));
+            var down = direction == Vector2.down;
+            var touched = _hitbox.Strike(center, Vector2.one * p.BiteRange, new DamageInfo(down ? p.PogoDamage : p.BiteDamage, direction));
+
+            if (down)
+                foreach (var c in touched)
+                    if (c.CompareTag(BounceableTag) || c.TryGetComponent<Hurtbox>(out _))
+                    {
+                        _controller.Bounce();
+                        break;
+                    }
             return true;
         }
     }

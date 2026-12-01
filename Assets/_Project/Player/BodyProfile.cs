@@ -16,6 +16,9 @@ namespace Gene.Player
         [SerializeField] private float _biteRange;
         [SerializeField] private float _hurtInvulnTime;
         [SerializeField] private float _knockbackSpeed;
+        [SerializeField] private int _pogoDamage;
+        [SerializeField] private float _pogoBounceSpeed;
+        [SerializeField] private float _pogoNoDecelTime;
 
         public Medium Medium => _medium;
         /// <summary>unit/s</summary>
@@ -36,5 +39,11 @@ namespace Gene.Player
         public float HurtInvulnTime => _hurtInvulnTime;
         /// <summary>unit/s the player is pushed away when hit.</summary>
         public float KnockbackSpeed => _knockbackSpeed;
+        /// <summary>Damage scale; replaces bite damage on a down-bite.</summary>
+        public int PogoDamage => _pogoDamage;
+        /// <summary>unit/s, set as Y velocity on a pogo (D34).</summary>
+        public float PogoBounceSpeed => _pogoBounceSpeed;
+        /// <summary>Seconds after a pogo with no swim slowdown (D34).</summary>
+        public float PogoNoDecelTime => _pogoNoDecelTime;
     }
 }

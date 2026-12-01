@@ -22,3 +22,6 @@ MonoBehaviour:
   _biteRange: 1.2
   _hurtInvulnTime: 1
   _knockbackSpeed: 6
+  _pogoDamage: 5
+  _pogoBounceSpeed: 10
+  _pogoNoDecelTime: 0.1

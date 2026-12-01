@@ -29,6 +29,9 @@ namespace Gene.Tests.EditMode
             "Bất tử sau khi trúng đòn,1,hurt_invuln_time\n" +
             "Lực đẩy lùi khi bị đánh,6,knockback_speed\n" +
             "Hitstop khi trúng đòn,3,hitstop_frames\n" +
+            "Sát thương pogo,5,pogo_damage\n" +
+            "Vận tốc nảy pogo,10,pogo_bounce_speed\n" +
+            "Thời gian không giảm tốc sau pogo,0.1,pogo_no_decel_time\n" +
             "\"Sát thương môi trường (gai, bùn độc)\",1,env_damage\n";
 
         private const string EnemyCsv =
@@ -80,6 +83,9 @@ namespace Gene.Tests.EditMode
             Assert.AreEqual(1.2f, body.BiteRange);
             Assert.AreEqual(1f, body.HurtInvulnTime);
             Assert.AreEqual(6f, body.KnockbackSpeed);
+            Assert.AreEqual(5, body.PogoDamage);
+            Assert.AreEqual(10f, body.PogoBounceSpeed);
+            Assert.AreEqual(0.1f, body.PogoNoDecelTime);
 
             var rules = Load<CombatRules>("Combat/CombatRules.asset");
             Assert.AreEqual(1, rules.EnvDamage);
