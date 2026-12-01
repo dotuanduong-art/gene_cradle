@@ -2,6 +2,8 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using Gene.Combat;
+using Gene.Enemies;
 using Gene.Evolution;
 using Gene.Player;
 using UnityEditor;
@@ -9,11 +11,14 @@ using UnityEngine;
 
 namespace Gene.Editor
 {
-    /// <summary>Writes Docs/Balance/*.csv into ScriptableObject assets (T7). M0 reads Người chơi and Năng lực only.</summary>
+    /// <summary>Writes Docs/Balance/*.csv into ScriptableObject assets (T7). M0 reads Người chơi, Năng lực and the Kẻ địch rows in ImportedEnemies.</summary>
     public static class BalanceImporter
     {
         private const string PlayerSheet = "Người chơi";
         private const string AbilitySheet = "Năng lực";
+        private const string EnemySheet = "Kẻ địch";
+        // Only enemies that exist in the game yet; M1 adds species here.
+        private static readonly string[] ImportedEnemies = { "dummy" };
         private const string Value = "Giá trị";
 
         [MenuItem("Gene/Import Balance")]
@@ -35,11 +40,19 @@ namespace Gene.Editor
         {
             var player = Load(csvDir, PlayerSheet);
             var abilities = Load(csvDir, AbilitySheet);
+            var enemies = Load(csvDir, EnemySheet);
 
             var health = player.GetInt("start_health", Value);
             var speed = player.GetFloat("swim_speed", Value);
             var acceleration = player.GetFloat("swim_acceleration", Value);
             var deceleration = player.GetFloat("swim_deceleration", Value);
+            var biteDamage = player.GetInt("bite_damage", Value);
+            var biteCooldown = player.GetFloat("bite_cooldown", Value);
+            var biteRange = player.GetFloat("bite_range", Value);
+            var invuln = player.GetFloat("hurt_invuln_time", Value);
+            var knockback = player.GetFloat("knockback_speed", Value);
+            var envDamage = player.GetInt("env_damage", Value);
+            var enemyRows = ImportedEnemies.Select(id => (id, health: enemies.GetInt(id, "Máu"))).ToList();
             var abilityRows = abilities.Ids.Select(id => (id,
                 power: abilities.GetFloat(id, "Công suất"),
                 duration: abilities.GetFloat(id, "Thời lượng (giây)"),
@@ -53,7 +66,13 @@ namespace Gene.Editor
                 throw new KeyNotFoundException($"{AbilitySheet}.csv: Id '{orphan}' not found (needed by {existing[orphan]}).");
 
             WriteAsset<BodyProfile>(EnsureFolder(dataDir + "/Player") + "/Body_Ch1Start.asset",
-                ("_baseHealth", health), ("_maxSpeed", speed), ("_acceleration", acceleration), ("_deceleration", deceleration));
+                ("_baseHealth", health), ("_maxSpeed", speed), ("_acceleration", acceleration), ("_deceleration", deceleration),
+                ("_biteDamage", biteDamage), ("_biteCooldown", biteCooldown), ("_biteRange", biteRange),
+                ("_hurtInvulnTime", invuln), ("_knockbackSpeed", knockback));
+            WriteAsset<CombatRules>(EnsureFolder(dataDir + "/Combat") + "/CombatRules.asset", ("_envDamage", envDamage));
+            foreach (var row in enemyRows)
+                WriteAsset<EnemyData>($"{EnsureFolder(dataDir + "/Enemies")}/Enemy_{Pascal(row.id)}.asset",
+                    ("_id", row.id), ("_maxHealth", row.health));
 
             foreach (var row in abilityRows)
             {

@@ -1,9 +1,10 @@
+using Gene.Combat;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 namespace Gene.Player
 {
-    [RequireComponent(typeof(Rigidbody2D))]
+    [RequireComponent(typeof(Rigidbody2D), typeof(Health))]
     public sealed class PlayerController : MonoBehaviour
     {
         [SerializeField] private BodyProfile _profile;
@@ -17,8 +18,14 @@ namespace Gene.Player
         public Vector2 Velocity => _ctx?.Rb.linearVelocity ?? Vector2.zero;
         /// <summary>Move value after the Input System's stick deadzone.</summary>
         public Vector2 MoveInput { get; private set; }
+        /// <summary>+1 right, -1 left.</summary>
+        public int Facing => _sprite.flipX ? -1 : 1;
 
-        private void Awake() => _ctx = new PlayerContext(_profile, GetComponent<Rigidbody2D>());
+        private void Awake()
+        {
+            _ctx = new PlayerContext(_profile, GetComponent<Rigidbody2D>());
+            GetComponent<Health>().Init(_profile.BaseHealth, _profile.HurtInvulnTime, _profile.KnockbackSpeed);
+        }
         private void OnEnable() => _move.action.Enable();
         private void OnDisable() => _move.action.Disable();
 

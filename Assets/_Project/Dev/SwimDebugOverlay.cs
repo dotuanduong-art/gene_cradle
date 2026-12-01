@@ -1,3 +1,4 @@
+using Gene.Combat;
 using Gene.Player;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -22,10 +23,13 @@ namespace Gene.Dev
             if (!_visible || !_player) return;
             var p = _player.Profile;
             var v = _player.Velocity;
-            GUI.Label(new Rect(8, 8, 420, 90),
+            var hp = _player.GetComponent<Health>().Model;
+            var invuln = Mathf.Max(0f, hp.InvulnerableUntil - Time.time);
+            GUI.Label(new Rect(8, 8, 420, 110),
                 $"velocity {v.x:F2}, {v.y:F2}  |{v.magnitude:F2}| u/s\n" +
                 $"input    {_player.MoveInput.x:F2}, {_player.MoveInput.y:F2}\n" +
-                $"maxSpeed {p.MaxSpeed}  accel {p.Acceleration}  decel {p.Deceleration}  (F1)");
+                $"maxSpeed {p.MaxSpeed}  accel {p.Acceleration}  decel {p.Deceleration}\n" +
+                $"health   {hp.Current}/{hp.Max}{(hp.IsDead ? "  DEAD" : invuln > 0f ? $"  invulnerable {invuln:F2}s" : "")}  (F1)");
         }
     }
 }
