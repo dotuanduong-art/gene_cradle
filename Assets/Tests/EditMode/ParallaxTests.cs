@@ -1,6 +1,7 @@
 using Gene.World;
 using NUnit.Framework;
 using UnityEngine;
+using UnityEngine.TestTools.Utils;
 
 namespace Gene.Tests.EditMode
 {
