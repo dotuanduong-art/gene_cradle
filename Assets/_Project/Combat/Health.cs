@@ -1,0 +1,37 @@
+using Gene.Core;
+using UnityEngine;
+
+namespace Gene.Combat
+{
+    /// <summary>Thin wrapper over <see cref="HealthModel"/>: knockback and Damaged/Died events. The owner calls Init with its data.</summary>
+    public sealed class Health : MonoBehaviour
+    {
+        private Rigidbody2D _body;
+        private float _knockbackSpeed;
+
+        public HealthModel Model { get; private set; }
+        public int Current => Model.Current;
+        public int Max => Model.Max;
+        public bool IsDead => Model.IsDead;
+
+        public void Init(int max, float invulnTime, float knockbackSpeed)
+        {
+            Model = new HealthModel(max, invulnTime);
+            _knockbackSpeed = knockbackSpeed;
+            TryGetComponent(out _body);
+        }
+
+        public void TakeDamage(DamageInfo info)
+        {
+            var result = Model.TakeDamage(info.Amount, Time.time);
+            if (result == HitResult.Ignored) return;
+
+            if (_body && _knockbackSpeed > 0f && _body.bodyType == RigidbodyType2D.Dynamic)
+                _body.linearVelocity = info.Direction.normalized * _knockbackSpeed;
+
+            var bus = Services.Get<EventBus>();
+            bus.Raise(new Damaged(this, info));
+            if (result == HitResult.Killed) bus.Raise(new Died(this));
+        }
+    }
+}

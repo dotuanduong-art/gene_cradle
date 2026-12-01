@@ -1,7 +1,7 @@
 {
     "name": "Gene.Tests.EditMode",
     "rootNamespace": "",
-    "references": ["UnityEngine.TestRunner", "UnityEditor.TestRunner", "Gene.Core", "Unity.RenderPipelines.Universal.2D.Runtime", "Unity.Cinemachine", "Gene.Player", "Gene.Evolution", "Gene.Editor", "Unity.InputSystem"],
+    "references": ["UnityEngine.TestRunner", "UnityEditor.TestRunner", "Gene.Core", "Unity.RenderPipelines.Universal.2D.Runtime", "Unity.Cinemachine", "Gene.Player", "Gene.Evolution", "Gene.Editor", "Unity.InputSystem", "Gene.Combat", "Gene.Enemies"],
     "includePlatforms": ["Editor"],
     "excludePlatforms": [],
     "allowUnsafeCode": false,

@@ -17,3 +17,8 @@ MonoBehaviour:
   _acceleration: 40
   _deceleration: 30
   _baseHealth: 5
+  _biteDamage: 5
+  _biteCooldown: 0.35
+  _biteRange: 1.2
+  _hurtInvulnTime: 1
+  _knockbackSpeed: 6

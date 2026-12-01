@@ -1,7 +1,7 @@
 {
     "name": "Gene.Editor",
     "rootNamespace": "",
-    "references": ["Gene.Core", "Gene.Player", "Gene.Evolution"],
+    "references": ["Gene.Core", "Gene.Combat", "Gene.Enemies", "Gene.Player", "Gene.Evolution"],
     "includePlatforms": ["Editor"],
     "excludePlatforms": [],
     "allowUnsafeCode": false,
