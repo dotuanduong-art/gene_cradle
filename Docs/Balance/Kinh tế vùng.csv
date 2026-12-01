@@ -1,0 +1,7 @@
+Vùng,Thời lượng (phút),Creep ước tính,Sinh khối ước tính,Trần máu thêm,Máu tối đa khi rời,DNA nhặt được,Ổ gen,Đủ sinh khối?,Id
+V1 Thềm Nông,30,60,90,2,7,3,2,Có,v1
+V2 Rạn Archaeocyath,45,120,300,2,9,10,3,Có,v2
+V3 Đồng Bằng Thảm Vi Khuẩn,35,70,210,2,11,3,2,Có,v3
+V4 Phế Tích Ngũ Giác,30,40,150,2,13,4,1,Có,v4
+V5 Vực Thiếu Oxy + boss,15,0,50,0,13,6,1,—,v5
+Tổng,155,290,800,8,13,26,9,,

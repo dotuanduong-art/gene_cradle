@@ -1,0 +1,5 @@
+Năng lực,Công suất,Thời lượng (giây),Hồi chiêu (giây),Nhận ở,Mở được,Đơn vị công suất,Id
+Bứt cơ (dash),14,0.2,0.6,Thắng Hurdia (V1),Dòng chảy mạnh,"unit/s (vận tốc dash, D23)",myomere_dash
+Mắt kép,6,0,0,Thắng Năm Mắt (V2),"Vùng tối, tường giả","ô (bán kính nhìn trong vùng tối, D32)",compound_eye
+Đào bùn,4,0,0.5,Sự kiện lở bùn (V3),Sàn thảm vi khuẩn,"unit/s (tốc độ di chuyển trong bùn, D32)",burrow
+Mang mở rộng,3,0,0,Phế Tích Ngũ Giác (V4),Vùng thiếu oxy (×3 thời gian chịu),hệ số nhân sức chứa oxy và chu kỳ mất máu,extended_gills

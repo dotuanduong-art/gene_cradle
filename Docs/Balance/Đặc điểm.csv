@@ -1,0 +1,8 @@
+Ô,Đặc điểm,Chi phí DNA,Hiệu ứng,Bí mật riêng,Id
+Vũ khí,Gai lưng,4,Kẻ địch chạm vào mất 1 máu; đỡ đòn bằng gai,Đi qua bụi hải quỳ độc,dorsal_spines
+Vũ khí,Hàm răng,4,Sát thương cắn 8 (thay cho 5); hút 1 sinh khối mỗi lần cắn creep,Phá vỏ trứng khổng lồ,jaw_teeth
+Phòng thủ,Vỏ khoáng,4,Giảm 1 sát thương mỗi đòn (tối thiểu 1); bơi chậm 15%,Đứng vững trước dòng hút bọt biển,mineral_shell
+Phòng thủ,Thân mềm,4,"Bơi nhanh 20%; bất tử khi lao dài thêm 0,1 giây",Lách qua khe hẹp,soft_body
+Giác quan,Đường bên,5,Thấy quái dưới bùn và sau vách mỏng,Tìm ổ DNA chôn dưới bùn,lateral_line
+Giác quan,Đốm phát sáng,5,Tự chiếu sáng bán kính 3 ô; thu hút bầy creep,Mở cửa phát sáng trong Phế tích,bioluminescence
+Tổng,,26,DNA dư nếu nhặt hết cả chapter,0,
