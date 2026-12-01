@@ -1,6 +1,8 @@
 using System.IO;
 using System.Text.RegularExpressions;
+using Gene.Combat;
 using Gene.Editor;
+using Gene.Enemies;
 using Gene.Evolution;
 using Gene.Player;
 using NUnit.Framework;
@@ -20,7 +22,17 @@ namespace Gene.Tests.EditMode
             "Máu khởi đầu,5,start_health\n" +
             "Tốc độ bơi,6,swim_speed\n" +
             "Gia tốc,40,swim_acceleration\n" +
-            "Giảm tốc bơi,30,swim_deceleration\n";
+            "Giảm tốc bơi,30,swim_deceleration\n" +
+            "Sát thương cắn,5,bite_damage\n" +
+            "Hồi đòn cắn,0.35,bite_cooldown\n" +
+            "Tầm cắn,1.2,bite_range\n" +
+            "Bất tử sau khi trúng đòn,1,hurt_invuln_time\n" +
+            "Lực đẩy lùi khi bị đánh,6,knockback_speed\n" +
+            "\"Sát thương môi trường (gai, bùn độc)\",1,env_damage\n";
+
+        private const string EnemyCsv =
+            "Kẻ địch,Máu,Id\n" +
+            "Hình nộm luyện tập (sandbox),15,dummy\n";
 
         private const string AbilityCsv =
             "Năng lực,Công suất,Thời lượng (giây),Hồi chiêu (giây),Id\n" +
@@ -46,6 +58,7 @@ namespace Gene.Tests.EditMode
         {
             File.WriteAllText(Path.Combine(_csvDir, "Người chơi.csv"), player);
             File.WriteAllText(Path.Combine(_csvDir, "Năng lực.csv"), ability);
+            File.WriteAllText(Path.Combine(_csvDir, "Kẻ địch.csv"), EnemyCsv);
         }
 
         private static T Load<T>(string relative) where T : Object =>
@@ -61,6 +74,16 @@ namespace Gene.Tests.EditMode
             Assert.AreEqual(6f, body.MaxSpeed);
             Assert.AreEqual(40f, body.Acceleration);
             Assert.AreEqual(30f, body.Deceleration);
+            Assert.AreEqual(5, body.BiteDamage);
+            Assert.AreEqual(0.35f, body.BiteCooldown);
+            Assert.AreEqual(1.2f, body.BiteRange);
+            Assert.AreEqual(1f, body.HurtInvulnTime);
+            Assert.AreEqual(6f, body.KnockbackSpeed);
+
+            Assert.AreEqual(1, Load<CombatRules>("Combat/CombatRules.asset").EnvDamage);
+            var dummy = Load<EnemyData>("Enemies/Enemy_Dummy.asset");
+            Assert.AreEqual("dummy", dummy.Id);
+            Assert.AreEqual(15, dummy.MaxHealth);
 
             var dash = Load<AbilityData>("Abilities/Ability_MyomereDash.asset");
             Assert.AreEqual("myomere_dash", dash.Id);

@@ -1,4 +1,5 @@
 using System.Linq;
+using Gene.Combat;
 using Gene.Player;
 using NUnit.Framework;
 using UnityEditor.SceneManagement;
@@ -23,6 +24,22 @@ namespace Gene.Tests.EditMode
             Assert.IsNotNull(controller.GetComponent<CapsuleCollider2D>());
             Assert.AreEqual("PH_Player", controller.GetComponent<SpriteRenderer>().sprite.name);
             Assert.IsNotNull(controller.Profile, "BodyProfile not assigned");
+        }
+
+        [Test]
+        public void BootPlayer_HasCombatSetup()
+        {
+            var scene = EditorSceneManager.OpenScene("Assets/_Project/Scenes/Boot.unity");
+            var player = scene.GetRootGameObjects().Select(g => g.GetComponentInChildren<PlayerController>(true)).First(c => c).gameObject;
+
+            Assert.AreEqual("PlayerBody", LayerMask.LayerToName(player.layer));
+            Assert.IsNotNull(player.GetComponent<Health>());
+            Assert.IsNotNull(player.GetComponent<Hurtbox>());
+            Assert.IsNotNull(player.GetComponent<BiteAttack>());
+            var hitbox = player.GetComponentInChildren<Hitbox>(true);
+            Assert.IsNotNull(hitbox, "bite hitbox");
+            Assert.AreEqual("PlayerAttack", LayerMask.LayerToName(hitbox.gameObject.layer));
+            Assert.IsTrue(hitbox.GetComponent<BoxCollider2D>().isTrigger);
         }
     }
 }
