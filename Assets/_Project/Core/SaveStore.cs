@@ -25,7 +25,20 @@ namespace Gene.Core
             Directory.CreateDirectory(_dir);
             var main = PathOf(slot);
             var temp = main + ".tmp";
-            File.WriteAllText(temp, JsonUtility.ToJson(data, true));
+            File.WriteAllText(temp, JsonUtility.ToJson(data, true)); // opens and closes the file itself
+            try { Swap(temp, main); }
+            catch (IOException)
+            {
+                // Antivirus or the search indexer can hold a just-written file for a moment: wait once, then retry.
+                System.Threading.Thread.Sleep(RetryDelayMs);
+                Swap(temp, main);
+            }
+        }
+
+        private const int RetryDelayMs = 100; // not balance: an OS file-lock wait
+
+        private static void Swap(string temp, string main)
+        {
             if (File.Exists(main)) File.Replace(temp, main, main + ".bak"); // atomic swap on the same volume
             else File.Move(temp, main);
         }
