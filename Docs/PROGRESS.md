@@ -6,14 +6,17 @@ Kế hoạch: prompt "Đổi kế hoạch: BỎ cửa playtest M0" (2026-12-01).
 - [x] `chore/live-editor-workflow`: đã merge từ trước (PR #15, #16).
 - [x] Build playtest M0 và PLAN_M1: bỏ, không có file nào cần xóa.
 - [x] PR CI (T12): chưa thấy nhánh trên remote; để nguyên.
-- [~] 3 subagent (`.claude/agents/implementer|runner|reviewer.md`): đã commit + push nhánh `chore/agents`, **chưa mở PR/merge**.
+- [x] 3 subagent (`.claude/agents/`): PR #17. Lưu ý: agent type tùy chỉnh chỉ nạp khi khởi động phiên; phiên này chạy vai trò bằng general-purpose + file vai trò.
 
-## Đang chặn
-- **Không mở/merge PR được:** máy không có `gh` CLI; GitHub MCP lỗi xác thực ("Authorization header is badly formatted").
-  `git push` vẫn chạy (Git Credential Manager). Theo điều kiện dừng "cần sửa cài đặt GitHub hoặc nhập credential" → chờ người dùng.
+## Giai đoạn 1 — Hệ thống lõi
+- [x] Task 1 — Khung Ability, AbilityGate, Bứt cơ, Đào bùn, dòng chảy, thảm vi khuẩn, tường giả (Mắt kép). Nhánh `feature/abilities`. Làm: phiên chính. Review: reviewer (đạt). Test: EditMode 58/58, PlayMode 20/20.
+  Mắt kép (vùng tối) và Mang mở rộng (oxy) nằm ở task 5.
 
 ## Task tiếp theo
-- Mở PR `chore/agents` → merge → Giai đoạn 1 task 1 (khung Ability + AbilityGate).
+- Task 2 — Room, RoomTransition, RoomService (tải scene cộng thêm), MapData sinh từ scene. Bản nháp ở nhánh `feature/rooms`.
 
 ## Quyết định [AI-chốt, cần xem lại]
-- (chưa có)
+- D38–D41 trong `Docs/DECISIONS.md` (API năng lực, current_speed = 8, assembly World, cách Đào bùn).
+
+## Vấn đề còn mở
+- Cần chơi thử: dash qua dòng chảy, Đào bùn trên tilemap thật (khi có graybox).

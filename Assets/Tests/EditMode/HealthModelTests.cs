@@ -46,5 +46,17 @@ namespace Gene.Tests.EditMode
             Assert.IsTrue(h.IsDead);
             Assert.AreEqual(HitResult.Ignored, h.TakeDamage(5, 1f), "dead does not die again");
         }
+
+        [Test]
+        public void GrantInvulnerability_IgnoresHits_NeverShortens()
+        {
+            var h = new HealthModel(5, 1f);
+            h.GrantInvulnerability(2f);
+            Assert.AreEqual(HitResult.Ignored, h.TakeDamage(1, 1.9f));
+
+            h.TakeDamage(1, 2f); // invulnerable until 3
+            h.GrantInvulnerability(2.5f);
+            Assert.AreEqual(3f, h.InvulnerableUntil);
+        }
     }
 }
