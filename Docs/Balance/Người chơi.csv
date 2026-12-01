@@ -22,3 +22,4 @@ Sức chứa oxy,6,giây,Mang mở rộng: nhân hệ số ở sheet Năng lực
 Thời gian không giảm tốc sau pogo,0.1,giây,Bỏ giảm tốc bơi trong khoảng này sau khi nảy (D34),pogo_no_decel_time
 Tốc độ dòng chảy mạnh,8,unit/s,Cổng Bứt cơ: lớn hơn tốc độ bơi nên chỉ dash vượt được [AI-chốt],current_speed
 Thời gian hồi sinh,1,giây,Từ lúc chết tới lúc tỉnh dậy ở ổ gen [AI-chốt],respawn_delay
+Hệ số di sản gen,0.25,hệ số,Đặc điểm của kỷ cũ giữ lại phần này của chỉ số khi sang chapter mới (TDD §5),legacy_factor
