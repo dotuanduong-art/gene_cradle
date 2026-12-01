@@ -34,15 +34,22 @@ PR: task 4 #21, task 5 #22.
 
 **Giai đoạn 2 xong.**
 
+## Giai đoạn 3
+- [x] Fix — file save bị khóa: SaveStore thử lại 1 lần. PR #25. Làm: phiên chính. Review: sonnet đạt.
+- [x] Fix — test bàn phím ảo cần Game view có focus: TestKeys bật `AllDeviceInputAlwaysGoesToGameView` trong lúc test. PR #26. Làm: phiên chính. Review: sonnet đạt.
+- [x] Task 8a — Boss: khung Boss (vòng lặp báo trước → đòn → nghỉ, pha theo % máu, choáng ngắt đòn), Hurdia (húc / cào sỏi, húc đôi dưới 50%), Năm Mắt (vòi tóm + bấm Cắn để thoát / vòi quét), BossArena (đóng cửa, thắng thì lưu + thưởng năng lực), PlayerGrab, Projectile. Editor `Gene/Build Boss Prefabs`. Làm: phiên chính. Review opus: sửa 2 số viết cứng thành Balance (`boss_approach_timeout`, `hurdia_pebble_spread`), đòn lao bị chặn thì dừng, tắt boss reset vòng lặp. Test: EditMode 98/98, PlayMode 66/66. PR: (xem bên dưới).
+
+
 ## Chỉ đạo thêm của người dùng (2026-12-01)
 - Asset: tự dựng placeholder trước, nhưng phải **đầy đủ** (mỗi thứ game cần đều có hình thay thế, không bỏ trống). Được tìm mẹo trên mạng để dựng màn và UI/UX cho hoàn chỉnh.
 - Ví dụ người dùng nêu: nền nhiều lớp, mỗi lớp trôi với tốc độ khác nhau khi nhân vật bơi. Art Bible §5 đã chốt 5 lớp: tiền cảnh 1,2 / gameplay 1,0 / trang trí gần 0,8 / nền giữa 0,5 / nền xa 0,2. Làm theo Art Bible (đủ 3 lớp nền người dùng nói, thêm tiền cảnh).
 - Placeholder vẫn theo CLAUDE.md: hình học tạo bằng code, `Art/_Placeholder/PH_*`, màu lấy từ palette vùng.
 
 ## Task tiếp theo
-- Giai đoạn 3, task 8 — Boss: Hurdia, Năm Mắt, cặp Amplectobelua, Anomalocaris 3 pha (phiên chính tự làm).
+- Task 8b — cặp Amplectobelua, Anomalocaris 3 pha, kết thúc chapter (feature/final-bosses, code + test đã viết, chờ dựng prefab và review opus).
 
 ## Quyết định [AI-chốt, cần xem lại]
+- D48: khung boss, Hurdia, Năm Mắt; 9 dòng AI quái mới (húc ×2,5, tóm 1,5 s, bấm 6 lần, 3 sỏi tốc độ 7 quạt ±25°, áp sát tối đa 3 s, Amplectobelua ×1,3, Anomalocaris chịu thiếu oxy 8 s).
 - D47: hành vi 10 loài, Isoxys khép vỏ 1 s, giáp vảy Wiwaxia 3, Vauxia hút 2.
 - D46: khung AI quái, sheet `AI quái` (choáng 1,2 s, đẩy lùi 6, quên mục tiêu 2 s, số bầy).
 - D45: oxy nạp lại 1 giây, vùng tối 0,05, nhìn 1,5 ô (Mắt kép 6), NeverSleep.
@@ -50,14 +57,10 @@ PR: task 4 #21, task 5 #22.
 - D38–D43 trong `Docs/DECISIONS.md` (API năng lực, current_speed = 8, assembly World, cách Đào bùn, cấu trúc save, ổ gen/chết, respawn_delay = 1).
 
 ## Vấn đề còn mở
+- Cần chơi thử: Hurdia húc trên tilemap thật (khe giữa ô có thể làm đòn lao dừng sớm); bấm J thoát Năm Mắt 6 lần có vừa không; người chơi lần đầu chưa có dash nên phải bơi qua đòn húc Hurdia.
 - Đã sửa (fix/save-file-lock): IOException chập chờn khi lưu (File.Replace gặp file bị tiến trình khác giữ). SaveStore thử lại 1 lần sau 100 ms; test đã dùng thư mục save tạm riêng. 3 lần chạy PlayMode liên tiếp không còn lỗi này.
 - Đã sửa (fix/test-input-focus): test PlayMode dùng bàn phím ảo hỏng khi Game view không có focus (headless hoặc cửa sổ khác ở trước), do Input System mặc định chỉ đưa bàn phím vào Play Mode khi Game view có focus. TestKeys đặt `AllDeviceInputAlwaysGoesToGameView` trong lúc test rồi trả lại. PlayMode 3 lần liên tiếp trong Editor: 56/56.
 - Cần chơi thử: trang bị Vỏ khoáng thấy bơi chậm ~15%, đòn 2 chỉ mất 1 ô (chưa có UI, cần menu tiến hóa ở giai đoạn 5).
 - Cần chơi thử: Vauxia hút có thoát được dễ không; bọ ba thùy cuộn ép phải pogo; Ottoia bùn sủi 1 giây có kịp né.
 - Cần chơi thử: độ tối vùng tối (0,05) và vòng sáng 1,5 ô có đủ thấy đường không; nhịp mất máu khi hết oxy.
 - Cần chơi thử: dash qua dòng chảy, Đào bùn trên tilemap thật, đi qua cửa có tường/sàn gần điểm xuất hiện (khi có graybox).
-
-## Đang làm: task 8a (feature/bosses, chưa PR)
-- Xong: khung Boss, Hurdia, Opabinia, BossArena, PlayerGrab, Projectile, importer Boss sheet, BossPlayTests (EditMode 97/97, PlayMode 64/64).
-- Còn: Editor/BossPrefabBuilder (PH sprite + prefab Hurdia/Opabinia), D48 trong DECISIONS, review opus, PR, merge. Sau đó 8b (Amplectobelua đôi, Anomalocaris 3 pha).
-- Vấn đề mở: IOException ngẫu nhiên trong EconomyPlayTests (file save bị khóa); SaveStore có thể cần thử lại.
