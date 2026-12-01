@@ -16,6 +16,14 @@ namespace Gene.World
         public BossDefeated(string bossId) => BossId = bossId;
     }
 
+    /// <summary>The chapter's final boss is beaten (LDD §7 "Kết thúc"); the end screen and the way on listen for it.</summary>
+    public readonly struct ChapterCompleted
+    {
+        public readonly string ChapterId;
+
+        public ChapterCompleted(string chapterId) => ChapterId = chapterId;
+    }
+
     /// <summary>
     /// Trigger around a boss room: the player entering engages the bosses and closes the gates; when every boss is dead the gates open,
     /// the win is saved (SaveData.DefeatedBosses) and the reward ability unlocked. A beaten arena stays empty.
@@ -27,6 +35,7 @@ namespace Gene.World
         [SerializeField] private Boss[] _bosses;
         [SerializeField] private AbilityData _reward; // none for Amplectobelua (opens a shortcut) and Anomalocaris (ends the chapter)
         [SerializeField] private GameObject[] _gates;
+        [SerializeField] private bool _endsChapter; // Anomalocaris
 
         private EventBus _bus;
         private bool _fighting;
@@ -66,6 +75,7 @@ namespace Gene.World
             if (_reward) Services.Get<EvolutionService>().UnlockAbility(_reward.Id);
             SetGates(false);
             _bus.Raise(new BossDefeated(_bossId));
+            if (_endsChapter) _bus.Raise(new ChapterCompleted(Save.ChapterId));
             Services.Get<GameSession>().Save(); // no-op until a slot is being played
         }
 

@@ -182,6 +182,7 @@ namespace Gene.Enemies
         /// <summary>Rushes along <paramref name="direction"/> hitting with the body box, until a wall or <paramref name="maxDistance"/>.</summary>
         protected IEnumerator Charge(Vector2 direction, BossAttack attack, float maxDistance, float speedMultiplier = 1f)
         {
+            if (direction == Vector2.zero) direction = new Vector2(FacingSign, 0f); // target exactly on top: charge ahead
             direction.Normalize();
             Face(direction.x);
             var speed = _data.Speed * _bossRules.ChargeSpeedFactor * speedMultiplier;
