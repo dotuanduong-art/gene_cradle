@@ -15,11 +15,13 @@ Kế hoạch: prompt "Đổi kế hoạch: BỎ cửa playtest M0" (2026-12-01).
 - [x] Task 2 — Room, RoomTransition, RoomService (tải cộng thêm, Confiner2D), MapData + MapDataBuilder (menu Gene/Build Map Data), BrokenDoors. Phòng test ở `Scenes/Dev/Rooms`. Làm: phiên chính. Review: đạt (đã sửa: tắt vật lý người chơi + ẩn phòng cũ khi chuyển phòng). Test: EditMode 60/60, PlayMode 22/22.
   Boot `RoomService._map` để trống cho tới khi có `Map_Ch1.asset` (giai đoạn 4).
 
+- [x] Task 3 — SaveStore (3 khe, .bak, ghi nguyên tử), GameSession (chơi mới/tiếp tục, ổ gen, chết → vỏ gen → hồi sinh), GeneCradle, GeneShell. Làm: phiên chính. Test: EditMode 65/65, PlayMode 26/26.
+
 ## Task tiếp theo
-- Task 3 — SaveSystem 3 khe + .bak, GeneCradle, vỏ gen. Nhánh `feature/save`.
+- Task 4 — Sinh khối (trần máu theo vùng), DNA, 6 đặc điểm (khóa theo kỷ), di sản gen. Nhánh `feature/economy`.
 
 ## Quyết định [AI-chốt, cần xem lại]
-- D38–D41 trong `Docs/DECISIONS.md` (API năng lực, current_speed = 8, assembly World, cách Đào bùn).
+- D38–D43 trong `Docs/DECISIONS.md` (API năng lực, current_speed = 8, assembly World, cách Đào bùn, cấu trúc save, ổ gen/chết, respawn_delay = 1).
 
 ## Vấn đề còn mở
 - Cần chơi thử: dash qua dòng chảy, Đào bùn trên tilemap thật, đi qua cửa có tường/sàn gần điểm xuất hiện (khi có graybox).

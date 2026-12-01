@@ -107,7 +107,7 @@ namespace Gene.World
             Data.Shell = new GeneShellData
             {
                 Room = SceneManager.GetActiveScene().name,
-                Position = _player.transform.position,
+                Position = _player.GetComponent<Rigidbody2D>().position, // the transform lags until the next physics step
                 Biomass = Data.Biomass,
                 Dna = Data.Dna,
             };

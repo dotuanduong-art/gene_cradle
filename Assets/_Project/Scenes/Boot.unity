@@ -558,6 +558,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14d020b0b1042124785c38b994b37691, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Gene.World::Gene.World.GameSession
+  _rules: {fileID: 11400000, guid: 936dee22c040cf9498785a63e3a3b2f2, type: 2}
+  _player: {fileID: 1864961219}
+  _shellSprite: {fileID: 21300000, guid: 23df9c68815542f4a8aa7fd0c322f005, type: 3}
 --- !u!4 &1681732690
 Transform:
   m_ObjectHideFlags: 0

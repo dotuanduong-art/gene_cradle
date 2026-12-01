@@ -13,3 +13,4 @@ MonoBehaviour:
   m_Name: WorldRules
   m_EditorClassIdentifier: Gene.World::Gene.World.WorldRules
   _currentSpeed: 8
+  _respawnDelay: 1
