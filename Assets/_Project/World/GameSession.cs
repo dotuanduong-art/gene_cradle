@@ -104,9 +104,9 @@ namespace Gene.World
         public void CollectShell()
         {
             if (!Data.HasShell) return;
-            Data.Biomass += Data.Shell.Biomass;
-            Data.Dna += Data.Shell.Dna;
             Data.HasShell = false;
+            _evolution.AddBiomass(Data.Shell.Biomass, _region); // may fill a heart; raises the bar events
+            _evolution.AddDna(Data.Shell.Dna);
         }
 
         private void OnDied(Died e)
