@@ -1,0 +1,14 @@
+{
+    "name": "Gene.Editor",
+    "rootNamespace": "",
+    "references": ["Gene.Core", "Gene.Player", "Gene.Evolution"],
+    "includePlatforms": ["Editor"],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
