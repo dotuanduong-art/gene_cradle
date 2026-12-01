@@ -1,7 +1,7 @@
 {
     "name": "Gene.Tests.EditMode",
     "rootNamespace": "",
-    "references": ["UnityEngine.TestRunner", "UnityEditor.TestRunner", "Gene.Core"],
+    "references": ["UnityEngine.TestRunner", "UnityEditor.TestRunner", "Gene.Core", "Unity.RenderPipelines.Universal.2D.Runtime", "Unity.Cinemachine"],
     "includePlatforms": ["Editor"],
     "excludePlatforms": [],
     "allowUnsafeCode": false,
