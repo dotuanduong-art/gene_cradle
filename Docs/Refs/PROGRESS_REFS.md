@@ -27,7 +27,29 @@ Ba lệnh estimate tạo ra 3 flow rỗng trên ElevenLabs (không tốn credit)
 
 **Cần người:** duyệt chi tiêu batch 1 khi biết số dư (xem câu hỏi ở cửa trước Pha 2).
 
-## Batch 1 — prompt (chưa chạy)
+## Pha 2 — Batch 1 (đã đổi theo người, 2026-12-02)
+
+Người chỉ đạo: **mỗi lệnh 1 ảnh**; thử trước quái, nhân vật chính, địa hình, các lớp nền, vật cản / bổ sung địa hình. Bỏ 2 cảnh V1 (Thức tỉnh, Cái bóng) khỏi batch này. 7 lệnh (vượt trần 6 của brief nhưng chi phí ~1.570 thay vì ~4.570; cách tính 1 ảnh do người yêu cầu).
+
+Flow ElevenLabs: `us1FKxy3ttyLg14aGcVo` ("GeneCradle ch1 batch1"). Model: gpt-image-2.5-sunburst, mặc định 16:9 (1280×720).
+
+| # | File | Credit | Trạng thái |
+| --- | --- | --- | --- |
+| 1 | `explore/batch1/01_hero_A.png` | 190 | xong |
+| 2 | `explore/batch1/02_hero_B.png` | 190 | xong |
+| 3 | `explore/batch1/03_hero_C.png` | 190 | xong |
+| 4 | `explore/batch1/04_terrain_v1.png` | 190 | xong (nền trong suốt, có chữ) |
+| 5 | `explore/batch1/05_bg_layers_v1.png` | 190 | xong |
+| 6 | `explore/batch1/06_props_ch1.png` | 190 | xong (có chữ) |
+| 7 | sheet quái nhóm 1 | ~433 (ước tính, có ảnh đầu vào) | **chờ người tải `explore/batch1/input_sci_group1.png` lên picker** |
+
+Đã tiêu: 1.140 credit. Contact sheet: `review/batch1_contact.png`. Nhận xét từng ảnh: `log.csv`.
+
+**Đo được:** ô "24×12" trong ảnh nhân vật thật ra ~60×30 px; thu nhỏ thật xuống 24×12 thì cả 3 hướng thành khối màu, chỉ A còn thấy mắt.
+
+**Lỗi / chưa làm:** Wikimedia trả 429 cho trình tải của ElevenLabs (chỉ Marrella qua được, node `BoKhKVLzmvwkwVAhF2VH`, không dùng) nên ảnh khoa học 6 loài được ghép thành một tấm `input_sci_group1.png` để người tải lên. Hallucigenia trong ảnh ghép là sơ đồ nhìn từ trên. Mỗi lệnh `estimate_only` tạo 1 node rỗng trên flow (không tốn credit).
+
+## Batch 1 — prompt gốc 4 ảnh (thay bằng `explore/batch1/prompts.json`)
 
 ### hero_A — gpt-image-2.5-sunburst
 
