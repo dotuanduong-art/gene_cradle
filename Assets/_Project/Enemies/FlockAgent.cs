@@ -10,6 +10,7 @@ namespace Gene.Enemies
         private static readonly List<FlockAgent> Active = new(); // domain reload is off: reset below
 
         [SerializeField] private FlockSettings _settings;
+        [SerializeField] private bool _fleesPlayer; // false: when it sees the player it leaves steering to the species (chase)
         private readonly List<FlockMath.Neighbor> _neighbors = new();
         private Enemy _enemy;
         private Rigidbody2D _body;
@@ -45,6 +46,12 @@ namespace Gene.Enemies
         /// <summary>Heading from the neighbours and, when <paramref name="hasThreat"/>, away from <paramref name="threat"/>; false when there is nothing to react to.</summary>
         public bool TrySteer(bool hasThreat, Vector2 threat, out Vector2 direction)
         {
+            if (hasThreat && !_fleesPlayer)
+            {
+                direction = Vector2.zero;
+                return false;
+            }
+
             var position = _body.position;
             var radiusSqr = _settings.NeighborRadius * _settings.NeighborRadius;
             _neighbors.Clear();

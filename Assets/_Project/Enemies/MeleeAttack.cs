@@ -12,6 +12,9 @@ namespace Gene.Enemies
         [SerializeField] private Vector2 _size;
         private Enemy _enemy;
 
+        /// <summary>How far from the enemy's centre the box reaches sideways.</summary>
+        public float Reach => Mathf.Abs(_localCenter.x) + _size.x * 0.5f;
+
         public void Strike(Vector2 toward)
         {
             if (!_enemy) _enemy = GetComponent<Enemy>();

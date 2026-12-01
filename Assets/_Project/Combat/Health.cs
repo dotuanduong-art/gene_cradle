@@ -13,6 +13,8 @@ namespace Gene.Combat
         public int Current => Model.Current;
         public int Max => Model.Max;
         public bool IsDead => Model.IsDead;
+        /// <summary>When set and it returns true for a hit, the hit is stopped completely: no damage, no push, no Damaged (Blocked is raised).</summary>
+        public System.Func<DamageInfo, bool> Blocks { get; set; }
 
         public void Init(int max, float invulnTime, float knockbackSpeed)
         {
@@ -27,6 +29,12 @@ namespace Gene.Combat
 
         public void TakeDamage(DamageInfo info)
         {
+            if (Blocks != null && Blocks(info))
+            {
+                Services.Get<EventBus>().Raise(new Blocked(this, info));
+                return;
+            }
+
             var result = Model.TakeDamage(info.Amount, Time.time);
             if (result == HitResult.Ignored) return;
 

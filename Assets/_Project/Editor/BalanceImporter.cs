@@ -117,7 +117,9 @@ namespace Gene.Editor
                     ("_windup", row.windup), ("_recovery", row.recovery), ("_stunThreshold", row.stun), ("_knockbackFactor", row.knockback));
             WriteAsset<EnemyRules>(enemyDir + "/EnemyRules.asset",
                 ("_knockbackSpeed", ai.GetFloat("enemy_knockback_speed", Value)), ("_knockbackTime", ai.GetFloat("enemy_knockback_time", Value)),
-                ("_stunTime", ai.GetFloat("stun_time", Value)), ("_loseTargetTime", ai.GetFloat("lose_target_time", Value)));
+                ("_stunTime", ai.GetFloat("stun_time", Value)), ("_loseTargetTime", ai.GetFloat("lose_target_time", Value)),
+                ("_isoxysShellTime", ai.GetFloat("isoxys_shell_time", Value)), ("_wiwaxiaScaleArmor", ai.GetInt("wiwaxia_scale_armor", Value)),
+                ("_vauxiaPullSpeed", ai.GetFloat("vauxia_pull_speed", Value)));
             WriteAsset<FlockSettings>(enemyDir + "/FlockSettings.asset",
                 ("_neighborRadius", ai.GetFloat("flock_neighbor_radius", Value)), ("_separationDistance", ai.GetFloat("flock_separation_distance", Value)),
                 ("_separationWeight", ai.GetFloat("flock_separation_weight", Value)), ("_alignmentWeight", ai.GetFloat("flock_alignment_weight", Value)),
