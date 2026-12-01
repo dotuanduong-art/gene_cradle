@@ -113,6 +113,10 @@ namespace Gene.World
             };
             Data.Biomass = 0;
             Data.Dna = 0;
+            // Dead body stays put and touches nothing (doors, shells) until RoomService wakes it at the cradle.
+            var body = _player.GetComponent<Rigidbody2D>();
+            body.linearVelocity = Vector2.zero;
+            body.simulated = false;
             StartCoroutine(WakeAtCradle(true));
         }
 

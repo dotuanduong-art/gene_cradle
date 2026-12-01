@@ -107,6 +107,24 @@ namespace Gene.Tests.PlayMode
         }
 
         [UnityTest]
+        public IEnumerator DeadBody_DoesNotMoveOrTouchAnything_UntilRespawn()
+        {
+            _session.Data.Dna = 3;
+            _body.position = new Vector2(5f, 2f);
+            yield return Die(); // old shell (3 DNA) now lies at (5, 2)
+
+            _session.Data.Dna = 2;
+            _body.position = new Vector2(5f, 2f); // die right on the old shell
+            _player.GetComponent<Health>().TakeDamage(new DamageInfo(999, Vector2.right));
+            yield return new WaitForSeconds(0.5f);
+            Assert.AreEqual(new Vector2(5f, 2f), _body.position, "no knockback drift while dead");
+            Assert.IsTrue(_session.Data.HasShell, "the new shell is not picked up by the dead body");
+            Assert.AreEqual(2, _session.Data.Shell.Dna);
+            Assert.AreEqual(0, _session.Data.Dna);
+            while (_session.IsRespawning) yield return null;
+        }
+
+        [UnityTest]
         public IEnumerator Continue_RestoresAbilitiesAndCradle()
         {
             Services.Get<EvolutionService>().UnlockAbility("myomere_dash");
