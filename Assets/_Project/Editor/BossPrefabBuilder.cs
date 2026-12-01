@@ -40,8 +40,23 @@ namespace Gene.Editor
                 ("_sweepCenter", new Vector2(size.x * 0.5f + 1f, 0f)), ("_sweepSize", new Vector2(2.5f, size.y)));
             Finish(opabinia, "Opabinia");
 
+            // Amplectobelua: smaller radiodont, grasping claws (front); the partner is linked in the arena scene.
+            var amplectobelua = NewBoss<Amplectobelua>("Amplectobelua", 40, 20, "#1D6B7D", true, false, true, 2, false, lit, out _);
+            EnemyPrefabBuilder.Assign(amplectobelua, ("_arenaWidth", 30f));
+            Finish(amplectobelua, "Amplectobelua");
+
+            // Anomalocaris: fills much of the screen (LDD_Ch1 scale note), claws in front, two stalked eyes. Darkness and the hypoxia line are scene references.
+            var anomalocaris = NewBoss<Anomalocaris>("Anomalocaris", 128, 56, "#2F9A9A", true, false, true, 2, false, lit, out var big);
+            var round = new GameObject("Mouth").transform;
+            round.SetParent(anomalocaris.transform, false);
+            round.localPosition = new Vector2(big.x * 0.3f, -big.y * 0.4f);
+            EnemyPrefabBuilder.Assign(anomalocaris, ("_arenaWidth", 80f), ("_mouth", round),
+                ("_clawCenter", new Vector2(big.x * 0.5f + 1.5f, 0f)), ("_clawSize", new Vector2(3f, big.y)),
+                ("_grabCenter", new Vector2(big.x * 0.5f + 1.5f, 0f)), ("_grabSize", new Vector2(3f, 2f)));
+            Finish(anomalocaris, "Anomalocaris");
+
             AssetDatabase.SaveAssets();
-            Debug.Log($"Built boss prefabs under {BossDir} (Hurdia {hurdiaSize}, Opabinia {size}).");
+            Debug.Log($"Built boss prefabs under {BossDir} (Hurdia {hurdiaSize}, Opabinia {size}, Anomalocaris {big}).");
         }
 
         private static T NewBoss<T>(string name, int w, int h, string color, bool ellipse, bool spikes, bool front, int eyes, bool crawls,

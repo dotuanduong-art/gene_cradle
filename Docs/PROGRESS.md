@@ -37,7 +37,7 @@ PR: task 4 #21, task 5 #22.
 ## Giai đoạn 3
 - [x] Fix — file save bị khóa: SaveStore thử lại 1 lần. PR #25. Làm: phiên chính. Review: sonnet đạt.
 - [x] Fix — test bàn phím ảo cần Game view có focus: TestKeys bật `AllDeviceInputAlwaysGoesToGameView` trong lúc test. PR #26. Làm: phiên chính. Review: sonnet đạt.
-- [x] Task 8a — Boss: khung Boss (vòng lặp báo trước → đòn → nghỉ, pha theo % máu, choáng ngắt đòn), Hurdia (húc / cào sỏi, húc đôi dưới 50%), Năm Mắt (vòi tóm + bấm Cắn để thoát / vòi quét), BossArena (đóng cửa, thắng thì lưu + thưởng năng lực), PlayerGrab, Projectile. Editor `Gene/Build Boss Prefabs`. Làm: phiên chính. Review opus: sửa 2 số viết cứng thành Balance (`boss_approach_timeout`, `hurdia_pebble_spread`), đòn lao bị chặn thì dừng, tắt boss reset vòng lặp. Test: EditMode 98/98, PlayMode 66/66. PR: (xem bên dưới).
+- [x] Task 8a — Boss: khung Boss (vòng lặp báo trước → đòn → nghỉ, pha theo % máu, choáng ngắt đòn), Hurdia (húc / cào sỏi, húc đôi dưới 50%), Năm Mắt (vòi tóm + bấm Cắn để thoát / vòi quét), BossArena (đóng cửa, thắng thì lưu + thưởng năng lực), PlayerGrab, Projectile. Editor `Gene/Build Boss Prefabs`. Làm: phiên chính. Review opus: sửa 2 số viết cứng thành Balance (`boss_approach_timeout`, `hurdia_pebble_spread`), đòn lao bị chặn thì dừng, tắt boss reset vòng lặp. Test: EditMode 98/98, PlayMode 66/66. PR #27.
 
 
 ## Chỉ đạo thêm của người dùng (2026-12-01)
@@ -45,10 +45,15 @@ PR: task 4 #21, task 5 #22.
 - Ví dụ người dùng nêu: nền nhiều lớp, mỗi lớp trôi với tốc độ khác nhau khi nhân vật bơi. Art Bible §5 đã chốt 5 lớp: tiền cảnh 1,2 / gameplay 1,0 / trang trí gần 0,8 / nền giữa 0,5 / nền xa 0,2. Làm theo Art Bible (đủ 3 lớp nền người dùng nói, thêm tiền cảnh).
 - Placeholder vẫn theo CLAUDE.md: hình học tạo bằng code, `Art/_Placeholder/PH_*`, màu lấy từ palette vùng.
 
+- [x] Task 8b — cặp Amplectobelua (lao chéo; một con chết thì con kia nhanh ×1,3), Anomalocaris 3 pha (lao/quét càng → bật vùng tối, đánh từ bóng tối/tóm → tắt tối, lao 3 lần mất dấu khi người chơi đào, đuổi xuống vùng thiếu oxy rồi kiệt sức), đấu trường kết thúc chapter phát `ChapterCompleted`. Prefab PH Amplectobelua, Anomalocaris. Làm: phiên chính. Review opus: sửa đòn xen kẽ bị lặp sau choáng, thiếu đường oxy gây lỗi. Test: EditMode 98/98, PlayMode 73/73. PR #28.
+
+**Giai đoạn 3 xong.**
+
 ## Task tiếp theo
-- Task 8b — cặp Amplectobelua, Anomalocaris 3 pha, kết thúc chapter (feature/final-bosses, code + test đã viết, chờ dựng prefab và review opus).
+- Giai đoạn 4 — graybox V1–V5: nền parallax 5 lớp, thành phần sự kiện (rương DNA, đền năng lực, lối tắt, thảm sập, H2S, lở bùn, bóng Anomalocaris, câu đố ánh sáng), rồi dựng phòng bằng Editor script.
 
 ## Quyết định [AI-chốt, cần xem lại]
+- D49: Amplectobelua đôi, Anomalocaris 3 pha (vùng tối chỉ ở pha 2; đuổi thiếu oxy thôi sau 8 s không theo xuống), kết thúc chapter bằng sự kiện.
 - D48: khung boss, Hurdia, Năm Mắt; 9 dòng AI quái mới (húc ×2,5, tóm 1,5 s, bấm 6 lần, 3 sỏi tốc độ 7 quạt ±25°, áp sát tối đa 3 s, Amplectobelua ×1,3, Anomalocaris chịu thiếu oxy 8 s).
 - D47: hành vi 10 loài, Isoxys khép vỏ 1 s, giáp vảy Wiwaxia 3, Vauxia hút 2.
 - D46: khung AI quái, sheet `AI quái` (choáng 1,2 s, đẩy lùi 6, quên mục tiêu 2 s, số bầy).
@@ -57,6 +62,8 @@ PR: task 4 #21, task 5 #22.
 - D38–D43 trong `Docs/DECISIONS.md` (API năng lực, current_speed = 8, assembly World, cách Đào bùn, cấu trúc save, ổ gen/chết, respawn_delay = 1).
 
 ## Vấn đề còn mở
+- Phiên "Ref Pipeline + placeholder v2" chạy song song trên cùng thư mục D:\Gene Cradle, dùng D50–D54; quyết định của phiên này bắt đầu từ D55.
+- Cần chơi thử (khi có V4/V5): Anomalocaris pha 2 có thấy bóng khi có Mắt kép; pha 3 đào xuống thảm có thoát đòn lao; đường thiếu oxy khớp vùng oxy thật.
 - Cần chơi thử: Hurdia húc trên tilemap thật (khe giữa ô có thể làm đòn lao dừng sớm); bấm J thoát Năm Mắt 6 lần có vừa không; người chơi lần đầu chưa có dash nên phải bơi qua đòn húc Hurdia.
 - Đã sửa (fix/save-file-lock): IOException chập chờn khi lưu (File.Replace gặp file bị tiến trình khác giữ). SaveStore thử lại 1 lần sau 100 ms; test đã dùng thư mục save tạm riêng. 3 lần chạy PlayMode liên tiếp không còn lỗi này.
 - Đã sửa (fix/test-input-focus): test PlayMode dùng bàn phím ảo hỏng khi Game view không có focus (headless hoặc cửa sổ khác ở trước), do Input System mặc định chỉ đưa bàn phím vào Play Mode khi Game view có focus. TestKeys đặt `AllDeviceInputAlwaysGoesToGameView` trong lúc test rồi trả lại. PlayMode 3 lần liên tiếp trong Editor: 56/56.
