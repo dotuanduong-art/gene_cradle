@@ -20,6 +20,21 @@ namespace Gene.Core
 
         public bool Exists(int slot) => File.Exists(PathOf(slot)) || File.Exists(PathOf(slot) + ".bak");
 
+        /// <summary>The slot written last (by file time), or -1 when no slot exists. For "Continue".</summary>
+        public int MostRecentSlot()
+        {
+            var best = -1;
+            var bestTime = DateTime.MinValue;
+            for (var slot = 0; slot < SlotCount; slot++)
+            {
+                if (!Exists(slot)) continue;
+                var path = File.Exists(PathOf(slot)) ? PathOf(slot) : PathOf(slot) + ".bak";
+                var time = File.GetLastWriteTimeUtc(path);
+                if (best < 0 || time > bestTime) (best, bestTime) = (slot, time);
+            }
+            return best;
+        }
+
         public void Save(int slot, SaveData data)
         {
             Directory.CreateDirectory(_dir);

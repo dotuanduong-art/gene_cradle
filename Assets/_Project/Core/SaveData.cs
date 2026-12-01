@@ -31,6 +31,7 @@ namespace Gene.Core
         public bool HasShell;
         public GeneShellData Shell = new();
         public float PlayTimeSeconds;
+        public int Deaths;
     }
 
     [Serializable]
