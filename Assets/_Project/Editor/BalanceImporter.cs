@@ -52,6 +52,7 @@ namespace Gene.Editor
             var invuln = player.GetFloat("hurt_invuln_time", Value);
             var knockback = player.GetFloat("knockback_speed", Value);
             var envDamage = player.GetInt("env_damage", Value);
+            var hitstopFrames = player.GetInt("hitstop_frames", Value);
             var enemyRows = ImportedEnemies.Select(id => (id, health: enemies.GetInt(id, "Máu"))).ToList();
             var abilityRows = abilities.Ids.Select(id => (id,
                 power: abilities.GetFloat(id, "Công suất"),
@@ -69,7 +70,7 @@ namespace Gene.Editor
                 ("_baseHealth", health), ("_maxSpeed", speed), ("_acceleration", acceleration), ("_deceleration", deceleration),
                 ("_biteDamage", biteDamage), ("_biteCooldown", biteCooldown), ("_biteRange", biteRange),
                 ("_hurtInvulnTime", invuln), ("_knockbackSpeed", knockback));
-            WriteAsset<CombatRules>(EnsureFolder(dataDir + "/Combat") + "/CombatRules.asset", ("_envDamage", envDamage));
+            WriteAsset<CombatRules>(EnsureFolder(dataDir + "/Combat") + "/CombatRules.asset", ("_envDamage", envDamage), ("_hitstopFrames", hitstopFrames));
             foreach (var row in enemyRows)
                 WriteAsset<EnemyData>($"{EnsureFolder(dataDir + "/Enemies")}/Enemy_{Pascal(row.id)}.asset",
                     ("_id", row.id), ("_maxHealth", row.health));
