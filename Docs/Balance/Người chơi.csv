@@ -26,3 +26,7 @@ Hệ số di sản gen,0.25,hệ số,Đặc điểm của kỷ cũ giữ lại 
 Thời gian nạp lại oxy,1,giây,Ra khỏi vùng thiếu oxy: vòng oxy đầy lại trong thời gian này [AI-chốt],oxygen_refill_time
 Độ sáng toàn cảnh vùng tối,0.05,0–1,Cường độ Global Light trong vùng tối; Art Bible: chỉ thấy viền địa hình [AI-chốt],dark_ambient
 Bán kính nhìn vùng tối (chưa có Mắt kép),1.5,ô,Vòng sáng quanh nhân vật khi chưa có Mắt kép; Mắt kép dùng Công suất ở sheet Năng lực [AI-chốt],dark_vision
+DNA mỗi rương ẩn,1,DNA,Rương/ổ DNA bí mật trong màn; tổng DNA từng vùng xem sheet Kinh tế vùng [AI-chốt],dna_cache_amount
+Thời gian thảm vi khuẩn sập,0.6,giây,V3: người chơi chạm thảm sập thì sau thời gian này thảm rơi [AI-chốt],mat_collapse_delay
+Chu kỳ mất máu trong bùn H2S,1.5,giây / 1 ô máu,V3: ở trong lớp bùn có khí H2S thì mất 1 ô máu mỗi chu kỳ [AI-chốt],h2s_damage_period
+Tốc độ lở bùn,3,unit/s,V3: chậm hơn tốc độ bơi (6) nên bơi đều là thoát; phòng dài khoảng 200 ô cho 60–90 giây (LDD) [AI-chốt],mudslide_speed
