@@ -175,7 +175,7 @@ namespace Gene.Editor
             var so = new SerializedObject(target);
             foreach (var (field, value) in values)
             {
-                var property = so.FindProperty(field) ?? throw new MissingFieldException(target.GetType().Name, field);
+                var property = so.FindProperty(field) ?? throw new System.MissingFieldException(target.GetType().Name, field);
                 switch (value)
                 {
                     case float f: property.floatValue = f; break;

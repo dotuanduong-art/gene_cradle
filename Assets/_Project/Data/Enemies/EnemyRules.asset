@@ -16,3 +16,6 @@ MonoBehaviour:
   _knockbackTime: 0.25
   _stunTime: 1.2
   _loseTargetTime: 2
+  _isoxysShellTime: 1
+  _wiwaxiaScaleArmor: 3
+  _vauxiaPullSpeed: 2
