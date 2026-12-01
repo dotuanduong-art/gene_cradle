@@ -3,23 +3,40 @@ using Gene.Core;
 
 namespace Gene.Evolution
 {
-    /// <summary>What the player has evolved. Pure C#; registered in Services by the Boot scene's GameSession.</summary>
+    /// <summary>
+    /// What the player has evolved, stored straight in the current SaveData so saving needs no mapping.
+    /// Pure C#; registered in Services by the Boot scene's GameSession.
+    /// </summary>
     public sealed class EvolutionService
     {
         private readonly EventBus _bus;
-        private readonly HashSet<string> _abilities = new();
 
-        public EvolutionService(EventBus bus) => _bus = bus;
+        public EvolutionService(EventBus bus, SaveData data)
+        {
+            _bus = bus;
+            Data = data;
+        }
 
-        /// <summary>Unlocked key-ability Ids (AbilityData.Id); saved as strings.</summary>
-        public IReadOnlyCollection<string> Abilities => _abilities;
+        public SaveData Data { get; private set; }
 
-        public bool HasAbility(string id) => _abilities.Contains(id);
+        /// <summary>Unlocked key-ability Ids (AbilityData.Id).</summary>
+        public IReadOnlyCollection<string> Abilities => Data.Abilities;
+
+        public bool HasAbility(string id) => Data.Abilities.Contains(id);
 
         /// <summary>Raises AbilityUnlocked the first time only.</summary>
         public void UnlockAbility(string id)
         {
-            if (_abilities.Add(id)) _bus.Raise(new AbilityUnlocked(id));
+            if (HasAbility(id)) return;
+            Data.Abilities.Add(id);
+            _bus.Raise(new AbilityUnlocked(id));
+        }
+
+        /// <summary>A save was started or loaded: everything may have changed.</summary>
+        public void Bind(SaveData data)
+        {
+            Data = data;
+            _bus.Raise(new GameLoaded());
         }
     }
 }

@@ -29,12 +29,18 @@ namespace Gene.World
             _evolution = Services.Get<EvolutionService>();
             _bus = Services.Get<EventBus>();
             _bus.Subscribe<AbilityUnlocked>(OnUnlocked);
+            _bus.Subscribe<GameLoaded>(OnLoaded);
             Refresh();
         }
 
-        private void OnDestroy() => _bus?.Unsubscribe<AbilityUnlocked>(OnUnlocked);
+        private void OnDestroy()
+        {
+            _bus?.Unsubscribe<AbilityUnlocked>(OnUnlocked);
+            _bus?.Unsubscribe<GameLoaded>(OnLoaded);
+        }
 
         private void OnUnlocked(AbilityUnlocked e) => Refresh();
+        private void OnLoaded(GameLoaded e) => Refresh();
 
         private void Refresh()
         {
