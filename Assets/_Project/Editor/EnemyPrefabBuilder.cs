@@ -142,7 +142,7 @@ namespace Gene.Editor
             }
         }
 
-        private static GameObject Child(GameObject parent, string name, string layer, Vector2 offset, Vector2 size)
+        internal static GameObject Child(GameObject parent, string name, string layer, Vector2 offset, Vector2 size)
         {
             var child = new GameObject(name) { layer = LayerMask.NameToLayer(layer) };
             child.transform.SetParent(parent.transform, false);
@@ -153,7 +153,7 @@ namespace Gene.Editor
             return child;
         }
 
-        private static void Save(GameObject go, string path)
+        internal static void Save(GameObject go, string path)
         {
             EnsureFolder(Path.GetDirectoryName(path)!.Replace('\\', '/'));
             PrefabUtility.SaveAsPrefabAsset(go, path);
@@ -167,10 +167,10 @@ namespace Gene.Editor
             AssetDatabase.CreateFolder(parent, Path.GetFileName(path));
         }
 
-        private static T Load<T>(string path) where T : Object =>
+        internal static T Load<T>(string path) where T : Object =>
             AssetDatabase.LoadAssetAtPath<T>(path) ?? throw new FileNotFoundException($"{path} is missing: run Gene/Import Balance first.");
 
-        private static void Assign(Object target, params (string field, object value)[] values)
+        internal static void Assign(Object target, params (string field, object value)[] values)
         {
             var so = new SerializedObject(target);
             foreach (var (field, value) in values)
