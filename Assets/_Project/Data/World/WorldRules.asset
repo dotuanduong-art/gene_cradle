@@ -14,3 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Gene.World::Gene.World.WorldRules
   _currentSpeed: 8
   _respawnDelay: 1
+  _oxygenCapacity: 6
+  _oxygenDrainPeriod: 3
+  _oxygenRefillTime: 1
+  _darkAmbient: 0.05
+  _darkVision: 1.5

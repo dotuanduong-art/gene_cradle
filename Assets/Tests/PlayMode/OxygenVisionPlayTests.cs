@@ -70,7 +70,7 @@ namespace Gene.Tests.PlayMode
         public IEnumerator DarkZone_DimsGlobalLight_EyeWidensSight()
         {
             var vision = _player.GetComponent<PlayerVision>();
-            var global = Object.FindAnyObjectByType<Light2D>(); // any; check by type below
+            Light2D global = null;
             foreach (var l in Object.FindObjectsByType<Light2D>()) if (l.lightType == Light2D.LightType.Global) global = l;
 
             yield return null;
@@ -78,8 +78,7 @@ namespace Gene.Tests.PlayMode
             Assert.AreEqual(0f, vision.SightRadius);
 
             Zone<DarkZone>(_body.position);
-            yield return new WaitForFixedUpdate();
-            yield return null;
+            yield return new WaitForSeconds(0.1f); // a few physics steps for the new trigger
             Assert.IsTrue(vision.InDark);
             Assert.Less(global.intensity, 0.5f);
             var bare = vision.SightRadius;
