@@ -56,3 +56,9 @@ Sổ quyết định. Mỗi dòng: ngày, quyết định, lý do. Quyết đị
 | # | Chủ đề | Quyết định | Lý do | File sửa |
 | --- | --- | --- | --- | --- |
 | D36 | Phiên bản Unity (thay D03) | Khóa `6000.6.8f1` (Unity 6.6, bản Update). Không mở project bằng bản khác và không tự nâng cấp. Khi bản LTS kế tiếp ra thì nâng cấp lên một lần (quyết định riêng) và khóa luôn từ đó | Máy chỉ dùng bản 6000.6.8f1; Unity khuyên dùng bản Update cho dự án mới. Đánh đổi: bản Update có thời gian hỗ trợ ngắn hơn LTS | CLAUDE.md, TDD, PLAN_M0 |
+
+## 2026-12-01 — EventBus
+
+| # | Chủ đề | Quyết định | Lý do | File sửa |
+| --- | --- | --- | --- | --- |
+| D37 | Cách gọi EventBus | `EventBus` là class thường (không static), đăng ký một instance trong `Services` ở scene Boot. Gọi bằng `Services.Get<EventBus>().Raise(...)`, `Subscribe`/`Unsubscribe` tương tự. Sự kiện là `struct` | Đúng quy tắc "không singleton rải rác, dịch vụ toàn cục đăng ký trong Services"; test tạo `new EventBus()` riêng, không rò state giữa các test. Thay mẫu static `EventBus.Raise(...)` cũ trong TDD | TDD |

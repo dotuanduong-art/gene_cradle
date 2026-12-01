@@ -81,7 +81,7 @@ CLAUDE.md            # Quy tắc cho AI agent (mục 11)
 
 - Tên class, method: PascalCase; biến private: `_camelCase`; hằng số: PascalCase.
 - Không dùng singleton rải rác. Dịch vụ toàn cục (Save, Audio, Map) đăng ký một lần trong `Services` ở scene Boot.
-- Các hệ thống nói chuyện qua `EventBus` (sự kiện có kiểu, ví dụ `PlayerDied`, `AbilityUnlocked`), không gọi thẳng nhau.
+- Các hệ thống nói chuyện qua `EventBus` (sự kiện có kiểu, ví dụ `PlayerDied`, `AbilityUnlocked`), không gọi thẳng nhau. `EventBus` là instance đăng ký trong `Services`, gọi bằng `Services.Get<EventBus>().Raise(...)` (D37).
 - Assembly chỉ phụ thuộc một chiều, không có vòng: `Core` ← `Combat`, `Evolution` ← `Player`. Giao tiếp ngang hàng qua EventBus.
 - Mọi con số cân bằng (máu, sát thương, tốc độ) nằm trong ScriptableObject, không viết cứng trong code. Field cân bằng không có giá trị mặc định; giá trị gán từ asset.
 - Máu và sát thương là `int`. Máu người chơi và sát thương của quái tính theo ô; máu quái và sát thương của người chơi tính theo thang sát thương (cắn = 5).
@@ -157,7 +157,7 @@ public sealed class MyomereDash : Ability   // Bứt cơ
         ctx.Health.GrantInvulnerability(data.Duration);
         ctx.Cooldowns.Start(data.Id, data.Cooldown);
         ctx.State.Set(PlayerState.Dashing, data.Duration);
-        EventBus.Raise(new AbilityUsed(data.Id));
+        Services.Get<EventBus>().Raise(new AbilityUsed(data.Id));
     }
 }
 ```
