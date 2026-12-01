@@ -1,7 +1,7 @@
 {
     "name": "Gene.Player",
     "rootNamespace": "",
-    "references": ["Gene.Core", "Gene.Evolution"],
+    "references": ["Gene.Core", "Gene.Evolution", "Unity.InputSystem"],
     "includePlatforms": [],
     "excludePlatforms": [],
     "allowUnsafeCode": false,

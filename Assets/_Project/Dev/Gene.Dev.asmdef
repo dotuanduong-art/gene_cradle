@@ -1,7 +1,7 @@
 {
     "name": "Gene.Dev",
     "rootNamespace": "",
-    "references": ["Unity.InputSystem"],
+    "references": ["Unity.InputSystem", "Gene.Player"],
     "includePlatforms": [],
     "excludePlatforms": [],
     "allowUnsafeCode": false,
