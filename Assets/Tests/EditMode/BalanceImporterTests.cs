@@ -67,7 +67,22 @@ namespace Gene.Tests.EditMode
             "Số con tối đa mỗi phòng,40,flock_max_per_room\n" +
             "Isoxys shell,1,isoxys_shell_time\n" +
             "Wiwaxia armor,3,wiwaxia_scale_armor\n" +
-            "Vauxia pull,2,vauxia_pull_speed\n";
+            "Vauxia pull,2,vauxia_pull_speed\n" +
+            "Charge factor,2.5,boss_charge_speed_factor\n" +
+            "Grab hold,1.5,grab_hold_time\n" +
+            "Grab presses,6,grab_escape_presses\n" +
+            "Pebbles,3,hurdia_pebble_count\n" +
+            "Pebble speed,7,hurdia_pebble_speed\n" +
+            "Approach,3,boss_approach_timeout\n" +
+            "Spread,25,hurdia_pebble_spread\n" +
+            "Enrage,1.3,amplectobelua_enrage_speed\n" +
+            "Anomalocaris oxygen,8,anomalocaris_oxygen_time\n";
+
+        private const string BossCsv =
+            "Boss,Pha,Từ % máu,Đòn,Báo trước (giây),Sát thương (ô máu),Id\n" +
+            "Hurdia,2,0.5,Húc liên tiếp,0.5,1,hurdia_double_charge\n" +
+            "Amplectobelua,2,Khi một con chết,Nhanh hơn,0.4,1,amplectobelua_enrage\n" +
+            "Anomalocaris,3 Tuyệt vọng,0.33,Lao 3 lần,0.5,2,anomalocaris_triple_charge\n";
 
         private const string TraitCsv =
             "Ô,Đặc điểm,Chi phí DNA,Kỷ,Hệ số tốc độ bơi,Giáp,Sát thương cắn,Bất tử lao thêm (giây),Bán kính sáng (ô),Hút sinh khối,Sát thương gai,Id\n" +
@@ -109,6 +124,23 @@ namespace Gene.Tests.EditMode
             File.WriteAllText(Path.Combine(_csvDir, "Đặc điểm.csv"), TraitCsv);
             File.WriteAllText(Path.Combine(_csvDir, "Kinh tế vùng.csv"), RegionCsv);
             File.WriteAllText(Path.Combine(_csvDir, "AI quái.csv"), AiCsv);
+            File.WriteAllText(Path.Combine(_csvDir, "Boss.csv"), BossCsv);
+        }
+
+        [Test]
+        public void Import_WritesBossRulesAndAttacks_TextThresholdIsEventDriven()
+        {
+            BalanceImporter.Import(_csvDir, DataDir);
+
+            var rules = Load<BossRules>("Enemies/BossRules.asset");
+            Assert.AreEqual((2.5f, 1.5f, 6, 3, 7f, 1.3f, 8f), (rules.ChargeSpeedFactor, rules.GrabHoldTime, rules.GrabEscapePresses,
+                rules.HurdiaPebbleCount, rules.HurdiaPebbleSpeed, rules.AmplectobeluaEnrageSpeed, rules.AnomalocarisOxygenTime));
+            Assert.AreEqual((3f, 25f), (rules.ApproachTimeout, rules.HurdiaPebbleSpread));
+            var hurdia = Load<BossAttack>("Bosses/Attack_HurdiaDoubleCharge.asset");
+            Assert.AreEqual((2, 0.5f, 0.5f, 1), (hurdia.Phase, hurdia.FromHealth, hurdia.Windup, hurdia.Damage));
+            Assert.AreEqual(-1f, Load<BossAttack>("Bosses/Attack_AmplectobeluaEnrage.asset").FromHealth);
+            Assert.AreEqual((3, 2), (Load<BossAttack>("Bosses/Attack_AnomalocarisTripleCharge.asset").Phase,
+                Load<BossAttack>("Bosses/Attack_AnomalocarisTripleCharge.asset").Damage));
         }
 
         private static T Load<T>(string relative) where T : Object =>

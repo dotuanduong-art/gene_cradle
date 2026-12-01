@@ -17,6 +17,17 @@ namespace Gene.Combat
         /// <summary>Places the box (size via local scale; the collider is 1×1), damages every Hurtbox in it, returns all colliders touched.</summary>
         public IReadOnlyList<Collider2D> Strike(Vector2 localCenter, Vector2 size, DamageInfo info)
         {
+            Touch(localCenter, size);
+            _struck.Clear();
+            foreach (var c in _touched)
+                if (c.TryGetComponent(out Hurtbox hurtbox) && _struck.Add(hurtbox.Health))
+                    hurtbox.Hit(info);
+            return _touched;
+        }
+
+        /// <summary>Places the box like <see cref="Strike"/> and returns what it overlaps, without damaging anything (a grab).</summary>
+        public IReadOnlyList<Collider2D> Touch(Vector2 localCenter, Vector2 size)
+        {
             if (!_box) _box = GetComponent<BoxCollider2D>();
             transform.localPosition = localCenter;
             transform.localScale = new Vector3(size.x, size.y, 1f);
@@ -25,11 +36,6 @@ namespace Gene.Combat
             var filter = new ContactFilter2D { useTriggers = true };
             filter.SetLayerMask(Physics2D.GetLayerCollisionMask(gameObject.layer));
             _box.Overlap(filter, _touched);
-
-            _struck.Clear();
-            foreach (var c in _touched)
-                if (c.TryGetComponent(out Hurtbox hurtbox) && _struck.Add(hurtbox.Health))
-                    hurtbox.Hit(info);
             return _touched;
         }
     }

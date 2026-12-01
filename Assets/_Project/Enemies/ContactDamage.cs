@@ -3,22 +3,22 @@ using UnityEngine;
 
 namespace Gene.Enemies
 {
-    /// <summary>Trigger (EnemyAttack layer, child of the enemy) that hurts any Hurtbox touching it for EnemyData.ContactDamage; the target's invulnerability spaces the hits.</summary>
+    /// <summary>Trigger (EnemyAttack layer, child of an enemy or boss) that hurts any Hurtbox touching it for EnemyData.ContactDamage; the target's invulnerability spaces the hits.</summary>
     [RequireComponent(typeof(Collider2D))]
     public sealed class ContactDamage : MonoBehaviour
     {
-        private Enemy _owner;
+        private EnemyData _data;
         private Collider2D _collider;
 
         private void Awake()
         {
-            _owner = GetComponentInParent<Enemy>();
+            _data = GetComponentInParent<Enemy>() is { } enemy ? enemy.Data : GetComponentInParent<Boss>().Data;
             _collider = GetComponent<Collider2D>();
         }
 
         private void OnTriggerStay2D(Collider2D other)
         {
-            var damage = _owner.Data.ContactDamage;
+            var damage = _data.ContactDamage;
             if (damage <= 0 || !other.TryGetComponent(out Hurtbox hurtbox)) return;
             Vector2 center = other.bounds.center;
             var away = center - _collider.ClosestPoint(center);

@@ -1009,6 +1009,7 @@ GameObject:
   - component: {fileID: 1864961230}
   - component: {fileID: 1864961232}
   - component: {fileID: 1864961231}
+  - component: {fileID: 1864961233}
   m_Layer: 10
   m_Name: Player
   m_TagString: Untagged
@@ -1293,6 +1294,19 @@ MonoBehaviour:
   _rules: {fileID: 11400000, guid: 936dee22c040cf9498785a63e3a3b2f2, type: 2}
   _combat: {fileID: 11400000, guid: 43dec5afc12508447822c13beedd0cb8, type: 2}
   _gills: {fileID: 11400000, guid: e526034af9ce52649bcc332d26695602, type: 2}
+--- !u!114 &1864961233
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1864961218}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 718385f0271533146b44f516c57adad6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Gene.Player::Gene.Player.PlayerGrab
+  _bite: {fileID: -2113819310267902664, guid: e0bd1c6f9c1c9874ca5d15700c6895b5, type: 3}
 --- !u!1 &1899021459
 GameObject:
   m_ObjectHideFlags: 0
