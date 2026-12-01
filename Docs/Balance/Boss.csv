@@ -1,0 +1,14 @@
+Boss,Pha,Từ % máu,Đòn,Báo trước (giây),Sát thương (ô máu),Cách đối phó,Id
+Hurdia,1,1,Húc thẳng bằng vỏ đầu,0.6,1,Dash xuyên qua hoặc bơi lên trên,hurdia_charge
+Hurdia,1,1,"Cào bới đáy, bắn sỏi",0.5,1,"Đứng xa, bơi cao",hurdia_dig
+Hurdia,2,0.5,Húc liên tiếp 2 lần,0.5,1,Dash ngược hướng lần hai,hurdia_double_charge
+Năm Mắt (Opabinia),1,1,Vòi tóm và kéo,0.6,1,Né ngang; bị tóm thì bấm liên tục,opabinia_grab
+Năm Mắt (Opabinia),1,1,Quét vòi,0.5,1,Pogo trên đầu,opabinia_sweep
+Amplectobelua (cặp),1,1,Hai con lao chéo nhau,0.5,1,"Đứng giữa, dash khi cả hai lao",amplectobelua_cross
+Amplectobelua (cặp),2,Khi một con chết,Con còn lại nhanh hơn 30%,0.4,1,"Giữ khoảng cách, đánh sau đòn",amplectobelua_enrage
+Anomalocaris,1 Săn mồi,1,Lao thẳng qua đấu trường,0.6,2,Dash xuyên qua (Bứt cơ),anomalocaris_charge
+Anomalocaris,1 Săn mồi,1,Càng quét vòng cung,0.6,1,"Bơi ra khỏi tầm, cắn khi nó quay đầu",anomalocaris_claw_sweep
+Anomalocaris,2 Trong tối,0.66,"Khuấy bùn, tấn công từ bóng tối",0.8,1,Dùng Mắt kép để thấy bóng,anomalocaris_dark_strike
+Anomalocaris,2 Trong tối,0.66,Tóm và kéo về miệng,0.6,2,Bấm liên tục để thoát; Vỏ khoáng giảm sát thương,anomalocaris_grab
+Anomalocaris,3 Tuyệt vọng,0.33,Lao liên tiếp 3 lần,0.5,2,Đào xuống thảm để nó mất dấu,anomalocaris_triple_charge
+Anomalocaris,3 Tuyệt vọng,0.33,Đuổi xuống vùng thiếu oxy,0,0,Mang mở rộng: chịu oxy thấp lâu hơn nó,anomalocaris_oxygen_chase

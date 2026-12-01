@@ -4,11 +4,11 @@ Dec 1, 2026 · @(͡• ͜ʖ ͡•) dw
 
 ## 1. Tổng quan kỹ thuật
 
-Dùng Unity 6.3 LTS với URP 2D, khóa phiên bản suốt dự án. Unity 6.3 LTS được hỗ trợ đến tháng 12/2027, đủ cho lộ trình 24 tháng; Unity 6.0 LTS hết hỗ trợ tháng 10/2026 nên không dùng. Kiến trúc ưu tiên đơn giản, hướng dữ liệu (data-driven), để cả người lẫn AI đọc và sửa được dễ dàng. ([nguồn](https://unity.com/releases/unity-6-releases))
+Dùng Unity 6.6 (bản Update `6000.6.8f1`) với URP 2D, khóa phiên bản (DECISIONS D36). Unity khuyên dùng bản Update cho dự án mới; đánh đổi là thời gian hỗ trợ ngắn hơn LTS, nên khi bản LTS kế tiếp ra thì nâng cấp lên một lần và khóa luôn từ đó. Kiến trúc ưu tiên đơn giản, hướng dữ liệu (data-driven), để cả người lẫn AI đọc và sửa được dễ dàng. ([nguồn](https://unity.com/releases/unity-6-releases))
 
 | Mục | Lựa chọn |
 | --- | --- |
-| Engine | Unity 6.3 LTS |
+| Engine | Unity 6.6, khóa bản `6000.6.8f1` (không mở bằng bản khác, không tự nâng cấp) |
 | Render pipeline | URP với 2D Renderer (ánh sáng 2D, shader graph) |
 | Ngôn ngữ | C# |
 | Nền tảng | Windows, macOS, Linux/Steam Deck; Switch sau |
@@ -50,7 +50,7 @@ Thư mục chia theo tính năng (feature), không chia theo loại file. Mỗi 
 Assets/
   _Project/
     Core/            # GameManager, EventBus, Services, SaveSystem
-    Player/          # PlayerController, Abilities/, Body/
+    Player/          # PlayerController, BodyProfile, Locomotion/, Abilities/
     Evolution/       # TraitData, AbilityData, EvolutionService
     Combat/          # Health, Hitbox, Hurtbox, DamageInfo
     Enemies/         # EnemyBrain, States/, từng loài trong Species/
@@ -61,13 +61,19 @@ Assets/
     Art/
       Chapter1_Cambrian/  # .aseprite, tilesets, palettes
       Shared/
+      _Placeholder/       # PH_*: sprite hình học tạo bằng code để test (ngoại lệ duy nhất agent được tạo)
     Scenes/
       Boot.unity
       Chapter1/      # mỗi phòng một scene
   Tests/
     EditMode/
     PlayMode/
-Docs/                # GDD, TDD, Art Bible bản markdown cho AI đọc
+Docs/                # GDD, TDD, Art Bible... bản markdown cho AI đọc; DECISIONS.md
+  Balance.xlsx       # Bảng cân bằng, người sửa bằng Excel
+  Balance/           # <sheet>.csv do tools/xlsx_to_csv.py xuất ra; Unity chỉ đọc thư mục này
+tools/
+  xlsx_to_csv.py     # Chạy ngoài Unity (Python + openpyxl)
+  requirements.txt   # pip install -r tools/requirements.txt
 CLAUDE.md            # Quy tắc cho AI agent (mục 11)
 ```
 
@@ -76,7 +82,9 @@ CLAUDE.md            # Quy tắc cho AI agent (mục 11)
 - Tên class, method: PascalCase; biến private: `_camelCase`; hằng số: PascalCase.
 - Không dùng singleton rải rác. Dịch vụ toàn cục (Save, Audio, Map) đăng ký một lần trong `Services` ở scene Boot.
 - Các hệ thống nói chuyện qua `EventBus` (sự kiện có kiểu, ví dụ `PlayerDied`, `AbilityUnlocked`), không gọi thẳng nhau.
-- Mọi con số cân bằng (máu, sát thương, tốc độ) nằm trong ScriptableObject, không viết cứng trong code.
+- Assembly chỉ phụ thuộc một chiều, không có vòng: `Core` ← `Combat`, `Evolution` ← `Player`. Giao tiếp ngang hàng qua EventBus.
+- Mọi con số cân bằng (máu, sát thương, tốc độ) nằm trong ScriptableObject, không viết cứng trong code. Field cân bằng không có giá trị mặc định; giá trị gán từ asset.
+- Máu và sát thương là `int`. Máu người chơi và sát thương của quái tính theo ô; máu quái và sát thương của người chơi tính theo thang sát thương (cắn = 5).
 - Mỗi file một class, dưới khoảng 300 dòng. File dài hơn thì tách.
 - Dùng `[SerializeField] private` thay cho biến public.
 - Logic thuần (tính sát thương, sinh khối, tiến hóa) viết trong class C# thường, không kế thừa MonoBehaviour, để test bằng EditMode test.
@@ -97,10 +105,12 @@ public class BodyProfile : ScriptableObject
 {
     public string displayName;
     public Medium medium;
-    public float maxSpeed = 6f;
-    public float acceleration = 40f;
-    public float jumpForce = 12f;      // chỉ dùng trên cạn
-    public int baseHealth = 5;
+    // Không có giá trị mặc định: mọi số được importer gán từ Docs/Balance/*.csv
+    public float maxSpeed;
+    public float acceleration;
+    public float deceleration;         // khi thả cần
+    public float jumpForce;            // chỉ dùng trên cạn (từ chapter 2)
+    public int baseHealth;             // theo ô máu
     public RuntimeAnimatorController animator;
 }
 
@@ -113,10 +123,12 @@ public sealed class SwimLocomotion : ILocomotion
 {
     public void Tick(PlayerContext ctx, Vector2 input, float dt)
     {
+        // Dưới nước: không trọng lực, độ nổi 0 (Rigidbody2D.gravityScale = 0)
         var p = ctx.Profile;
         Vector2 target = Vector2.ClampMagnitude(input, 1f) * p.maxSpeed;
+        float rate = input == Vector2.zero ? p.deceleration : p.acceleration;
         ctx.Rb.linearVelocity = Vector2.MoveTowards(
-            ctx.Rb.linearVelocity, target, p.acceleration * dt);
+            ctx.Rb.linearVelocity, target, rate * dt);
     }
 }
 ```
@@ -141,7 +153,7 @@ public sealed class MyomereDash : Ability   // Bứt cơ
     public override void Activate()
     {
         if (!CanUse()) return;
-        ctx.Rb.linearVelocity = ctx.AimDirection * data.Power;
+        ctx.Rb.linearVelocity = ctx.AimDirection * data.Power;   // Power của Bứt cơ = vận tốc dash, unit/s
         ctx.Health.GrantInvulnerability(data.Duration);
         ctx.Cooldowns.Start(data.Id, data.Cooldown);
         ctx.State.Set(PlayerState.Dashing, data.Duration);
@@ -157,7 +169,9 @@ public sealed class MyomereDash : Ability   // Bứt cơ
 - Bản đồ đọc các `AbilityGate` để vẽ biểu tượng cửa bị chặn.
 - Khi sang chapter mới, `EvolutionService` ánh xạ năng lực cũ sang dạng mới (ví dụ `MyomereDash` thành `GroundDash`) theo bảng trong `ChapterData`.
 
-**Cảm giác điều khiển (cần có từ prototype):** coyote time 0,1 giây, input buffer 0,12 giây, hitstop 2–4 frame khi trúng đòn, gia tốc và giảm tốc riêng cho từng dạng cơ thể.
+**Cảm giác điều khiển (cần có từ prototype):** coyote time 0,1 giây, input buffer 0,12 giây, hitstop 2–4 frame khi trúng đòn, gia tốc và giảm tốc riêng cho từng dạng cơ thể (số trong `Docs/Balance/`).
+
+**Hướng đánh và pogo:** đòn đánh theo hướng mặt; giữ lên/xuống thì đánh lên/xuống. Đòn đánh xuống trúng mục tiêu thì đặt vận tốc Y bằng `pogo_bounce_speed` (đặt thẳng, không cộng dồn, vì dưới nước không có trọng lực), và không áp giảm tốc bơi trong `pogo_no_decel_time` giây đầu sau khi nảy.
 
 ## 5. Dữ liệu tiến hóa (ScriptableObject)
 
@@ -179,16 +193,18 @@ public class TraitData : ScriptableObject
     public string Id;
     public TraitSlot Slot;
     public ChapterData Chapter;          // chỉ mở trong kỷ này
-    public int DnaCost = 4;
+    public int DnaCost;                   // gán từ Balance, không có mặc định
     public StatModifier[] Modifiers;      // ví dụ Defense +1, SwimSpeed -15%
-    public string[] SpriteLayersToEnable; // ví dụ "spines"
+    public string[] SpriteLayersToEnable; // ví dụ "weapon_spines" (Art Bible mục 4)
     [TextArea] public string ScienceNote;
 }
 ```
 
 **Quy tắc thời kỳ trong code:** `EvolutionService.CanEquip(trait)` trả về false nếu `trait.Chapter` khác chapter hiện tại. Khi sang chapter mới, các trait cũ chuyển thành "di sản gen": giữ lại 25% giá trị `Modifiers`, bỏ phần hình ảnh.
 
-**Nguồn số liệu:** các con số cân bằng được quản lý trong một bảng tính, rồi nhập vào asset bằng một Editor script đọc CSV. Nhờ vậy chỉnh cân bằng không cần mở từng asset.
+**Nguồn số liệu:** các con số cân bằng được quản lý trong `Docs/Balance.xlsx`. `python tools/xlsx_to_csv.py` (openpyxl, chạy ngoài Unity) xuất mỗi sheet thành `Docs/Balance/<sheet>.csv`, lấy giá trị đã tính của công thức (file phải được lưu bằng Excel trước). Mỗi sheet dữ liệu có cột `Id` ASCII làm khóa; dòng không có `Id` (ví dụ dòng Tổng) bị bỏ qua. Một Editor script trong Unity chỉ đọc CSV và ghi vào asset. Nhờ vậy chỉnh cân bằng không cần mở từng asset.
+
+**Mua đặc điểm:** DNA không khóa theo kỷ và mang sang chapter sau. Mua một đặc điểm là mở khóa vĩnh viễn trong kỷ đó; mua và đổi đặc điểm ở mọi ổ gen, đổi miễn phí. `CanEquip` vẫn kiểm tra kỷ.
 
 ## 6. Chiến đấu và AI quái
 
@@ -250,6 +266,7 @@ public class SaveData
 ```
 
 - Ghi ra JSON trong `Application.persistentDataPath`, 3 khe. Ghi vào file tạm rồi đổi tên để không hỏng save khi mất điện.
+- Mỗi lần lưu, giữ bản trước dưới dạng `.bak`. Khi đọc, file chính hỏng thì dùng `.bak`.
 - Trường `Version` để chuyển đổi save cũ khi cập nhật game.
 - Không lưu tham chiếu đến asset, chỉ lưu Id dạng chuỗi.
 
@@ -280,8 +297,8 @@ Nguyên tắc: mọi thứ phải nằm đúng lưới pixel 16 PPU, không bao 
 **Quy trình một sprite**
 
 1. Vẽ hoặc tạo bản nháp bằng AI (mục 11), rồi chỉnh lại trong Aseprite bằng đúng palette của vùng.
-2. Đặt tên tag animation trong Aseprite theo chuẩn: `idle`, `move`, `attack`, `hurt`, `death`.
-3. Đặt tên layer cho sprite ghép: `body`, `head`, `weapon, defense, sense (theo Art Bible mục 4)`.
+2. Đặt tên tag animation trong Aseprite theo chuẩn: `idle`, `move`, `attack`, `hurt`, `death`; nhân vật thêm `dash`, `attack_up`, `attack_down`, `evolve` (Art Bible mục 6).
+3. Đặt tên layer cho sprite ghép: `body`, `head`, và một layer cho mỗi lựa chọn đặc điểm theo mẫu `<ô>_<lựa chọn>` (chapter 1: `weapon_spines`, `weapon_teeth`, `defense_shell`, `defense_soft`, `sense_lateral`, `sense_glow`; Art Bible mục 4).
 4. Lưu file vào `Art/ChapterX/`. 2D Aseprite Importer tự tạo sprite, animation clip theo tag và layer.
 5. Một Editor script kiểm tra: đúng palette, đúng kích thước theo Art Bible, đủ tag bắt buộc. Sai thì báo lỗi trong Console.
 
@@ -361,7 +378,7 @@ Mỗi vòng 2 tuần kết thúc bằng một bản build chơi được; phản
 ```markdown
 # Gene Cradle – quy tắc cho AI agent
 - Đọc Docs/TDD.md và Docs/GDD.md trước khi sửa code.
-- Unity 6.3 LTS, URP 2D, C#. PPU = 16, độ phân giải nội bộ 640x360.
+- Unity 6.6 (`6000.6.8f1`), URP 2D, C#. PPU = 16, độ phân giải nội bộ 640x360.
 - Code đặt trong Assets/_Project/<Feature>/, mỗi feature có asmdef riêng.
 - Không viết cứng số cân bằng: dùng ScriptableObject trong Data/.
 - Các hệ thống giao tiếp qua EventBus, không gọi thẳng nhau.

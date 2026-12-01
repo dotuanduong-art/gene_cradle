@@ -1,0 +1,58 @@
+# DECISIONS — Gene Cradle
+
+Sổ quyết định. Mỗi dòng: ngày, quyết định, lý do. Quyết định mới ghi thêm xuống cuối; quyết định bị thay thì ghi dòng mới, không xóa dòng cũ.
+
+## Thứ tự ưu tiên khi tài liệu mâu thuẫn
+
+**Balance > LDD > Art Bible > TDD > GDD.** Thư mục `Docs/` trong repo là nguồn sự thật.
+
+## 2026-12-01 — Phiên duyệt M0
+
+| # | Chủ đề | Quyết định | Lý do | File sửa |
+| --- | --- | --- | --- | --- |
+| D01 | Thứ tự ưu tiên tài liệu | Balance > LDD > Art Bible > TDD > GDD | Tài liệu chi tiết hơn và gần code hơn thì thắng | CLAUDE.md |
+| D02 | Kế hoạch M0 | Duyệt 3 thay đổi: thêm T4 khung asmdef; kéo importer cân bằng lên trước locomotion; cài Editor là việc của người | Xem `PLAN_M0.md` | PLAN_M0.md |
+| D03 | Phiên bản Unity | **Đã thay thế bởi D36.** Khóa `6000.3.4f1`. Không bao giờ mở project bằng bản 6.6 | Máy có cả 6.3 và 6.6; mở nhầm sẽ nâng cấp project không quay lại được | CLAUDE.md |
+| D04 | Phụ thuộc assembly | `Core` ← `Combat`, `Evolution` ← `Player`. Chỉ phụ thuộc một chiều, không vòng; giao tiếp ngang hàng qua EventBus | Mã mẫu TDD cần `Player` dùng `AbilityData` và `Health` | CLAUDE.md, TDD |
+| D05 | Vị trí BodyProfile | Class ở `Player/`, asset ở `Data/` | Dạng cơ thể là dữ liệu của nhân vật | TDD |
+| D06 | Nguồn số cân bằng | `tools/xlsx_to_csv.py` (openpyxl, chạy ngoài Unity) xuất mỗi sheet của `Balance.xlsx` thành `Docs/Balance/<sheet>.csv`, lấy giá trị đã tính. Mỗi sheet dữ liệu có cột `Id` ASCII làm khóa. Importer trong Unity chỉ đọc CSV | Người chỉnh trong bảng tính; Unity không phải đọc xlsx | CLAUDE.md, TDD, Balance.xlsx |
+| D07 | Bơi dưới nước | Không trọng lực, độ nổi 0. Giảm tốc 30 unit/s². Nút Nhảy không dùng ở chapter 1 (để dành chapter 2) | Bơi 8 hướng tự do | Balance, GDD |
+| D08 | Pogo | Đòn cắn xuống trúng mục tiêu thì đặt vận tốc Y = +8 unit/s | Dưới nước không có trọng lực nên dùng vận tốc đặt thẳng | Balance |
+| D09 | Kiểu số | Máu và sát thương dùng `int`. Hàm răng = 8 sát thương (ghi thẳng, không nhân 1,5). Máu người chơi và sát thương quái tính theo ô; máu quái và sát thương người chơi theo thang sát thương. Hai thang riêng | Tránh số lẻ 7,5 | Balance, LDD_Ch1 |
+| D10 | Sprite tạm | Agent được tạo sprite placeholder hình học bằng code (ô vuông, chữ nhật, caro) trong `Art/_Placeholder/`, tên bắt đầu `PH_`. Ngoại lệ duy nhất của quy tắc "không tạo art" | Cần sprite để test Pixel Perfect | CLAUDE.md |
+| D11 | ProjectSettings | Được sửa `ProjectSettings/` trong T6 và T10; liệt kê từng thay đổi trong mô tả PR | Cần cho Preset, layer vật lý, ma trận va chạm | PLAN_M0.md |
+| D12 | Tên tài liệu | Thư mục `Docs/`; file: GDD.md, TDD.md, ArtBible.md, LDD_Ch1.md, LDD_Ch2-4.md, LoreBible.md, Bestiary.md, AudioDesign.md, UIUX.md, QAPlan.md; `Balance.xlsx` + `Balance/` (CSV) | Khớp bảng trong CLAUDE.md | CLAUDE.md |
+| D13 | Boss chapter 4 | Smilodon là mini-boss V4, Kẻ Gieo là boss cuối | Theo LDD_Ch2-4 | GDD, Bestiary |
+| D14 | Hướng cắn | Theo hướng mặt; giữ lên/xuống thì cắn lên/xuống | Để pogo hoạt động | GDD |
+| D15 | Báo trước đòn tối thiểu | Quái thường 0,3 giây; mini-boss 0,4 giây; boss 0,5 giây | Amplectobelua pha 2 có 0,4 giây | ArtBible |
+| D16 | Kích thước sprite | Art Bible là chuẩn | Chi tiết hơn, gắn với hitbox | GDD |
+| D17 | Layer sprite ghép | `body`, `head` + một layer cho mỗi lựa chọn: `weapon_spines`, `weapon_teeth`, `defense_shell`, `defense_soft`, `sense_lateral`, `sense_glow` (tên chapter 1; chapter sau theo cùng mẫu `<ô>_<lựa chọn>`). Bỏ "thân, đầu, phụ kiện" | Mỗi ô có 2 lựa chọn, một layer không đủ | ArtBible, TDD, GDD |
+| D18 | Tag animation | Thêm `dash`, `attack_up`, `attack_down`, `evolve` vào bộ `idle, move, attack, hurt, death` | Thiếu tag cho dash, cắn lên/xuống, tiến hóa | ArtBible, TDD |
+| D19 | Quy tắc thời kỳ | "Không có chân ở kỷ Cambri, không có công cụ trước thời người cổ." Nhánh nhân vật là thú có vú nên không có lông vũ | Câu cũ sai: đã có lông vũ từ kỷ Jura | GDD |
+| D20 | Haikouichthys | "Khoảng 520 triệu năm trước" | Khớp với Chengjiang | LDD_Ch1, Bestiary |
+| D21 | DNA | DNA không khóa theo kỷ, mang sang chapter sau; đặc điểm vẫn khóa theo kỷ. Mua đặc điểm là mở khóa vĩnh viễn trong kỷ đó; đủ 26 DNA mua cả 6 (cho người chơi 100%). Mua và đổi ở mọi ổ gen, đổi miễn phí. 6 DNA của Anomalocaris tiêu ở chapter 2 | Giải chỗ DNA của boss vô dụng và câu hỏi mở về đổi đặc điểm | LDD_Ch1, GDD, Balance |
+| D22 | Oxy | Sức chứa 6 giây; hết thì mất 1 ô máu mỗi 3 giây. Mang mở rộng: sức chứa 18 giây, mất 1 ô mỗi 9 giây. Vòng oxy hiển thị % còn lại của sức chứa | Balance chỉ có tốc độ mất máu | Balance, LDD_Ch1 |
+| D23 | Dash | "Công suất" của Bứt cơ là vận tốc dash, đơn vị unit/s: 14 unit/s trong 0,2 giây | Đơn vị cũ không rõ | Balance |
+| D24 | Bất tử khi lao | Chỉ giữ ở sheet Năng lực (Thời lượng của Bứt cơ), xóa khỏi sheet Người chơi | Trùng hai chỗ | Balance |
+| D25 | Giá trị mặc định | Không đặt giá trị mặc định cho số cân bằng trong code; field để trống, gán từ asset | Tránh số viết cứng | TDD |
+| D26 | Thư mục Player | Dùng `Player/Locomotion/` theo CLAUDE.md | Khớp CLAUDE.md | TDD |
+| D27 | Số năng lực | 16 năng lực chìa khóa + 2 năng lực cơ bản ở màn mở đầu | GDD ghi 18 nhưng chỉ liệt kê 16 | GDD |
+| D28 | Thứ tự năng lực Ch3, Ch4 và cấu trúc lore | Theo LDD_Ch2-4 và LoreBible: mỗi chapter 3 phù điêu + 3 Tiếng Vọng | Ưu tiên LDD | GDD |
+| D29 | Gấu chapter 4 | Gấu hang là mini-boss V2. Arctodus là elite tùy chọn ở V3 (châu Mỹ) | Đúng địa lý | Bestiary, LDD_Ch2-4 |
+| D30 | Rung màn | Thanh trượt 0–100% theo UI/UX | Backlog ghi bật/tắt | Backlog |
+| D31 | Save dự phòng | Mỗi lần lưu giữ bản trước dạng `.bak` | QA Plan yêu cầu bản dự phòng | TDD |
+
+## 2026-12-01 — Chốt bổ sung sau khi duyệt
+
+| # | Chủ đề | Quyết định | Lý do | File sửa |
+| --- | --- | --- | --- | --- |
+| D32 | Công suất Mắt kép, Đào bùn | Mắt kép: bán kính nhìn trong vùng tối 6 ô. Đào bùn: tốc độ trong bùn 4 unit/s | Thay "chưa chốt" trong sheet Năng lực | Balance |
+| D33 | Báo trước đòn của elite | Elite dùng cùng mốc với mini-boss: 0,4 giây (bổ sung D15) | D15 chưa nói elite | ArtBible |
+| D34 | Pogo | Vận tốc nảy 10 unit/s (thay số 8 ở D08). Không áp giảm tốc bơi trong 0,1 giây đầu sau khi nảy (`pogo_no_decel_time`) | Với 8 unit/s và giảm tốc 30 unit/s² pogo chỉ lên được khoảng 1 ô | Balance, TDD |
+| D35 | Phụ thuộc Python | `tools/requirements.txt` ghi openpyxl cho `tools/xlsx_to_csv.py` | Cài lại được trên máy khác | tools/ |
+
+## 2026-12-01 — Đổi phiên bản Unity
+
+| # | Chủ đề | Quyết định | Lý do | File sửa |
+| --- | --- | --- | --- | --- |
+| D36 | Phiên bản Unity (thay D03) | Khóa `6000.6.8f1` (Unity 6.6, bản Update). Không mở project bằng bản khác và không tự nâng cấp. Khi bản LTS kế tiếp ra thì nâng cấp lên một lần (quyết định riêng) và khóa luôn từ đó | Máy chỉ dùng bản 6000.6.8f1; Unity khuyên dùng bản Update cho dự án mới. Đánh đổi: bản Update có thời gian hỗ trợ ngắn hơn LTS | CLAUDE.md, TDD, PLAN_M0 |

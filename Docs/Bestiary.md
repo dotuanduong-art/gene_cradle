@@ -22,7 +22,7 @@ Danh sách đầy đủ và hành vi trong game nằm ở [LDD Chapter 1, mục 
 
 | Loài | Vai trò | Sự thật cho bách khoa |
 | --- | --- | --- |
-| Haikouichthys | Dạng nhân vật, bầy hoang | Khoảng 518 triệu năm trước, dài khoảng 2,5 cm, có hộp sọ rõ ràng; một trong những sinh vật giống cá sớm nhất |
+| Haikouichthys | Dạng nhân vật, bầy hoang | Khoảng 520 triệu năm trước, dài khoảng 2,5 cm, có hộp sọ rõ ràng; một trong những sinh vật giống cá sớm nhất |
 | Pikaia | Tham chiếu dây sống | Có dây sống và khối cơ phân đốt; hóa thạch ở Burgess Shale |
 | Marrella | Creep | Chân khớp nhỏ rất phổ biến ở Burgess Shale |
 | Bọ ba thùy | Creep | Vỏ khoáng cứng; có thể khó bị Anomalocaris cắn vỡ |
@@ -85,11 +85,11 @@ Thế giới của những động vật có vú khổng lồ và người cổ.
 | Voi ma mút lông (Mammuthus primigenius) | Quái trung lập | Tiến hóa từ voi ma mút thảo nguyên khoảng 800.000 năm trước ở Siberia | — |
 | Tê giác lông (Coelodonta) | Elite | Thú lớn có lông dày và sừng lớn | — |
 | Nai sừng khổng lồ (Megaloceros) | Quái trung lập | Bộ sừng cực lớn | Sải sừng |
-| Gấu hang (Ursus spelaeus) | Quái thường | Sống trong hang ở châu Âu thời băng hà | Chế độ ăn |
+| Gấu hang (Ursus spelaeus) | Mini-boss (V2 Hang Gấu) | Sống trong hang ở châu Âu thời băng hà | Chế độ ăn |
 | Sư tử hang (Panthera spelaea) | Quái thường | Họ hàng gần với sư tử ngày nay | — |
 | Linh cẩu hang | Creep (bầy) | Săn theo bầy, dọn xác | — |
-| Gấu mặt ngắn (Arctodus simus) | Mini-boss | Một trong những thú ăn thịt lớn nhất ở Bắc Mỹ thời băng hà | Khối lượng |
-| Smilodon | Boss | Mèo răng kiếm, tuyệt chủng cuối Pleistocene | Khu vực sống (châu Mỹ) |
+| Gấu mặt ngắn (Arctodus simus) | Elite tùy chọn (V3, phía châu Mỹ) | Một trong những thú ăn thịt lớn nhất ở Bắc Mỹ thời băng hà | Khối lượng |
+| Smilodon | Mini-boss (V4 Trại Lửa) | Mèo răng kiếm, tuyệt chủng cuối Pleistocene | Khu vực sống (châu Mỹ) |
 | Kẻ Gieo | Boss cuối | Hư cấu (Elder Thing), dựa trên truyện của Lovecraft | — |
 
 **Lưu ý địa lý:** Smilodon và Arctodus sống ở châu Mỹ; gấu hang, sư tử hang ở châu Âu. Chapter 4 có thể chia hai vùng theo hai lục địa, nối bằng cầu đất Beringia để đúng địa lý.

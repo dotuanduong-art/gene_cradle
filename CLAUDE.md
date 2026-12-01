@@ -89,7 +89,7 @@ hãy nói rõ người cần chơi thử cái gì, ở phòng nào. Đừng tuy�
 ## PHẦN 2 — Thông tin dự án
 
 ### Stack
-- Unity **6.3 LTS**, URP với 2D Renderer, C#.
+- Unity **6.6, khóa bản `6000.6.8f1`**, URP với 2D Renderer, C#. **Không mở project bằng bản khác và không tự nâng cấp** (DECISIONS D36).
 - Pixel art: **PPU = 16**, độ phân giải nội bộ **640×360**, Pixel Perfect Camera, Filter Mode = Point.
 - Package: Input System, Cinemachine, 2D Tilemap + Extras, 2D Aseprite Importer, 2D Animation,
   Addressables, Localization, UI Toolkit, Unity Test Framework.
@@ -101,8 +101,13 @@ hãy nói rõ người cần chơi thử cái gì, ở phòng nào. Đừng tuy�
 | `Docs/GDD.md` | Mọi task gameplay |
 | `Docs/TDD.md` | Mọi task code: kiến trúc, quy ước, pipeline |
 | `Docs/ArtBible.md` | Mọi task liên quan sprite, palette, animation, VFX, UI |
-| `Docs/LDD_Ch1.md` (v.v.) | Task về màn chơi, quái, boss của chapter đó |
-| `Docs/Balance.csv` | Mọi con số: máu, sát thương, tốc độ, chi phí DNA |
+| `Docs/LDD_Ch1.md`, `Docs/LDD_Ch2-4.md` | Task về màn chơi, quái, boss của chapter đó |
+| `Docs/Balance.xlsx` + `Docs/Balance/*.csv` | Mọi con số: máu, sát thương, tốc độ, chi phí DNA. Người sửa `.xlsx` bằng Excel; `python tools/xlsx_to_csv.py` xuất CSV; Unity chỉ đọc CSV, khóa là cột `Id` |
+| `Docs/DECISIONS.md` | Trước mọi task: các quyết định đã chốt |
+| `Docs/LoreBible.md`, `Docs/Bestiary.md` | Task về lore, tên loài, nội dung bách khoa |
+| `Docs/UIUX.md`, `Docs/AudioDesign.md`, `Docs/QAPlan.md` | Task UI, âm thanh, test |
+
+**Khi tài liệu mâu thuẫn, ưu tiên: Balance > LDD > Art Bible > TDD > GDD.** Báo ra chỗ mâu thuẫn và ghi quyết định vào `Docs/DECISIONS.md`.
 
 ### Bản đồ thư mục
 ```
@@ -116,15 +121,17 @@ Assets/_Project/
   UI/         UI Toolkit (UXML/USS) + controller
   Audio/      AudioService, mixer
   Data/       ScriptableObject asset (không chứa code)
-  Art/        .aseprite, tileset, palette. Agent KHÔNG tạo file trong Art/.
+  Art/        .aseprite, tileset, palette. Agent KHÔNG tạo file trong Art/,
+              trừ Art/_Placeholder/PH_* (xem "Không bao giờ").
   Scenes/     Boot.unity + ChapterN/Room_<Vùng>_<Số>.unity
 Assets/Tests/ EditMode/, PlayMode/
 ```
 
 ### Quy tắc kiến trúc
-- Mỗi feature có Assembly Definition riêng. Feature không tham chiếu chéo trực tiếp; giao tiếp qua `EventBus` với sự kiện có kiểu.
+- Mỗi feature có Assembly Definition riêng. Chỉ phụ thuộc theo một chiều, không có vòng phụ thuộc; giao tiếp ngang hàng qua `EventBus` với sự kiện có kiểu.
+  Sơ đồ: `Core` ← `Combat`, `Evolution` ← `Player` (Player được tham chiếu Combat và Evolution; Core không tham chiếu ai).
 - Không có singleton rải rác. Dịch vụ toàn cục đăng ký trong `Services` ở scene `Boot`.
-- **Không viết cứng số cân bằng.** Mọi số nằm trong ScriptableObject ở `Data/`, nhập từ `Docs/Balance.csv`.
+- **Không viết cứng số cân bằng.** Mọi số nằm trong ScriptableObject ở `Data/`, nhập từ `Docs/Balance/*.csv`. Field cân bằng không có giá trị mặc định trong code.
 - Logic thuần (sát thương, sinh khối, tiến hóa, quy tắc thời kỳ, save) viết trong class C# thường để test được bằng EditMode.
 - Năng lực mới = một class kế thừa `Ability` + một `AbilityData` asset. Không sửa `PlayerController` để thêm năng lực.
 - **Quy tắc thời kỳ:** trait chỉ trang bị được trong chapter của nó (`EvolutionService.CanEquip`). Không bao giờ bỏ qua kiểm tra này.
@@ -161,5 +168,8 @@ Task chỉ được coi là xong khi:
 ### Không bao giờ
 - Bịa thông tin cổ sinh vật (tên loài, thời kỳ, giải phẫu). Không chắc thì hỏi hoặc ghi `TODO(science)`.
 - Tạo hay sửa file pixel art. Art do người làm theo `Docs/ArtBible.md`.
+  Ngoại lệ duy nhất: sprite placeholder hình học (ô vuông, chữ nhật, caro) tạo bằng code để test,
+  đặt trong `Art/_Placeholder/`, tên bắt đầu bằng `PH_`.
+- Mở project bằng Unity khác `6000.6.8f1`, hoặc tự nâng cấp phiên bản Unity / package của project (sẽ nâng cấp project không quay lại được). Nâng cấp chỉ làm khi có quyết định mới trong `Docs/DECISIONS.md`.
 - Xóa hay tạo lại file `.meta`.
 - Tắt test để làm CI xanh.

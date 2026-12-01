@@ -51,7 +51,7 @@ Chapter cuối trả lại cho người chơi cảm giác mạnh: nhân vật to
 | --- | --- | --- | --- | --- |
 | V1 Thảo Nguyên Ma Mút | Đồng cỏ lạnh, đàn voi ma mút lông | Đàn thú lớn là vật cản và chỗ trú gió; bão tuyết theo chu kỳ | Linh cẩu hang theo bầy | Lớp lông mỡ (chịu lạnh) |
 | V2 Hang Gấu | Hệ thống hang đá vôi | Gấu hang ngủ đông: đánh thức là nguy | Gấu hang | Đứng thẳng (với cao, nhìn xa) |
-| V3 Thung Lũng Sông Băng | Sông băng và vực nứt | Tê giác lông húc; băng nứt dưới chân | Tê giác lông | Chạy bền (dash xa) |
+| V3 Thung Lũng Sông Băng | Sông băng và vực nứt | Tê giác lông húc; băng nứt dưới chân | Tê giác lông; Arctodus (elite tùy chọn, phía châu Mỹ) | Chạy bền (dash xa) |
 | V4 Trại Lửa | Hang có người cổ ở | Shoggoth mang hình chính nhân vật; học giữ lửa | Màn Shoggoth, mini-boss Smilodon | Công cụ và lửa |
 | V5 Núi Điên Loạn | Dãy núi băng, thành phố Elder Thing dưới băng | Kiến trúc khổng lồ, không có sinh vật tự nhiên; chỉ có ổ gen và bản lỗi | Boss cuối Kẻ Gieo | — |
 

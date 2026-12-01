@@ -1,0 +1,22 @@
+Thông số,Giá trị,Đơn vị,Ghi chú,Id
+Máu khởi đầu,5,ô máu,"Dạng dây sống, đầu chapter 1",start_health
+Sát thương cắn,5,sát thương,Nhân 5 để nâng cấp chia nhỏ được; xem sheet Nâng cấp cắn,bite_damage
+Tốc độ bơi,6,unit/s,Nhánh Thân mềm: +20%; Vỏ khoáng: −15%,swim_speed
+Gia tốc,40,unit/s²,,swim_acceleration
+Bất tử sau khi trúng đòn,1,giây,,hurt_invuln_time
+Sinh khối cho +1 máu tối đa,30,điểm,,biomass_per_heart
+Trần máu thêm mỗi vùng,2,ô máu,Chống farm vô hạn,region_heart_cap
+Coyote time,0.1,giây,,coyote_time
+Input buffer,0.12,giây,,input_buffer
+Hitstop khi trúng đòn,3,frame,2–4 frame tùy sức đòn,hitstop_frames
+Hồi đòn cắn,0.35,giây,Tốc độ đánh,bite_cooldown
+Tầm cắn,1.2,ô,Dạng dây sống,bite_range
+Lực đẩy lùi khi bị đánh,6,unit/s,,knockback_speed
+Sinh khối mỗi đòn trúng,1,điểm,Ngoài phần rơi khi giết,biomass_per_hit
+Sát thương pogo,5,sát thương,Bằng đòn cắn,pogo_damage
+"Sát thương môi trường (gai, bùn độc)",1,ô máu,Cộng đưa về điểm an toàn gần nhất,env_damage
+Chu kỳ mất máu khi hết oxy,3,giây / 1 ô máu,Chỉ khi oxy đã cạn. Mang mở rộng: nhân hệ số ở sheet Năng lực (×3 = 9 giây),oxygen_drain_period
+Giảm tốc bơi,30,unit/s²,Khi thả cần (D07),swim_deceleration
+Vận tốc nảy pogo,10,unit/s,"Đặt vận tốc Y khi cắn xuống trúng mục tiêu (D08, D34)",pogo_bounce_speed
+Sức chứa oxy,6,giây,Mang mở rộng: nhân hệ số ở sheet Năng lực (×3 = 18 giây). Vòng oxy hiển thị % còn lại (D22),oxygen_capacity
+Thời gian không giảm tốc sau pogo,0.1,giây,Bỏ giảm tốc bơi trong khoảng này sau khi nảy (D34),pogo_no_decel_time

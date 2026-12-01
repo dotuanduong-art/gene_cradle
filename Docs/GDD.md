@@ -36,7 +36,7 @@ Metroidvania 2D pixel art, làm bằng Unity, phát hành trước trên PC (Ste
 | Rain World | Hệ sinh thái sống, kẻ săn mồi đáng sợ |
 | Blasphemous | Pixel art tối, chi tiết |
 
-**Điểm khác biệt:** ability gating của metroidvania gắn với tiến hóa thật (mắt, phổi, chân, lông vũ), trên nền bối cảnh địa chất chính xác và một lớp bí ẩn kinh dị vũ trụ.
+**Điểm khác biệt:** ability gating của metroidvania gắn với tiến hóa thật (mắt, phổi, chân, lớp lông), trên nền bối cảnh địa chất chính xác và một lớp bí ẩn kinh dị vũ trụ.
 
 ## 2. Cốt truyện và lore
 
@@ -65,7 +65,7 @@ Câu chuyện được kể gần như không bằng lời: qua phù điêu, ký
 - **Phá ổ gen:** người chơi trở thành sinh vật bình thường, có thể chết. Sự sống trên Trái Đất được tự do tiến hóa.
 - **Hợp nhất:** người chơi thay thế Kẻ Gieo và trở thành Elder Thing mới. Cảnh cuối là loài người đầu tiên nhìn lên bầu trời.
 
-Một kết thúc ẩn thứ ba (Shoggoth) chỉ mở khi thu đủ toàn bộ ký ức Tiếng Vọng.
+Một kết thúc ẩn thứ ba (Shoggoth) chỉ mở khi thu đủ 24 mảnh lore (mỗi chapter 3 phù điêu + 3 ký ức Tiếng Vọng, xem Lore Bible).
 
 ## 3. Core loop
 
@@ -83,9 +83,9 @@ Mọi hệ thống phục vụ một ý: cơ thể thay đổi thì cách chơi 
 
 | Hành động | Tay cầm | Bàn phím | Ghi chú |
 | --- | --- | --- | --- |
-| Di chuyển | Cần trái | WASD | Dưới nước: 8 hướng; trên cạn: trái/phải |
-| Tấn công chính | X | J | Cắn, cào, húc tùy dạng cơ thể |
-| Nhảy / bơi vọt | A | Space | Giữ để nhảy cao hơn |
+| Di chuyển | Cần trái | WASD | Dưới nước: 8 hướng, không trọng lực, độ nổi 0; trên cạn: trái/phải |
+| Tấn công chính | X | J | Cắn, cào, húc tùy dạng cơ thể. Đánh theo hướng mặt; giữ lên/xuống thì đánh lên/xuống (đánh xuống trúng = pogo) |
+| Nhảy | A | Space | Không dùng ở chapter 1. Từ chapter 2: giữ để nhảy cao hơn |
 | Lao (dash) | R2 | Shift | Có bất tử ngắn |
 | Năng lực đặc biệt | Y | K | Tùy năng lực chìa khóa đang chọn |
 | Chọn năng lực | L1/R1 | Q/E | Chuyển giữa các năng lực đã có |
@@ -101,8 +101,8 @@ Mọi hệ thống phục vụ một ý: cơ thể thay đổi thì cách chơi 
 ### 4.3 Tiến hóa
 
 - **Năng lực chìa khóa:** 4 cái mỗi chapter, bắt buộc, dùng để chặn đường. Mang sang chapter sau theo dạng phù hợp (ví dụ Bứt cơ dưới nước thành lướt trên cạn).
-- **Đặc điểm nhánh:** 3 ô (Vũ khí, Phòng thủ, Giác quan), mỗi ô 2 lựa chọn riêng của từng kỷ. Không chặn đường chính, mỗi nhánh mở một bí mật riêng.
-- **Quy tắc thời kỳ:** chỉ tiến hóa được những gì có thật trong kỷ đó. Không có chân ở kỷ Cambri, không có lông vũ trước kỷ Phấn trắng.
+- **Đặc điểm nhánh:** 3 ô (Vũ khí, Phòng thủ, Giác quan), mỗi ô 2 lựa chọn riêng của từng kỷ. Không chặn đường chính, mỗi nhánh mở một bí mật riêng. Mua một đặc điểm là mở khóa vĩnh viễn trong kỷ đó; mua và đổi đặc điểm ở mọi ổ gen, đổi miễn phí.
+- **Quy tắc thời kỳ:** chỉ tiến hóa được những gì có thật trong kỷ đó. Không có chân ở kỷ Cambri, không có công cụ trước thời người cổ. (Nhánh của nhân vật là thú có vú nên không có lông vũ.)
 - **Sang chapter mới:** đặc điểm nhánh cũ chuyển thành một chỉ số cộng thêm nhỏ ("di sản gen"), và ô được làm trống cho lựa chọn của kỷ mới.
 
 ### 4.4 Sinh khối và DNA
@@ -110,8 +110,8 @@ Mọi hệ thống phục vụ một ý: cơ thể thay đổi thì cách chơi 
 | Tài nguyên | Cách có | Dùng để | Giới hạn |
 | --- | --- | --- | --- |
 | Sinh khối | Giết quái, ăn xác | Đầy thanh thì +1 máu tối đa | Mỗi vùng tối đa +2 |
-| Mảnh DNA | Elite, boss, bí mật | Mở đặc điểm nhánh tại ổ gen | 3–5 mảnh mỗi đặc điểm |
-| Ký ức Tiếng Vọng | Bí mật khó | Mở lore và kết thúc ẩn | 6 mỗi chapter |
+| Mảnh DNA | Elite, boss, bí mật | Mở đặc điểm nhánh tại ổ gen | 3–5 mảnh mỗi đặc điểm; không khóa theo kỷ, mang sang chapter sau |
+| Mảnh lore | Phù điêu (gần đường chính), ký ức Tiếng Vọng (bí mật khó) | Mở lore và kết thúc ẩn | 6 mỗi chapter: 3 phù điêu + 3 Tiếng Vọng |
 
 ### 4.5 Chết và hồi sinh
 
@@ -131,11 +131,11 @@ Game có một màn mở đầu và 4 chapter. Nhân vật đi theo dòng tiến
 
 | Chapter | Thời kỳ | Môi trường | Dạng cơ thể | Năng lực chìa khóa | Boss | Sự kiện kết thúc |
 | --- | --- | --- | --- | --- | --- | --- |
-| Mở đầu (20–30 phút) | Ediacara, cuối Tiền Cambri | Biển sâu, thành phố Elder Thing dưới đáy | Khối tế bào mềm | Không (học bơi, ăn) | Không; Shoggoth đuổi | Thoát khỏi phòng thí nghiệm |
+| Mở đầu (20–30 phút) | Ediacara, cuối Tiền Cambri | Biển sâu, thành phố Elder Thing dưới đáy | Khối tế bào mềm | 2 năng lực cơ bản (bơi, ăn), không phải năng lực chìa khóa | Không; Shoggoth đuổi | Thoát khỏi phòng thí nghiệm |
 | 1 | Cambri | Biển nông, rạn archaeocyath, thảm vi khuẩn | Sinh vật dây sống giống Haikouichthys | Bứt cơ, Mắt kép, Đào bùn, Mang mở rộng | Anomalocaris | Lở bùn, vực thiếu oxy |
 | 2 | Devon ("kỷ nguyên của cá") | Sông, đầm lầy ven biển, những khu rừng đầu tiên | Cá vây thùy, rồi sinh vật giống Tiktaalik | Hàm, Phổi (lên cạn ngắn), Vây thùy (bò, chống người), Vảy giáp | Dunkleosteus | Tuyệt chủng cuối Devon, biển mất oxy |
-| 3 | Phấn trắng | Rừng có hoa, đồng bằng, hang động | Thú nhỏ hoạt động đêm | Leo trèo, Đào hang, Khứu giác (thấy dấu vết), Hàm khỏe (kiểu Repenomamus) | Tyrannosaurus rex | Thiên thạch Chicxulub: chạy xuống hang trước sóng nhiệt |
-| 4 | Băng hà (Pleistocene) | Thảo nguyên băng, sông băng, núi băng phía Nam | Thú lớn lông dày, rồi vượn người sơ khai | Lớp lông mỡ (chịu lạnh), Chạy bền, Đứng thẳng, Công cụ và lửa | Smilodon; boss cuối: Kẻ Gieo | Thành phố Elder Thing dưới băng, kết thúc game |
+| 3 | Phấn trắng | Rừng có hoa, đồng bằng, hang động | Thú nhỏ hoạt động đêm | Leo trèo, Hàm khỏe (kiểu Repenomamus), Khứu giác (thấy dấu vết), Đào hang | Tyrannosaurus rex | Thiên thạch Chicxulub: chạy xuống hang trước sóng nhiệt |
+| 4 | Băng hà (Pleistocene) | Thảo nguyên băng, sông băng, núi băng phía Nam | Thú lớn lông dày, rồi vượn người sơ khai | Lớp lông mỡ (chịu lạnh), Đứng thẳng, Chạy bền, Công cụ và lửa | Boss cuối: Kẻ Gieo (Smilodon là mini-boss V4) | Thành phố Elder Thing dưới băng, kết thúc game |
 
 **Vì sao chọn dòng tiến hóa này:** nó nối thẳng từ những sinh vật có dây sống đầu tiên đến con người, nên cảnh kết có sức nặng. Khủng long và các loài ngoài dòng này xuất hiện làm quái và boss.
 
@@ -147,7 +147,7 @@ Game có một màn mở đầu và 4 chapter. Nhân vật đi theo dòng tiến
 
 Mỗi chapter đổi hẳn cách di chuyển: hai chapter đầu ở dưới nước, chapter Devon là bước chuyển lên cạn, hai chapter cuối trên cạn.
 
-&#91;embedded content: tiến trình cơ thể · 5 thời kỳ, 18 năng lực\]
+&#91;embedded content: tiến trình cơ thể · 5 thời kỳ, 16 năng lực chìa khóa + 2 năng lực cơ bản ở màn mở đầu\]
 
 Năng lực của kỷ trước được giữ lại dưới dạng mới phù hợp cơ thể mới; "Công cụ, lửa" ở cuối game là năng lực duy nhất nằm ngoài cơ thể.
 
@@ -159,8 +159,7 @@ Game render ở độ phân giải nội bộ 640×360, với ô tile 16×16 px.
 
 | Loại | Kích thước (px) | Ghi chú |
 | --- | --- | --- |
-| Nhân vật chapter 1 | 16×8 đến 24×12 | Nhỏ cố ý để thấy mình yếu |
-| Nhân vật chapter 2–4 | 24×24 đến 48×48 | Lớn dần theo tiến hóa |
+| Nhân vật | Theo Art Bible mục 4: mở đầu 12×12, Cambri 24×12, Devon 40×16, Phấn trắng 24×16, Băng hà 24×40 | Art Bible là chuẩn. Chapter 1 nhỏ cố ý để thấy mình yếu |
 | Creep | 8×8 đến 16×16 | Đọc được ngay từ bóng đen |
 | Quái thường | 16×16 đến 48×32 |  |
 | Elite / mini-boss | 48×48 đến 96×96 |  |
@@ -185,7 +184,7 @@ Game render ở độ phân giải nội bộ 640×360, với ô tile 16×16 px.
 
 **Kỹ thuật thể hiện**
 
-- Sprite nhân vật chia lớp (thân, đầu, phụ kiện) để ghép đặc điểm nhánh mà không phải vẽ lại toàn bộ.
+- Sprite nhân vật chia lớp (`body`, `head`, và một layer cho mỗi lựa chọn đặc điểm, ví dụ `weapon_spines`; xem Art Bible mục 4) để ghép đặc điểm nhánh mà không phải vẽ lại toàn bộ.
 - Ánh sáng 2D động (URP 2D Lights) cho vùng tối, đốm phát sáng sinh học, lửa.
 - 3–5 lớp parallax mỗi vùng; nước có shader gợn sóng nhẹ nhưng vẫn giữ đúng lưới pixel.
 
