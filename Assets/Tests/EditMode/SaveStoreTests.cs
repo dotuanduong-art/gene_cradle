@@ -91,6 +91,7 @@ namespace Gene.Tests.EditMode
             release.Wait();
             Assert.IsTrue(_store.TryLoad(1, out var loaded));
             Assert.AreEqual(2, loaded.Dna);
+            Assert.IsFalse(File.Exists(main + ".tmp"), "no temp file left");
         }
     }
 }

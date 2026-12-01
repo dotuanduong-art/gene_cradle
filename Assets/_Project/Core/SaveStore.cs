@@ -27,7 +27,7 @@ namespace Gene.Core
             var temp = main + ".tmp";
             File.WriteAllText(temp, JsonUtility.ToJson(data, true)); // opens and closes the file itself
             try { Swap(temp, main); }
-            catch (IOException)
+            catch (Exception e) when (e is IOException or UnauthorizedAccessException) // Windows reports a held file as either
             {
                 // Antivirus or the search indexer can hold a just-written file for a moment: wait once, then retry.
                 System.Threading.Thread.Sleep(RetryDelayMs);
