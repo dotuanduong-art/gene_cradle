@@ -19,3 +19,5 @@ MonoBehaviour:
   _hurdiaPebbleSpeed: 7
   _amplectobeluaEnrageSpeed: 1.3
   _anomalocarisOxygenTime: 8
+  _approachTimeout: 3
+  _hurdiaPebbleSpread: 25
