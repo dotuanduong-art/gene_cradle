@@ -79,5 +79,19 @@ namespace Gene.Tests.EditMode
             _store.Delete(0);
             Assert.IsFalse(_store.Exists(0));
         }
+
+        [Test]
+        public void Save_WhenTheFileIsLockedForAMoment_RetriesAndSucceeds()
+        {
+            _store.Save(1, Sample(1));
+            var main = Path.Combine(_dir, "slot1.json");
+            var holder = new FileStream(main, FileMode.Open, FileAccess.Read, FileShare.None);
+            var release = System.Threading.Tasks.Task.Delay(30).ContinueWith(_ => holder.Dispose());
+            _store.Save(1, Sample(2));
+            release.Wait();
+            Assert.IsTrue(_store.TryLoad(1, out var loaded));
+            Assert.AreEqual(2, loaded.Dna);
+            Assert.IsFalse(File.Exists(main + ".tmp"), "no temp file left");
+        }
     }
 }
