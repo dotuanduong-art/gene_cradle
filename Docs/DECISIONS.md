@@ -62,3 +62,14 @@ Sổ quyết định. Mỗi dòng: ngày, quyết định, lý do. Quyết đị
 | # | Chủ đề | Quyết định | Lý do | File sửa |
 | --- | --- | --- | --- | --- |
 | D37 | Cách gọi EventBus | `EventBus` là class thường (không static), đăng ký một instance trong `Services` ở scene Boot. Gọi bằng `Services.Get<EventBus>().Raise(...)`, `Subscribe`/`Unsubscribe` tương tự. Sự kiện là `struct` | Đúng quy tắc "không singleton rải rác, dịch vụ toàn cục đăng ký trong Services"; test tạo `new EventBus()` riêng, không rò state giữa các test. Thay mẫu static `EventBus.Raise(...)` cũ trong TDD | TDD |
+
+## 2026-12-01 — Build chapter 1 (bỏ cửa playtest M0)
+
+Các dòng có nhãn **[AI-chốt, cần xem lại]** do agent tự chốt khi tài liệu chưa ghi; người duyệt lại sau.
+
+| # | Chủ đề | Quyết định | Lý do | File sửa |
+| --- | --- | --- | --- | --- |
+| D38 | API năng lực [AI-chốt, cần xem lại] | `Ability` chỉ có `Data` + `Init(PlayerController)`; mỗi năng lực tự giữ hồi chiêu và cách kích hoạt. Bỏ `Activate/CanUse/ctx.Cooldowns/PlayerState` trong mẫu TDD §4. `PlayerAbilities` bật component khi `EvolutionService` có Id | Năng lực chapter 1 kích hoạt khác nhau (nút dash, đẩy vào thảm, thụ động); mẫu chung chưa cần | Player/Abilities |
+| D39 | Dòng chảy mạnh [AI-chốt, cần xem lại] | `current_speed` = 8 unit/s (Người chơi). Dòng chảy giữ vận tốc dọc nó ≥ 8 nên bơi (6) không vượt; dash bỏ qua dòng chảy. Dòng chảy dày tối đa ~1,3 ô (dash 2,8 ô trừ thân 1,5 ô) và luôn chảy về phía người chơi đến từ, nên không thành bẫy một chiều | Balance chưa có số | Balance |
+| D40 | Assembly World [AI-chốt, cần xem lại] | `Gene.World` tham chiếu Core, Combat, Evolution, Player (nằm trên Player). Player không biết World; thảm vi khuẩn nối với Đào bùn qua interface `IBurrowable` ở Player | Giữ phụ thuộc một chiều | World |
+| D41 | Đào bùn [AI-chốt, cần xem lại] | Không có nút riêng: giữ hướng đẩy vào thảm (≥ ~60°) thì chui qua, tối đa 4 unit/s; ẩn khi ở trong; hồi chiêu 0,5 giây tính từ lúc ra | GDD không có nút cho Đào bùn | Player/Abilities |
