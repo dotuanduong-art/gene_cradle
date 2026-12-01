@@ -20,6 +20,7 @@ namespace Gene.Enemies
         private readonly Senses _senses = new();
         private Health _health;
         private MeleeAttack _melee;
+        private SpriteRenderer _sprite;
         private FlockAgent _flock;
         private EventBus _bus;
         private Vector2 _lastSeenAt;
@@ -36,6 +37,9 @@ namespace Gene.Enemies
         public Vector2 Home { get; private set; }
         protected Rigidbody2D Body { get; private set; }
         protected float Speed => _data.Speed;
+        protected EnemyRules Rules => _rules;
+        protected Health Health => _health;
+        protected MeleeAttack Melee => _melee;
 
         private EnemyState Rest => _patrolRadius > 0f || _flock ? EnemyState.Patrol : EnemyState.Idle;
 
@@ -44,10 +48,12 @@ namespace Gene.Enemies
             Body = GetComponent<Rigidbody2D>();
             _health = GetComponent<Health>();
             TryGetComponent(out _melee);
+            TryGetComponent(out _sprite);
             TryGetComponent(out _flock);
             _health.Init(_data.MaxHealth, 0f, _rules.KnockbackSpeed * _data.KnockbackFactor);
             Home = Body.position;
             State = Rest;
+            OnInit();
         }
 
         private void OnEnable()
@@ -67,6 +73,7 @@ namespace Gene.Enemies
         {
             if (e.Target != _health || State == EnemyState.Dead) return;
             _knockUntil = Time.time + _rules.KnockbackTime;
+            OnHit();
             if (_data.StunThreshold <= 0 || State == EnemyState.Stunned) return; // no stun-lock: hits while stunned don't count (D46)
             _dazed += e.Info.Amount;
             if (_dazed < _data.StunThreshold) return;
@@ -127,6 +134,7 @@ namespace Gene.Enemies
                     if (Time.time >= _stateUntil) Enter(Resume());
                     break;
             }
+            if (_sprite && Mathf.Abs(Body.linearVelocity.x) > 0.01f) _sprite.flipX = Body.linearVelocity.x < 0f;
         }
 
         private EnemyState Resume() => Target ? EnemyState.Chase : Rest;
@@ -154,11 +162,17 @@ namespace Gene.Enemies
         }
 
         /// <summary>Sets the velocity, except while the last hit is still pushing the enemy.</summary>
-        protected void Steer(Vector2 desiredVelocity)
+        protected virtual void Steer(Vector2 desiredVelocity)
         {
             if (Time.time < _knockUntil) return;
             Body.linearVelocity = desiredVelocity;
         }
+
+        /// <summary>End of Awake: Health is ready, so a species can set Health.Blocks, armor and so on.</summary>
+        protected virtual void OnInit() { }
+
+        /// <summary>A hit that damaged this enemy (it may still be alive).</summary>
+        protected virtual void OnHit() { }
 
         protected virtual void OnEnterState(EnemyState state) { }
 
@@ -184,7 +198,8 @@ namespace Gene.Enemies
             Steer(to.magnitude <= Speed * Time.fixedDeltaTime ? Vector2.zero : to.normalized * Speed);
         }
 
-        protected virtual bool InAttackRange(Hurtbox target) => false;
+        /// <summary>Default: the target is within the reach of the species' MeleeAttack (false without one).</summary>
+        protected virtual bool InAttackRange(Hurtbox target) => _melee && _melee.InReach((Vector2)target.transform.position - Body.position);
 
         /// <summary>Default: strike with the species' MeleeAttack, if it has one.</summary>
         protected virtual void PerformAttack()

@@ -64,7 +64,10 @@ namespace Gene.Tests.EditMode
             "Trọng số đồng hướng,1,flock_alignment_weight\n" +
             "Trọng số gắn kết,0.8,flock_cohesion_weight\n" +
             "Trọng số né người chơi,2,flock_flee_weight\n" +
-            "Số con tối đa mỗi phòng,40,flock_max_per_room\n";
+            "Số con tối đa mỗi phòng,40,flock_max_per_room\n" +
+            "Isoxys shell,1,isoxys_shell_time\n" +
+            "Wiwaxia armor,3,wiwaxia_scale_armor\n" +
+            "Vauxia pull,2,vauxia_pull_speed\n";
 
         private const string TraitCsv =
             "Ô,Đặc điểm,Chi phí DNA,Kỷ,Hệ số tốc độ bơi,Giáp,Sát thương cắn,Bất tử lao thêm (giây),Bán kính sáng (ô),Hút sinh khối,Sát thương gai,Id\n" +
@@ -183,6 +186,9 @@ namespace Gene.Tests.EditMode
             Assert.AreEqual(0.25f, rules.KnockbackTime);
             Assert.AreEqual(1.2f, rules.StunTime);
             Assert.AreEqual(2f, rules.LoseTargetTime);
+            Assert.AreEqual(1f, rules.IsoxysShellTime);
+            Assert.AreEqual(3, rules.WiwaxiaScaleArmor);
+            Assert.AreEqual(2f, rules.VauxiaPullSpeed);
 
             var flock = Load<FlockSettings>("Enemies/FlockSettings.asset");
             Assert.AreEqual(2f, flock.NeighborRadius);

@@ -1,7 +1,7 @@
 {
     "name": "Gene.Editor",
     "rootNamespace": "",
-    "references": ["Gene.Core", "Gene.Combat", "Gene.Enemies", "Gene.Player", "Gene.Evolution", "Gene.World"],
+    "references": ["Gene.Core", "Gene.Combat", "Gene.Enemies", "Gene.Player", "Gene.Evolution", "Gene.World", "Unity.RenderPipelines.Universal.2D.Runtime"],
     "includePlatforms": ["Editor"],
     "excludePlatforms": [],
     "allowUnsafeCode": false,
