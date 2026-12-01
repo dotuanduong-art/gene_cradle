@@ -45,8 +45,26 @@ namespace Gene.Tests.EditMode
             "\"Sát thương môi trường (gai, bùn độc)\",1,env_damage\n";
 
         private const string EnemyCsv =
-            "Kẻ địch,Máu,Sinh khối rơi,DNA rơi,Id\n" +
-            "Hình nộm luyện tập (sandbox),15,2,3,dummy\n";
+            "Kẻ địch,Máu,ST chạm,ST đòn,Tốc độ (unit/s),Sinh khối rơi,DNA rơi,Số đòn để hạ,Tầm phát hiện (ô),Báo trước đòn (giây),Hồi sau đòn (giây),Ngưỡng choáng (sát thương),Hệ số bị đẩy lùi,Id\n" +
+            "Bầy Marrella,5,0,0,3,1,0,1,4,0,0,0,1.5,marrella\n" +
+            "Wiwaxia,30,1,2,1.5,5,0,6,5,0.4,1,15,0.3,wiwaxia\n" +
+            "Bọt biển Vauxia,0,0,0,0,0,0,,6,,,,,vauxia\n" +
+            "Hình nộm luyện tập (sandbox),15,0,0,0,2,3,3,0,0,0,0,0,dummy\n" +
+            "Tổng,,,,,,,,,,,,,\n";
+
+        private const string AiCsv =
+            "Thông số,Giá trị,Id\n" +
+            "Lực đẩy lùi gốc của quái,6,enemy_knockback_speed\n" +
+            "Thời gian bị đẩy lùi,0.25,enemy_knockback_time\n" +
+            "Thời gian choáng,1.2,stun_time\n" +
+            "Thời gian quên mục tiêu,2,lose_target_time\n" +
+            "Bán kính hàng xóm của bầy,2,flock_neighbor_radius\n" +
+            "Khoảng cách tách bầy,0.8,flock_separation_distance\n" +
+            "Trọng số tách,1.5,flock_separation_weight\n" +
+            "Trọng số đồng hướng,1,flock_alignment_weight\n" +
+            "Trọng số gắn kết,0.8,flock_cohesion_weight\n" +
+            "Trọng số né người chơi,2,flock_flee_weight\n" +
+            "Số con tối đa mỗi phòng,40,flock_max_per_room\n";
 
         private const string TraitCsv =
             "Ô,Đặc điểm,Chi phí DNA,Kỷ,Hệ số tốc độ bơi,Giáp,Sát thương cắn,Bất tử lao thêm (giây),Bán kính sáng (ô),Hút sinh khối,Sát thương gai,Id\n" +
@@ -87,6 +105,7 @@ namespace Gene.Tests.EditMode
             File.WriteAllText(Path.Combine(_csvDir, "Kẻ địch.csv"), EnemyCsv);
             File.WriteAllText(Path.Combine(_csvDir, "Đặc điểm.csv"), TraitCsv);
             File.WriteAllText(Path.Combine(_csvDir, "Kinh tế vùng.csv"), RegionCsv);
+            File.WriteAllText(Path.Combine(_csvDir, "AI quái.csv"), AiCsv);
         }
 
         private static T Load<T>(string relative) where T : Object =>
@@ -126,6 +145,53 @@ namespace Gene.Tests.EditMode
             Assert.AreEqual(0.2f, dash.Duration);
             Assert.AreEqual(0.6f, dash.Cooldown);
             Assert.IsNotNull(Load<AbilityData>("Abilities/Ability_Burrow.asset"));
+        }
+
+        [Test]
+        public void Import_WritesEveryEnemyRow_BlankCellsAreZero()
+        {
+            BalanceImporter.Import(_csvDir, DataDir);
+
+            Assert.AreEqual(4, AssetDatabase.FindAssets("t:EnemyData", new[] { DataDir }).Length, "one per Id; the total row is not an enemy");
+            var wiwaxia = Load<EnemyData>("Enemies/Enemy_Wiwaxia.asset");
+            Assert.AreEqual("wiwaxia", wiwaxia.Id);
+            Assert.AreEqual(30, wiwaxia.MaxHealth);
+            Assert.AreEqual(1, wiwaxia.ContactDamage);
+            Assert.AreEqual(2, wiwaxia.AttackDamage);
+            Assert.AreEqual(1.5f, wiwaxia.Speed);
+            Assert.AreEqual(5f, wiwaxia.DetectRange);
+            Assert.AreEqual(0.4f, wiwaxia.Windup);
+            Assert.AreEqual(1f, wiwaxia.Recovery);
+            Assert.AreEqual(15, wiwaxia.StunThreshold);
+            Assert.AreEqual(0.3f, wiwaxia.KnockbackFactor);
+            Assert.AreEqual(1.5f, Load<EnemyData>("Enemies/Enemy_Marrella.asset").KnockbackFactor);
+
+            var vauxia = Load<EnemyData>("Enemies/Enemy_Vauxia.asset");
+            Assert.AreEqual(6f, vauxia.DetectRange);
+            Assert.AreEqual(0f, vauxia.Windup, "blank cell = 0");
+            Assert.AreEqual(0, vauxia.StunThreshold, "blank cell = 0");
+            Assert.AreEqual(0f, vauxia.KnockbackFactor, "blank cell = 0");
+        }
+
+        [Test]
+        public void Import_WritesEnemyRulesAndFlockSettings()
+        {
+            BalanceImporter.Import(_csvDir, DataDir);
+
+            var rules = Load<EnemyRules>("Enemies/EnemyRules.asset");
+            Assert.AreEqual(6f, rules.KnockbackSpeed);
+            Assert.AreEqual(0.25f, rules.KnockbackTime);
+            Assert.AreEqual(1.2f, rules.StunTime);
+            Assert.AreEqual(2f, rules.LoseTargetTime);
+
+            var flock = Load<FlockSettings>("Enemies/FlockSettings.asset");
+            Assert.AreEqual(2f, flock.NeighborRadius);
+            Assert.AreEqual(0.8f, flock.SeparationDistance);
+            Assert.AreEqual(1.5f, flock.SeparationWeight);
+            Assert.AreEqual(1f, flock.AlignmentWeight);
+            Assert.AreEqual(0.8f, flock.CohesionWeight);
+            Assert.AreEqual(2f, flock.FleeWeight);
+            Assert.AreEqual(40, flock.MaxPerRoom);
         }
 
         [Test]

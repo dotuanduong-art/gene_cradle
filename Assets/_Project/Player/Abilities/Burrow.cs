@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Gene.Combat;
 using UnityEngine;
 
 namespace Gene.Player
@@ -15,9 +16,14 @@ namespace Gene.Player
 
         private readonly List<Collider2D> _mats = new();
         private Collider2D _body;
+        private Hurtbox _hurtbox;
         private float _readyAt;
 
-        private void Awake() => _body = GetComponent<CapsuleCollider2D>();
+        private void Awake()
+        {
+            _body = GetComponent<CapsuleCollider2D>();
+            _hurtbox = GetComponent<Hurtbox>();
+        }
 
         private void OnCollisionStay2D(Collision2D collision) // sent to disabled components too
         {
@@ -27,7 +33,7 @@ namespace Gene.Player
 
             Physics2D.IgnoreCollision(_body, collision.collider, true);
             _mats.Add(collision.collider);
-            Player.Context.IsBurrowed = true;
+            SetBurrowed(true);
         }
 
         private void FixedUpdate()
@@ -39,7 +45,7 @@ namespace Gene.Player
                 _mats.RemoveAt(i);
                 if (_mats.Count == 0) _readyAt = Time.time + Data.Cooldown;
             }
-            Player.Context.IsBurrowed = _mats.Count > 0;
+            SetBurrowed(_mats.Count > 0);
 
             var rb = Player.Context.Rb;
             if (_mats.Count > 0) rb.linearVelocity = Vector2.ClampMagnitude(rb.linearVelocity, Data.Power);
@@ -49,7 +55,13 @@ namespace Gene.Player
         {
             foreach (var mat in _mats) Release(mat);
             _mats.Clear();
-            if (Player) Player.Context.IsBurrowed = false;
+            if (Player) SetBurrowed(false);
+        }
+
+        private void SetBurrowed(bool burrowed)
+        {
+            Player.Context.IsBurrowed = burrowed;
+            if (_hurtbox) _hurtbox.Hidden = burrowed; // enemies stop seeing the player
         }
 
         private void Release(Collider2D mat)

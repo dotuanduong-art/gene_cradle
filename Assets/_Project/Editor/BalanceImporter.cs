@@ -12,7 +12,7 @@ using UnityEngine;
 
 namespace Gene.Editor
 {
-    /// <summary>Writes Docs/Balance/*.csv into ScriptableObject assets (T7). M0 reads Người chơi, Năng lực and the Kẻ địch rows in ImportedEnemies.</summary>
+    /// <summary>Writes Docs/Balance/*.csv into ScriptableObject assets (T7). Reads Người chơi, Năng lực, Kẻ địch (every row), Đặc điểm, Kinh tế vùng and AI quái.</summary>
     public static class BalanceImporter
     {
         private const string PlayerSheet = "Người chơi";
@@ -20,8 +20,7 @@ namespace Gene.Editor
         private const string EnemySheet = "Kẻ địch";
         private const string TraitSheet = "Đặc điểm";
         private const string RegionSheet = "Kinh tế vùng";
-        // Only enemies that exist in the game yet; M1 adds species here.
-        private static readonly string[] ImportedEnemies = { "dummy" };
+        private const string AiSheet = "AI quái";
         private const string Value = "Giá trị";
 
         [MenuItem("Gene/Import Balance")]
@@ -46,6 +45,7 @@ namespace Gene.Editor
             var enemies = Load(csvDir, EnemySheet);
             var traits = Load(csvDir, TraitSheet);
             var regions = Load(csvDir, RegionSheet);
+            var ai = Load(csvDir, AiSheet);
 
             var health = player.GetInt("start_health", Value);
             var speed = player.GetFloat("swim_speed", Value);
@@ -73,8 +73,12 @@ namespace Gene.Editor
             var legacyFactor = player.GetFloat("legacy_factor", Value);
             var regionIds = regions.Ids.ToArray();
             var regionHearts = regionIds.Select(id => regions.GetInt(id, "Trần máu thêm")).ToArray();
-            var enemyRows = ImportedEnemies.Select(id => (id, health: enemies.GetInt(id, "Máu"),
-                biomass: enemies.GetInt(id, "Sinh khối rơi"), dna: enemies.GetInt(id, "DNA rơi"))).ToList();
+            var enemyRows = enemies.Ids.Select(id => (id, health: enemies.GetInt(id, "Máu"),
+                biomass: enemies.GetInt(id, "Sinh khối rơi"), dna: enemies.GetInt(id, "DNA rơi"),
+                contact: OptInt(enemies, id, "ST chạm"), attack: OptInt(enemies, id, "ST đòn"),
+                speed: OptFloat(enemies, id, "Tốc độ (unit/s)", 0f), detect: OptFloat(enemies, id, "Tầm phát hiện (ô)", 0f),
+                windup: OptFloat(enemies, id, "Báo trước đòn (giây)", 0f), recovery: OptFloat(enemies, id, "Hồi sau đòn (giây)", 0f),
+                stun: OptInt(enemies, id, "Ngưỡng choáng (sát thương)"), knockback: OptFloat(enemies, id, "Hệ số bị đẩy lùi", 0f))).ToList();
             var traitRows = traits.Ids.Select(id => (id, slot: ParseSlot(traits, id), chapter: traits.GetText(id, "Kỷ").Trim(),
                 cost: traits.GetInt(id, "Chi phí DNA"),
                 swim: OptFloat(traits, id, "Hệ số tốc độ bơi", 1f), armor: OptInt(traits, id, "Giáp"),
@@ -105,9 +109,20 @@ namespace Gene.Editor
             WriteAsset<EconomyRules>(EnsureFolder(dataDir + "/Evolution") + "/EconomyRules.asset",
                 ("_biomassPerHeart", biomassPerHeart), ("_biomassPerHit", biomassPerHit), ("_legacyFactor", legacyFactor),
                 ("_regionIds", regionIds), ("_regionExtraHearts", regionHearts));
+            var enemyDir = EnsureFolder(dataDir + "/Enemies");
             foreach (var row in enemyRows)
-                WriteAsset<EnemyData>($"{EnsureFolder(dataDir + "/Enemies")}/Enemy_{Pascal(row.id)}.asset",
-                    ("_id", row.id), ("_maxHealth", row.health), ("_biomassDrop", row.biomass), ("_dnaDrop", row.dna));
+                WriteAsset<EnemyData>($"{enemyDir}/Enemy_{Pascal(row.id)}.asset",
+                    ("_id", row.id), ("_maxHealth", row.health), ("_biomassDrop", row.biomass), ("_dnaDrop", row.dna),
+                    ("_contactDamage", row.contact), ("_attackDamage", row.attack), ("_speed", row.speed), ("_detectRange", row.detect),
+                    ("_windup", row.windup), ("_recovery", row.recovery), ("_stunThreshold", row.stun), ("_knockbackFactor", row.knockback));
+            WriteAsset<EnemyRules>(enemyDir + "/EnemyRules.asset",
+                ("_knockbackSpeed", ai.GetFloat("enemy_knockback_speed", Value)), ("_knockbackTime", ai.GetFloat("enemy_knockback_time", Value)),
+                ("_stunTime", ai.GetFloat("stun_time", Value)), ("_loseTargetTime", ai.GetFloat("lose_target_time", Value)));
+            WriteAsset<FlockSettings>(enemyDir + "/FlockSettings.asset",
+                ("_neighborRadius", ai.GetFloat("flock_neighbor_radius", Value)), ("_separationDistance", ai.GetFloat("flock_separation_distance", Value)),
+                ("_separationWeight", ai.GetFloat("flock_separation_weight", Value)), ("_alignmentWeight", ai.GetFloat("flock_alignment_weight", Value)),
+                ("_cohesionWeight", ai.GetFloat("flock_cohesion_weight", Value)), ("_fleeWeight", ai.GetFloat("flock_flee_weight", Value)),
+                ("_maxPerRoom", ai.GetInt("flock_max_per_room", Value)));
             foreach (var row in traitRows)
                 WriteAsset<TraitData>($"{EnsureFolder(dataDir + "/Traits")}/Trait_{Pascal(row.id)}.asset",
                     ("_id", row.id), ("_slot", row.slot), ("_chapterId", row.chapter), ("_dnaCost", row.cost),
