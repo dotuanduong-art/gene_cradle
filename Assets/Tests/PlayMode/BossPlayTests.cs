@@ -41,7 +41,8 @@ namespace Gene.Tests.PlayMode
 
             _rules = Make<EnemyRules>(("_knockbackSpeed", 0f), ("_knockbackTime", 0f), ("_stunTime", 1f), ("_loseTargetTime", 1f));
             _bossRules = Make<BossRules>(("_chargeSpeedFactor", 2.5f), ("_grabHoldTime", 0.6f), ("_grabEscapePresses", 3),
-                ("_hurdiaPebbleCount", 3), ("_hurdiaPebbleSpeed", 7f), ("_amplectobeluaEnrageSpeed", 1.3f), ("_anomalocarisOxygenTime", 8f));
+                ("_hurdiaPebbleCount", 3), ("_hurdiaPebbleSpeed", 7f), ("_amplectobeluaEnrageSpeed", 1.3f), ("_anomalocarisOxygenTime", 8f),
+                ("_approachTimeout", 3f), ("_hurdiaPebbleSpread", 25f));
         }
 
         [TearDown]
@@ -144,6 +145,24 @@ namespace Gene.Tests.PlayMode
         }
 
         [UnityTest]
+        public IEnumerator Hurdia_ChargeBlockedBelowItsCentreLine_EndsInsteadOfPushingForever()
+        {
+            var step = new GameObject("Low step", typeof(BoxCollider2D)); // Default layer, under the wall ray
+            step.transform.position = Far + new Vector2(-4.5f, 2.6f);
+            step.GetComponent<BoxCollider2D>().size = new Vector2(1f, 0.6f);
+            _spawned.Add(step);
+            var hurdia = SpawnHurdia(Data(recovery: 0f), Far + new Vector2(-6f, 3f));
+            hurdia.Engage(PlayerHurtbox);
+            var seen = false;
+            for (var t = 0f; t < 1f && !seen; t += Time.deltaTime) // an unblocked charge would take 2 s
+            {
+                seen = Object.FindAnyObjectByType<Projectile>();
+                yield return null;
+            }
+            Assert.IsTrue(seen, "the stalled charge ended and the dig followed");
+        }
+
+        [UnityTest]
         public IEnumerator Phase_RisesWhenHealthFallsPastTheThreshold()
         {
             var hurdia = SpawnHurdia(Data(health: 100), Far + new Vector2(-6f, 3f));
@@ -153,6 +172,21 @@ namespace Gene.Tests.PlayMode
             Assert.AreEqual(1, hurdia.Phase, "60% left");
             health.TakeDamage(new DamageInfo(15, Vector2.right));
             Assert.AreEqual(2, hurdia.Phase, "45% left");
+        }
+
+        [UnityTest]
+        public IEnumerator Opabinia_DyingWhileHolding_LetsThePlayerGo()
+        {
+            var boss = SpawnOpabinia(Data(), Far + new Vector2(-2f, 0f));
+            boss.Engage(PlayerHurtbox);
+            for (var t = 0f; t < 1f && !Grab.IsHeld; t += Time.fixedDeltaTime) yield return new WaitForFixedUpdate();
+            Assert.IsTrue(Grab.IsHeld, "seized");
+
+            boss.GetComponent<Health>().TakeDamage(new DamageInfo(999, Vector2.right));
+            yield return new WaitForFixedUpdate();
+            Assert.IsFalse(Grab.IsHeld);
+            Assert.IsFalse(boss.IsEngaged);
+            Assert.AreEqual(_playerHealth.Max, _playerHealth.Current);
         }
 
         [UnityTest]

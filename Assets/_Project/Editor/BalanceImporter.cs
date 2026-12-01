@@ -136,7 +136,8 @@ namespace Gene.Editor
                 ("_chargeSpeedFactor", ai.GetFloat("boss_charge_speed_factor", Value)), ("_grabHoldTime", ai.GetFloat("grab_hold_time", Value)),
                 ("_grabEscapePresses", ai.GetInt("grab_escape_presses", Value)), ("_hurdiaPebbleCount", ai.GetInt("hurdia_pebble_count", Value)),
                 ("_hurdiaPebbleSpeed", ai.GetFloat("hurdia_pebble_speed", Value)), ("_amplectobeluaEnrageSpeed", ai.GetFloat("amplectobelua_enrage_speed", Value)),
-                ("_anomalocarisOxygenTime", ai.GetFloat("anomalocaris_oxygen_time", Value)));
+                ("_anomalocarisOxygenTime", ai.GetFloat("anomalocaris_oxygen_time", Value)),
+                ("_approachTimeout", ai.GetFloat("boss_approach_timeout", Value)), ("_hurdiaPebbleSpread", ai.GetFloat("hurdia_pebble_spread", Value)));
             foreach (var row in bossRows)
                 WriteAsset<BossAttack>($"{EnsureFolder(dataDir + "/Bosses")}/Attack_{Pascal(row.id)}.asset",
                     ("_id", row.id), ("_phase", row.phase), ("_fromHealth", row.from), ("_windup", row.windup), ("_damage", row.damage));

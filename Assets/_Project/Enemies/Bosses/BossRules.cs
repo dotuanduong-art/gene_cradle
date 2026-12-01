@@ -12,6 +12,8 @@ namespace Gene.Enemies
         [SerializeField] private float _hurdiaPebbleSpeed;
         [SerializeField] private float _amplectobeluaEnrageSpeed;
         [SerializeField] private float _anomalocarisOxygenTime;
+        [SerializeField] private float _approachTimeout;
+        [SerializeField] private float _hurdiaPebbleSpread;
 
         public float ChargeSpeedFactor => _chargeSpeedFactor;
         public float GrabHoldTime => _grabHoldTime;
@@ -20,5 +22,8 @@ namespace Gene.Enemies
         public float HurdiaPebbleSpeed => _hurdiaPebbleSpeed;
         public float AmplectobeluaEnrageSpeed => _amplectobeluaEnrageSpeed;
         public float AnomalocarisOxygenTime => _anomalocarisOxygenTime;
+        public float ApproachTimeout => _approachTimeout;
+        /// <summary>Half-angle of the pebble fan, degrees.</summary>
+        public float HurdiaPebbleSpread => _hurdiaPebbleSpread;
     }
 }

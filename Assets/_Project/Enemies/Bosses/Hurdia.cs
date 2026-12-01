@@ -9,8 +9,6 @@ namespace Gene.Enemies
     /// </summary>
     public sealed class Hurdia : Boss
     {
-        private const float SpreadDegrees = 25f; // geometry: pebble fan half-angle
-
         [SerializeField] private float _arenaWidth;   // geometry: the longest charge
         [SerializeField] private Sprite _pebbleSprite;
         [SerializeField] private float _pebbleRadius; // geometry
@@ -46,7 +44,7 @@ namespace Gene.Enemies
             var aim = ToTarget.normalized;
             for (var i = 0; i < count; i++)
             {
-                var t = count == 1 ? 0f : Mathf.Lerp(-SpreadDegrees, SpreadDegrees, i / (count - 1f));
+                var t = count == 1 ? 0f : Mathf.Lerp(-BossRules.HurdiaPebbleSpread, BossRules.HurdiaPebbleSpread, i / (count - 1f));
                 var dir = (Vector2)(Quaternion.Euler(0f, 0f, t) * aim);
                 Projectile.Spawn(Body.position, dir * BossRules.HurdiaPebbleSpeed, attack.Damage, _pebbleSprite, _pebbleRadius);
             }

@@ -9,8 +9,6 @@ namespace Gene.Enemies
     /// </summary>
     public sealed class Opabinia : Boss
     {
-        private const float ApproachTimeout = 3f; // shortcut: pacing constant, move to Balance if it needs tuning
-
         [SerializeField] private Transform _mouth;
         [SerializeField] private Vector2 _grabCenter; // geometry, facing right
         [SerializeField] private Vector2 _grabSize;
@@ -21,7 +19,7 @@ namespace Gene.Enemies
 
         protected override IEnumerator Act()
         {
-            yield return Approach(_grabCenter.x, ApproachTimeout, Data.Speed);
+            yield return Approach(_grabCenter.x, BossRules.ApproachTimeout, Data.Speed);
             if (_sweepNext)
             {
                 var sweep = Attack("opabinia_sweep");

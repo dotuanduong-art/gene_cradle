@@ -73,6 +73,8 @@ namespace Gene.Tests.EditMode
             "Grab presses,6,grab_escape_presses\n" +
             "Pebbles,3,hurdia_pebble_count\n" +
             "Pebble speed,7,hurdia_pebble_speed\n" +
+            "Approach,3,boss_approach_timeout\n" +
+            "Spread,25,hurdia_pebble_spread\n" +
             "Enrage,1.3,amplectobelua_enrage_speed\n" +
             "Anomalocaris oxygen,8,anomalocaris_oxygen_time\n";
 
@@ -133,6 +135,7 @@ namespace Gene.Tests.EditMode
             var rules = Load<BossRules>("Enemies/BossRules.asset");
             Assert.AreEqual((2.5f, 1.5f, 6, 3, 7f, 1.3f, 8f), (rules.ChargeSpeedFactor, rules.GrabHoldTime, rules.GrabEscapePresses,
                 rules.HurdiaPebbleCount, rules.HurdiaPebbleSpeed, rules.AmplectobeluaEnrageSpeed, rules.AnomalocarisOxygenTime));
+            Assert.AreEqual((3f, 25f), (rules.ApproachTimeout, rules.HurdiaPebbleSpread));
             var hurdia = Load<BossAttack>("Bosses/Attack_HurdiaDoubleCharge.asset");
             Assert.AreEqual((2, 0.5f, 0.5f, 1), (hurdia.Phase, hurdia.FromHealth, hurdia.Windup, hurdia.Damage));
             Assert.AreEqual(-1f, Load<BossAttack>("Bosses/Attack_AmplectobeluaEnrage.asset").FromHealth);

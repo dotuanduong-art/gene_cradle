@@ -66,6 +66,7 @@ namespace Gene.Enemies
             _bus?.Unsubscribe<Damaged>(OnDamaged);
             _bus?.Unsubscribe<Died>(OnDied);
             ReleaseHeld();
+            _running = null; // disabling stopped the loop: a later Engage restarts it
         }
 
         /// <summary>Starts the fight (BossArena); later calls only update the target.</summary>
@@ -189,8 +190,10 @@ namespace Gene.Enemies
             {
                 Body.linearVelocity = direction * speed;
                 _hitbox.Strike(Vector2.zero, _bodySize, new DamageInfo(attack.Damage, direction));
+                var before = Body.position;
                 yield return new WaitForFixedUpdate();
                 if (Physics2D.Raycast(Body.position, direction, _bodySize.magnitude * 0.5f + 0.1f, _wallMask)) break;
+                if ((Body.position - before).magnitude < speed * Time.fixedDeltaTime * 0.1f) break; // blocked by something the ray missed
             }
             Halt();
         }
