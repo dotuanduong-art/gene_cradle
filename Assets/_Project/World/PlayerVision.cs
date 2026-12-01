@@ -16,16 +16,24 @@ namespace Gene.World
         [SerializeField] private Light2D _playerLight;
         [SerializeField] private Light2D _globalLight;
 
-        private float _darkUntil = float.NegativeInfinity;
+        private int _step, _darkStep = int.MinValue / 2; // step counts, not float times (see PlayerOxygen)
+        private Rigidbody2D _body;
         private Color _ambient = Color.white;
         private EvolutionService _evolution;
         private EventBus _bus;
 
-        public bool InDark => Time.fixedTime <= _darkUntil;
+        public bool InDark => _step - _darkStep <= 1;
         public float SightRadius { get; private set; }
 
         /// <summary>Called by DarkZone every physics step it touches the player.</summary>
-        public void MarkDark() => _darkUntil = Time.fixedTime + Time.fixedDeltaTime;
+        public void MarkDark() => _darkStep = _step;
+
+        private void Awake() => _body = GetComponent<Rigidbody2D>();
+
+        private void FixedUpdate()
+        {
+            if (_body.simulated) _step++; // frozen through a room change so the light does not flash
+        }
 
         private void Start()
         {
@@ -42,7 +50,7 @@ namespace Gene.World
         {
             var dark = InDark;
             _globalLight.color = _ambient;
-            _globalLight.intensity = dark ? _rules.DarkAmbient : 1f;
+            _globalLight.intensity = dark ? _rules.DarkAmbient : 1f; // 1 = unlit sprite colour; room tint lives in Room._ambient
 
             var sight = !dark ? 0f : _evolution.HasAbility(_eye.Id) ? _eye.Power : _rules.DarkVision;
             SightRadius = Mathf.Max(sight, _evolution.Stats.LightRadius);

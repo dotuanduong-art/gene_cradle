@@ -14,19 +14,24 @@ namespace Gene.World
         [SerializeField] private AbilityData _gills;
 
         private readonly OxygenModel _model = new();
-        private float _hypoxicUntil = float.NegativeInfinity;
+        private int _step, _hypoxicStep = int.MinValue / 2; // step counts, not float times: fixedTime + dt drifts by an ulp
         private Health _health;
+        private Rigidbody2D _body;
         private EvolutionService _evolution;
         private EventBus _bus;
 
         public OxygenModel Model => _model;
         /// <summary>The HUD ring shows only then (UIUX §2).</summary>
-        public bool InHypoxia => Time.fixedTime <= _hypoxicUntil;
+        public bool InHypoxia => _step - _hypoxicStep <= 1;
 
         /// <summary>Called by HypoxicZone every physics step it touches the player; lapses one step after leaving or unloading.</summary>
-        public void MarkHypoxic() => _hypoxicUntil = Time.fixedTime + Time.fixedDeltaTime;
+        public void MarkHypoxic() => _hypoxicStep = _step;
 
-        private void Awake() => _health = GetComponent<Health>();
+        private void Awake()
+        {
+            _health = GetComponent<Health>();
+            _body = GetComponent<Rigidbody2D>();
+        }
 
         private void Start()
         {
@@ -44,6 +49,8 @@ namespace Gene.World
 
         private void FixedUpdate()
         {
+            if (!_body.simulated) return; // room change: hold the breath and the zone flag through the doorway
+            _step++;
             if (_health.Model == null || _health.IsDead) return;
             var gills = _evolution.HasAbility(_gills.Id) ? _gills.Power : 1f;
             var lost = _model.Tick(Time.fixedDeltaTime, InHypoxia, _rules.OxygenCapacity, _rules.OxygenDrainPeriod, _rules.OxygenRefillTime, gills);

@@ -52,8 +52,13 @@ namespace Gene.Tests.PlayMode
             var zone = Zone<HypoxicZone>(_body.position);
             Time.timeScale = 4f;
 
-            yield return new WaitForSeconds(1f);
-            Assert.IsTrue(oxygen.InHypoxia);
+            yield return new WaitForFixedUpdate();
+            yield return new WaitForFixedUpdate();
+            for (var i = 0; i < 200; i++) // every step, not just one sample: a flickering flag refills the breath
+            {
+                yield return new WaitForFixedUpdate();
+                Assert.IsTrue(oxygen.InHypoxia, $"step {i}");
+            }
             Assert.Less(oxygen.Model.Fraction, 1f);
             Assert.AreEqual(health.Max, health.Current, "still breathing");
 
