@@ -1,11 +1,14 @@
 <#
 .SYNOPSIS
-    Runs Unity EditMode/PlayMode tests headless and prints a summary.
+    Runs Unity EditMode/PlayMode tests and prints a summary.
+    Editor open on this project: runs inside it via the Unity CLI (`unity recompile`, `unity command test run`).
+    Editor closed: runs a headless Editor.
 .EXAMPLE
     powershell -ExecutionPolicy Bypass -File tools/run-tests.ps1 -Platform All
 .NOTES
-    Exit code: 0 = all tests passed; 1 = failed test, compile error, Editor open, or Unity not found.
-    Results: Logs/tests/<platform>-<yyyyMMdd-HHmmss>.xml (+ .log next to it).
+    Exit code: 0 = all tests passed; 1 = failed test, compile error, Editor in Play Mode / not ready /
+    unsaved scenes, or Unity not found.
+    Results: Logs/tests/<platform>-<yyyyMMdd-HHmmss>.xml (+ .log) headless, .json with a live Editor.
 #>
 param(
     [ValidateSet('EditMode', 'PlayMode', 'All')]
@@ -29,20 +32,86 @@ if (-not $unity) {
     exit 1
 }
 
-# An open Editor holds Temp/UnityLockfile exclusively; a leftover file from a closed Editor can be opened.
-$lock = Join-Path $root 'Temp/UnityLockfile'
-if (Test-Path $lock) {
-    try { [IO.File]::Open($lock, 'Open', 'ReadWrite', 'None').Close() }
-    catch {
-        Write-Host "Unity Editor has this project open ($lock is locked). Close the Editor, then run again." -ForegroundColor Red
-        exit 1
-    }
-}
-
 $outDir = Join-Path $root 'Logs/tests'
 New-Item -ItemType Directory -Force -Path $outDir | Out-Null
 $platforms = if ($Platform -eq 'All') { 'EditMode', 'PlayMode' } else { , $Platform }
 $failed = $false
+
+# An open Editor holds Temp/UnityLockfile exclusively; a leftover file from a closed Editor can be opened.
+$lock = Join-Path $root 'Temp/UnityLockfile'
+$editorOpen = $false
+if (Test-Path $lock) {
+    try { [IO.File]::Open($lock, 'Open', 'ReadWrite', 'None').Close() } catch { $editorOpen = $true }
+}
+
+if ($editorOpen) {
+    # Editor open: run the tests inside it through the Unity CLI + Pipeline package, never a second headless Editor.
+    function Invoke-Editor([string[]]$cliArgs) {
+        $out = & unity @cliArgs --project-path $root --caller plugin --skill run-tests --result-only 2>$null
+        if ($LASTEXITCODE -ne 0) { throw "unity $($cliArgs -join ' ') failed (exit $LASTEXITCODE): $out" }
+        return ($out -join "`n") | ConvertFrom-Json
+    }
+    function Stop-Run([string]$message) { Write-Host $message -ForegroundColor Red; exit 1 }
+
+    if (-not (Get-Command unity -ErrorAction SilentlyContinue)) {
+        Stop-Run "Unity Editor has this project open, but the Unity CLI ('unity') is not on PATH. Install it or close the Editor."
+    }
+    $status = (& unity status --project-path $root --format json 2>$null) -join "`n" | ConvertFrom-Json
+    $state = @($status.data.instances | Select-Object -ExpandProperty state -First 1)
+    if ($state -ne 'ready') {
+        Stop-Run "Unity Editor has this project open but is not ready for commands (state: $state). Wait for import/compile or fix Safe Mode errors, then run again."
+    }
+    if ((Invoke-Editor 'command', 'script', 'eval', 'return UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode;') -eq $true) {
+        Stop-Run 'Unity Editor is in Play Mode. Exit Play Mode yourself, then run again (this script never leaves Play Mode for you).'
+    }
+    $scenes = Invoke-Editor 'command', 'scene', 'list_open' # assigned first: PS 5.1 pipes a JSON array as one object
+    $dirty = @($scenes | Where-Object { $_.isDirty } | ForEach-Object { $_.path })
+    if ($dirty.Count -gt 0) { Stop-Run "Unsaved scenes (the test runner would block on a save dialog): $($dirty -join ', '). Save them, then run again." }
+
+    Write-Host "== Recompile (live Editor) ..."
+    $compile = (& unity recompile --project-path $root --format json 2>$null) -join "`n" | ConvertFrom-Json
+    if ($LASTEXITCODE -ne 0) {
+        Write-Host "Compile failed (unity recompile exit $LASTEXITCODE):" -ForegroundColor Red
+        $compile.data.errors | ForEach-Object { Write-Host "  $($_.file)($($_.line),$($_.column)): $($_.code) $($_.message)" -ForegroundColor Red }
+        $compile.errors | ForEach-Object { Write-Host "  $($_.message)" -ForegroundColor Red }
+        exit 1
+    }
+    # recompile returns before the domain reload ends; the Pipeline server is down until then.
+    & unity status --until-ready --project-path $root --format json 2>$null | Out-Null
+
+    foreach ($p in $platforms) {
+        $mode = if ($p -eq 'EditMode') { 'editor' } else { 'playmode' }
+        $json = Join-Path $outDir "$p-$(Get-Date -Format 'yyyyMMdd-HHmmss').json"
+        Write-Host "== $p (live Editor) ..."
+        Invoke-Editor 'command', 'test', 'run', '--mode', $mode, '--async-tests', 'true' | Out-Null
+        $deadline = (Get-Date).AddMinutes(15)
+        do {
+            Start-Sleep -Seconds 2
+            # Not Invoke-Editor: with failed tests, `test status` exits non-zero and only its error message names them.
+            $envelope = (& unity command test status --project-path $root --format json 2>$null) -join "`n" | ConvertFrom-Json
+            if ((Get-Date) -gt $deadline) {
+                Stop-Run "${p}: no result after 15 min. If the Editor window is minimized, restore it; see CLAUDE.md 'Lệnh'."
+            }
+        } while ($envelope.success -and $envelope.data.result.status -eq 'running')
+        $envelope | ConvertTo-Json -Depth 10 | Set-Content -Encoding utf8 $json
+
+        if ($envelope.success -and $envelope.data.result.status -eq 'completed') {
+            $sum = $envelope.data.result.summary
+            Write-Host ("{0}: {1} passed, 0 failed, {2} skipped (total {3}). Results: {4}" -f $p, $sum.passed, $sum.skipped, $sum.total, $json) -ForegroundColor Green
+            continue
+        }
+        $failed = $true
+        $message = "$($envelope.errors[0].message)$($envelope.data.result.message)"
+        if ($message -match '(\d+) of (\d+) tests failed: (.*)$') {
+            Write-Host "${p}: $($Matches[1]) of $($Matches[2]) tests failed. Results: $json" -ForegroundColor Red
+            $Matches[3] -split ',\s*' | ForEach-Object { Write-Host "  FAILED $_" -ForegroundColor Red }
+        } else {
+            Write-Host "${p}: run did not complete: $message" -ForegroundColor Red
+        }
+    }
+    if ($failed) { exit 1 }
+    exit 0
+}
 
 foreach ($p in $platforms) {
     $stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
