@@ -144,11 +144,9 @@ Assets/Tests/ EditMode/, PlayMode/
 - Không dùng `FindObjectOfType`/`GameObject.Find` trong code gameplay.
 
 ### Lệnh
-```bash
-# Chạy EditMode test (headless)
-Unity -batchmode -projectPath . -runTests -testPlatform EditMode -testResults Logs/editmode.xml
-# Chạy PlayMode test
-Unity -batchmode -projectPath . -runTests -testPlatform PlayMode -testResults Logs/playmode.xml
+**Luôn chạy test bằng `tools/run-tests.ps1`, không gõ lệnh Unity tay.** Script tự tìm Unity đúng phiên bản trong `ProjectVersion.txt`, chạy headless, ghi `Logs/tests/<platform>-<thời gian>.xml`, in tóm tắt và tên test hỏng, trả mã khác 0 nếu test hỏng, lỗi biên dịch hoặc Editor đang mở project.
+```powershell
+powershell -ExecutionPolicy Bypass -File tools/run-tests.ps1 -Platform All   # hoặc EditMode / PlayMode
 ```
 Khi Editor đang mở và có Unity MCP: chạy test, kiểm tra Console, thao tác scene/prefab qua MCP.
 
