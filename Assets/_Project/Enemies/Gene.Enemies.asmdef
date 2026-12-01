@@ -1,0 +1,14 @@
+{
+    "name": "Gene.Enemies",
+    "rootNamespace": "",
+    "references": ["Gene.Core", "Gene.Combat"],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

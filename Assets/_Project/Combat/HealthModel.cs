@@ -1,0 +1,36 @@
+using UnityEngine;
+
+namespace Gene.Combat
+{
+    public enum HitResult { Ignored, Damaged, Killed }
+
+    /// <summary>Pure health rules: damage, armor (never below 1), invulnerability after a hit, death once.</summary>
+    public sealed class HealthModel
+    {
+        private readonly float _invulnTime;
+
+        public HealthModel(int max, float invulnTime)
+        {
+            Max = max;
+            Current = max;
+            _invulnTime = invulnTime;
+        }
+
+        public int Max { get; }
+        public int Current { get; private set; }
+        /// <summary>Flat reduction, e.g. the Vỏ khoáng trait.</summary>
+        public int Armor { get; set; }
+        public float InvulnerableUntil { get; private set; } = float.NegativeInfinity;
+        public bool IsDead => Current <= 0;
+
+        public bool IsInvulnerable(float now) => now < InvulnerableUntil;
+
+        public HitResult TakeDamage(int amount, float now)
+        {
+            if (IsDead || IsInvulnerable(now)) return HitResult.Ignored;
+            Current = Mathf.Max(0, Current - Mathf.Max(1, amount - Armor));
+            InvulnerableUntil = now + _invulnTime;
+            return IsDead ? HitResult.Killed : HitResult.Damaged;
+        }
+    }
+}
