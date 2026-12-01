@@ -23,3 +23,6 @@ Thời gian không giảm tốc sau pogo,0.1,giây,Bỏ giảm tốc bơi trong 
 Tốc độ dòng chảy mạnh,8,unit/s,Cổng Bứt cơ: lớn hơn tốc độ bơi nên chỉ dash vượt được [AI-chốt],current_speed
 Thời gian hồi sinh,1,giây,Từ lúc chết tới lúc tỉnh dậy ở ổ gen [AI-chốt],respawn_delay
 Hệ số di sản gen,0.25,hệ số,Đặc điểm của kỷ cũ giữ lại phần này của chỉ số khi sang chapter mới (TDD §5),legacy_factor
+Thời gian nạp lại oxy,1,giây,Ra khỏi vùng thiếu oxy: vòng oxy đầy lại trong thời gian này [AI-chốt],oxygen_refill_time
+Độ sáng toàn cảnh vùng tối,0.05,0–1,Cường độ Global Light trong vùng tối; Art Bible: chỉ thấy viền địa hình [AI-chốt],dark_ambient
+Bán kính nhìn vùng tối (chưa có Mắt kép),1.5,ô,Vòng sáng quanh nhân vật khi chưa có Mắt kép; Mắt kép dùng Công suất ở sheet Năng lực [AI-chốt],dark_vision

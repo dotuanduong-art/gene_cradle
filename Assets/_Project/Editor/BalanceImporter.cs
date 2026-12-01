@@ -63,6 +63,11 @@ namespace Gene.Editor
             var pogoHold = player.GetFloat("pogo_no_decel_time", Value);
             var currentSpeed = player.GetFloat("current_speed", Value);
             var respawnDelay = player.GetFloat("respawn_delay", Value);
+            var oxygenCapacity = player.GetFloat("oxygen_capacity", Value);
+            var oxygenDrainPeriod = player.GetFloat("oxygen_drain_period", Value);
+            var oxygenRefillTime = player.GetFloat("oxygen_refill_time", Value);
+            var darkAmbient = player.GetFloat("dark_ambient", Value);
+            var darkVision = player.GetFloat("dark_vision", Value);
             var biomassPerHeart = player.GetInt("biomass_per_heart", Value);
             var biomassPerHit = player.GetInt("biomass_per_hit", Value);
             var legacyFactor = player.GetFloat("legacy_factor", Value);
@@ -94,7 +99,9 @@ namespace Gene.Editor
                 ("_hurtInvulnTime", invuln), ("_knockbackSpeed", knockback),
                 ("_pogoDamage", pogoDamage), ("_pogoBounceSpeed", pogoSpeed), ("_pogoNoDecelTime", pogoHold));
             WriteAsset<CombatRules>(EnsureFolder(dataDir + "/Combat") + "/CombatRules.asset", ("_envDamage", envDamage), ("_hitstopFrames", hitstopFrames));
-            WriteAsset<WorldRules>(EnsureFolder(dataDir + "/World") + "/WorldRules.asset", ("_currentSpeed", currentSpeed), ("_respawnDelay", respawnDelay));
+            WriteAsset<WorldRules>(EnsureFolder(dataDir + "/World") + "/WorldRules.asset", ("_currentSpeed", currentSpeed), ("_respawnDelay", respawnDelay),
+                ("_oxygenCapacity", oxygenCapacity), ("_oxygenDrainPeriod", oxygenDrainPeriod), ("_oxygenRefillTime", oxygenRefillTime),
+                ("_darkAmbient", darkAmbient), ("_darkVision", darkVision));
             WriteAsset<EconomyRules>(EnsureFolder(dataDir + "/Evolution") + "/EconomyRules.asset",
                 ("_biomassPerHeart", biomassPerHeart), ("_biomassPerHit", biomassPerHit), ("_legacyFactor", legacyFactor),
                 ("_regionIds", regionIds), ("_regionExtraHearts", regionHearts));

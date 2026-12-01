@@ -34,6 +34,11 @@ namespace Gene.Tests.EditMode
             "Thời gian không giảm tốc sau pogo,0.1,pogo_no_decel_time\n" +
             "Tốc độ dòng chảy mạnh,8,current_speed\n" +
             "Thời gian hồi sinh,1,respawn_delay\n" +
+            "Sức chứa oxy,6,oxygen_capacity\n" +
+            "Chu kỳ mất máu khi hết oxy,3,oxygen_drain_period\n" +
+            "Thời gian nạp lại oxy,1,oxygen_refill_time\n" +
+            "Độ sáng toàn cảnh vùng tối,0.05,dark_ambient\n" +
+            "Bán kính nhìn vùng tối,1.5,dark_vision\n" +
             "Sinh khối cho +1 máu tối đa,30,biomass_per_heart\n" +
             "Sinh khối mỗi đòn trúng,1,biomass_per_hit\n" +
             "Hệ số di sản gen,0.25,legacy_factor\n" +

@@ -13,6 +13,8 @@ namespace Gene.World
     {
         [SerializeField] private string _region;
         [SerializeField] private Vector2 _mapPosition;
+        [Tooltip("Global 2D light colour in this room (region palette, LDD §9). Visual, not a balance number.")]
+        [SerializeField] private Color _ambient = Color.white;
 
         /// <summary>The scene name.</summary>
         public string Id => gameObject.scene.name;
@@ -20,6 +22,7 @@ namespace Gene.World
         public string Region => _region;
         /// <summary>Map position of the bounds' bottom-left corner, in units.</summary>
         public Vector2 MapPosition => _mapPosition;
+        public Color Ambient => _ambient;
         public BoxCollider2D Bounds => GetComponent<BoxCollider2D>();
 
         /// <summary>Every T in this room's scene, inactive ones included.</summary>

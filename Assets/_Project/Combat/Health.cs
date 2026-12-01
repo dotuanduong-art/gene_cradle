@@ -30,7 +30,7 @@ namespace Gene.Combat
             var result = Model.TakeDamage(info.Amount, Time.time);
             if (result == HitResult.Ignored) return;
 
-            if (_body && _knockbackSpeed > 0f && _body.bodyType == RigidbodyType2D.Dynamic)
+            if (_body && _knockbackSpeed > 0f && info.Direction != Vector2.zero && _body.bodyType == RigidbodyType2D.Dynamic) // no direction (suffocation): no push
                 _body.linearVelocity = info.Direction.normalized * _knockbackSpeed;
 
             var bus = Services.Get<EventBus>();

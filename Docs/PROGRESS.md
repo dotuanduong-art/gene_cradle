@@ -20,18 +20,25 @@ Kế hoạch: prompt "Đổi kế hoạch: BỎ cửa playtest M0" (2026-12-01).
 - [x] Task 4 — Sinh khối → ô máu (trần theo vùng), DNA, 6 đặc điểm khóa theo kỷ (`CanEquip`), di sản gen (`legacy_factor` 0,25), `EnemyKilled`, `PlayerTraits` (tốc độ, giáp, cắn, bất tử lao). Làm: implementer (sonnet) theo spec của phiên chính; phiên chính nhập Balance, gắn Boot, sửa 1 test thiếu DNA. Test: EditMode 81/81, PlayMode 33/33.
   Bán kính sáng, gai, hút sinh khối: đã tính trong `Stats`, áp ở task 5 / giai đoạn 2.
 
+- [x] Task 5 — OxygenModel, HypoxicZone, DarkZone, PlayerOxygen (Mang mở rộng ×3), PlayerVision (Global Light 2D + vòng sáng quanh nhân vật, Mắt kép, Đốm phát sáng), `Room._ambient`. Làm: phiên chính. Test: EditMode 84/84, PlayMode 35/35.
+  Sửa kèm: Rigidbody người chơi `NeverSleep` (đứng yên trong vùng thì không còn bị tính, oxy tự đầy lại).
+
+**Giai đoạn 1 xong.** Hệ thống lõi đủ: năng lực + cổng, phòng + bản đồ, save 3 khe, kinh tế + đặc điểm, oxy + vùng tối.
+
 ## Chỉ đạo thêm của người dùng (2026-12-01)
 - Asset: tự dựng placeholder trước, nhưng phải **đầy đủ** (mỗi thứ game cần đều có hình thay thế, không bỏ trống). Được tìm mẹo trên mạng để dựng màn và UI/UX cho hoàn chỉnh.
 - Ví dụ người dùng nêu: nền nhiều lớp, mỗi lớp trôi với tốc độ khác nhau khi nhân vật bơi. Art Bible §5 đã chốt 5 lớp: tiền cảnh 1,2 / gameplay 1,0 / trang trí gần 0,8 / nền giữa 0,5 / nền xa 0,2. Làm theo Art Bible (đủ 3 lớp nền người dùng nói, thêm tiền cảnh).
 - Placeholder vẫn theo CLAUDE.md: hình học tạo bằng code, `Art/_Placeholder/PH_*`, màu lấy từ palette vùng.
 
 ## Task tiếp theo
-- Task 5 — Oxy, vùng thiếu oxy, vùng tối, ánh sáng 2D cơ bản. Nhánh `feature/oxygen`.
+- Giai đoạn 2, task 6 — EnemyBrain, state dùng chung, FlockAgent. Nhánh `feature/enemy-brain`.
 
 ## Quyết định [AI-chốt, cần xem lại]
+- D45: oxy nạp lại 1 giây, vùng tối 0,05, nhìn 1,5 ô (Mắt kép 6), NeverSleep.
 - D44: cột hiệu ứng đặc điểm, sát thương gai 3, `legacy_factor` 0,25, di sản không đổi sát thương cắn.
 - D38–D43 trong `Docs/DECISIONS.md` (API năng lực, current_speed = 8, assembly World, cách Đào bùn, cấu trúc save, ổ gen/chết, respawn_delay = 1).
 
 ## Vấn đề còn mở
 - Cần chơi thử: trang bị Vỏ khoáng thấy bơi chậm ~15%, đòn 2 chỉ mất 1 ô (chưa có UI, cần menu tiến hóa ở giai đoạn 5).
+- Cần chơi thử: độ tối vùng tối (0,05) và vòng sáng 1,5 ô có đủ thấy đường không; nhịp mất máu khi hết oxy.
 - Cần chơi thử: dash qua dòng chảy, Đào bùn trên tilemap thật, đi qua cửa có tường/sàn gần điểm xuất hiện (khi có graybox).
