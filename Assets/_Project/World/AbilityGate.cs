@@ -1,3 +1,4 @@
+using System;
 using Gene.Core;
 using Gene.Evolution;
 using UnityEngine;
@@ -13,11 +14,15 @@ namespace Gene.World
     {
         [SerializeField] private AbilityData _required;
         [SerializeField] private GameObject _blocker;
+        [Tooltip("Doors (and later cradles, secrets) reachable only past this gate; read by MapData and the reachability test.")]
+        [SerializeField] private GameObject[] _behind = Array.Empty<GameObject>();
 
         private EvolutionService _evolution;
         private EventBus _bus;
 
         public AbilityData Required => _required;
+
+        public bool Guards(GameObject thing) => Array.IndexOf(_behind, thing) >= 0;
 
         private void Start()
         {
