@@ -1,0 +1,165 @@
+# CLAUDE.md — Gene Cradle
+
+Metroidvania 2D pixel art về một sinh vật tiến hóa qua các kỷ địa chất (Cambri → Devon → Phấn trắng → Băng hà), làm bằng Unity.
+File này là quy tắc cho AI agent (Claude Code). Đọc hết trước khi làm bất kỳ task nào.
+
+Phần 1 dựa trên bộ quy tắc "Karpathy-Inspired Claude Code Guidelines" (Forrest Chang, MIT),
+tổng hợp từ nhận xét của Andrej Karpathy về những lỗi hay gặp khi LLM viết code. Phần 2 là quy tắc riêng của dự án.
+
+**Đánh đổi:** các quy tắc này ưu tiên cẩn thận hơn tốc độ. Với task vặt (sửa typo, đổi một hằng số), tự cân nhắc.
+
+---
+
+## PHẦN 1 — Bốn nguyên tắc
+
+### 1. Nghĩ trước khi code
+
+**Không tự giả định. Không giấu chỗ chưa rõ. Nêu ra các đánh đổi.**
+
+Trước khi viết code:
+- Nói rõ các giả định của bạn. Không chắc thì hỏi.
+- Nếu yêu cầu hiểu được theo nhiều cách, liệt kê ra, đừng âm thầm chọn một.
+- Nếu có cách đơn giản hơn, nói ra. Phản biện khi cần.
+- Có chỗ không hiểu thì dừng lại, nói rõ chỗ đó và hỏi.
+
+Riêng dự án này:
+- Quyết định gameplay (số liệu, hành vi quái, cảm giác điều khiển) nằm trong `Docs/`. Tài liệu không ghi thì **hỏi**, không tự bịa.
+- Tài liệu mâu thuẫn với yêu cầu thì báo ra trước khi làm.
+
+### 2. Đơn giản trước tiên
+
+**Viết ít code nhất giải quyết được vấn đề. Không viết trước cho những thứ chưa ai yêu cầu.**
+
+- Không thêm tính năng ngoài yêu cầu.
+- Không tạo abstraction cho code chỉ dùng một lần.
+- Không thêm "tính linh hoạt" hay cấu hình mà không ai yêu cầu.
+- Không xử lý lỗi cho những trường hợp không thể xảy ra.
+- Viết 200 dòng mà 50 dòng là đủ thì viết lại.
+- Tự hỏi: "Một kỹ sư senior có thấy chỗ này phức tạp quá không?" Nếu có thì rút gọn.
+
+Riêng dự án này:
+- Không thêm framework: không DI container, không DOTS/ECS, không behaviour tree, không UniRx/async framework.
+  Dùng MonoBehaviour, ScriptableObject, enum state machine và EventBus có sẵn.
+- Không thêm package hay asset từ Asset Store khi chưa hỏi.
+
+### 3. Sửa có chủ đích
+
+**Chỉ đụng vào chỗ bắt buộc phải đụng. Chỉ dọn rác do chính mình tạo ra.**
+
+Khi sửa code có sẵn:
+- Không "tiện tay cải thiện" code, comment hay format bên cạnh.
+- Không refactor thứ đang chạy tốt.
+- Theo đúng style đang có, kể cả khi bạn sẽ viết khác.
+- Thấy code chết không liên quan thì báo ra, không xóa.
+
+Khi thay đổi của bạn làm sót lại thứ không dùng:
+- Xóa import, biến, hàm mà **thay đổi của bạn** làm cho thừa.
+- Không xóa code chết có sẵn từ trước, trừ khi được yêu cầu.
+
+Phép thử: mỗi dòng thay đổi phải truy được về yêu cầu của task.
+
+Riêng dự án này:
+- **Không bao giờ** sửa `.unity`, `.prefab`, `.asset`, `.meta` bằng cách sửa text. Dùng Unity MCP hoặc Editor script.
+- Không đổi tên hay di chuyển asset bên ngoài Unity: sẽ hỏng GUID và mất tham chiếu.
+- Không sửa `ProjectSettings/` hay `Packages/manifest.json` khi chưa được yêu cầu.
+
+### 4. Làm theo mục tiêu kiểm chứng được
+
+**Đặt tiêu chí thành công. Lặp đến khi đạt.**
+
+Biến task thành mục tiêu kiểm tra được:
+- "Thêm validation" → viết test cho đầu vào sai, rồi làm cho test qua.
+- "Sửa bug" → viết test tái hiện bug, rồi làm cho test qua.
+- "Refactor X" → test phải qua cả trước và sau.
+
+Với task nhiều bước, nêu kế hoạch ngắn trước:
+```
+1. [Bước] → kiểm tra: [cách kiểm tra]
+2. [Bước] → kiểm tra: [cách kiểm tra]
+3. [Bước] → kiểm tra: [cách kiểm tra]
+```
+
+Tiêu chí rõ ràng giúp bạn tự lặp đến khi xong. Tiêu chí mơ hồ ("làm cho nó chạy") thì phải hỏi lại liên tục.
+
+Riêng dự án này: **cảm giác điều khiển không test tự động được.** Với thay đổi về di chuyển, chiến đấu, camera,
+hãy nói rõ người cần chơi thử cái gì, ở phòng nào. Đừng tuyên bố là "đã ổn".
+
+---
+
+## PHẦN 2 — Thông tin dự án
+
+### Stack
+- Unity **6.3 LTS**, URP với 2D Renderer, C#.
+- Pixel art: **PPU = 16**, độ phân giải nội bộ **640×360**, Pixel Perfect Camera, Filter Mode = Point.
+- Package: Input System, Cinemachine, 2D Tilemap + Extras, 2D Aseprite Importer, 2D Animation,
+  Addressables, Localization, UI Toolkit, Unity Test Framework.
+- Unity 6 API: dùng `Rigidbody2D.linearVelocity`, **không** dùng `velocity` (đã lỗi thời).
+
+### Tài liệu (nguồn sự thật)
+| File | Đọc khi |
+|---|---|
+| `Docs/GDD.md` | Mọi task gameplay |
+| `Docs/TDD.md` | Mọi task code: kiến trúc, quy ước, pipeline |
+| `Docs/ArtBible.md` | Mọi task liên quan sprite, palette, animation, VFX, UI |
+| `Docs/LDD_Ch1.md` (v.v.) | Task về màn chơi, quái, boss của chapter đó |
+| `Docs/Balance.csv` | Mọi con số: máu, sát thương, tốc độ, chi phí DNA |
+
+### Bản đồ thư mục
+```
+Assets/_Project/
+  Core/       EventBus, Services, SaveSystem, GameManager
+  Player/     PlayerController, Locomotion/, Abilities/
+  Evolution/  EvolutionService, TraitData, AbilityData, ChapterData
+  Combat/     Health, Hitbox, Hurtbox, DamageInfo, HitFeedback
+  Enemies/    EnemyBrain, States/, Species/<TênLoài>/
+  World/      Room, RoomTransition, AbilityGate, GeneCradle, MapService
+  UI/         UI Toolkit (UXML/USS) + controller
+  Audio/      AudioService, mixer
+  Data/       ScriptableObject asset (không chứa code)
+  Art/        .aseprite, tileset, palette. Agent KHÔNG tạo file trong Art/.
+  Scenes/     Boot.unity + ChapterN/Room_<Vùng>_<Số>.unity
+Assets/Tests/ EditMode/, PlayMode/
+```
+
+### Quy tắc kiến trúc
+- Mỗi feature có Assembly Definition riêng. Feature không tham chiếu chéo trực tiếp; giao tiếp qua `EventBus` với sự kiện có kiểu.
+- Không có singleton rải rác. Dịch vụ toàn cục đăng ký trong `Services` ở scene `Boot`.
+- **Không viết cứng số cân bằng.** Mọi số nằm trong ScriptableObject ở `Data/`, nhập từ `Docs/Balance.csv`.
+- Logic thuần (sát thương, sinh khối, tiến hóa, quy tắc thời kỳ, save) viết trong class C# thường để test được bằng EditMode.
+- Năng lực mới = một class kế thừa `Ability` + một `AbilityData` asset. Không sửa `PlayerController` để thêm năng lực.
+- **Quy tắc thời kỳ:** trait chỉ trang bị được trong chapter của nó (`EvolutionService.CanEquip`). Không bao giờ bỏ qua kiểm tra này.
+
+### Quy ước code
+- PascalCase cho class, method, hằng số; `_camelCase` cho field private; `[SerializeField] private` thay cho field public.
+- Một class một file, khoảng dưới 300 dòng.
+- Không có chữ hiển thị viết cứng: mọi text đi qua String Table của Localization (vi, en).
+- Không dùng `FindObjectOfType`/`GameObject.Find` trong code gameplay.
+
+### Lệnh
+```bash
+# Chạy EditMode test (headless)
+Unity -batchmode -projectPath . -runTests -testPlatform EditMode -testResults Logs/editmode.xml
+# Chạy PlayMode test
+Unity -batchmode -projectPath . -runTests -testPlatform PlayMode -testResults Logs/playmode.xml
+```
+Khi Editor đang mở và có Unity MCP: chạy test, kiểm tra Console, thao tác scene/prefab qua MCP.
+
+### Git
+- Làm trên nhánh `feature/<tên-ngắn>`. **Không bao giờ** push hay commit thẳng vào `main`.
+- Commit nhỏ, message dạng `<feature>: <thay đổi>` (ví dụ `abilities: add Burrow`).
+- Mở pull request kèm: đã đổi gì, vì sao, test nào chứng minh, người cần chơi thử cái gì.
+- Không commit `Library/`, `Temp/`, `Logs/`, `UserSettings/`, hay file build.
+
+### Định nghĩa "xong"
+Task chỉ được coi là xong khi:
+1. Code biên dịch được, Console không có lỗi hay cảnh báo mới.
+2. Test mới cho logic mới qua; test cũ vẫn qua.
+3. Không có số cân bằng nào bị viết cứng.
+4. Diff chỉ chứa những gì task yêu cầu.
+5. Mô tả PR ghi rõ những gì cần người chơi thử.
+
+### Không bao giờ
+- Bịa thông tin cổ sinh vật (tên loài, thời kỳ, giải phẫu). Không chắc thì hỏi hoặc ghi `TODO(science)`.
+- Tạo hay sửa file pixel art. Art do người làm theo `Docs/ArtBible.md`.
+- Xóa hay tạo lại file `.meta`.
+- Tắt test để làm CI xanh.
