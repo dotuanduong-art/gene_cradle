@@ -71,6 +71,10 @@ namespace Gene.Editor
             var oxygenRefillTime = player.GetFloat("oxygen_refill_time", Value);
             var darkAmbient = player.GetFloat("dark_ambient", Value);
             var darkVision = player.GetFloat("dark_vision", Value);
+            var dnaCache = player.GetInt("dna_cache_amount", Value);
+            var matDelay = player.GetFloat("mat_collapse_delay", Value);
+            var h2sPeriod = player.GetFloat("h2s_damage_period", Value);
+            var mudSpeed = player.GetFloat("mudslide_speed", Value);
             var biomassPerHeart = player.GetInt("biomass_per_heart", Value);
             var biomassPerHit = player.GetInt("biomass_per_hit", Value);
             var legacyFactor = player.GetFloat("legacy_factor", Value);
@@ -112,7 +116,8 @@ namespace Gene.Editor
             WriteAsset<CombatRules>(EnsureFolder(dataDir + "/Combat") + "/CombatRules.asset", ("_envDamage", envDamage), ("_hitstopFrames", hitstopFrames));
             WriteAsset<WorldRules>(EnsureFolder(dataDir + "/World") + "/WorldRules.asset", ("_currentSpeed", currentSpeed), ("_respawnDelay", respawnDelay),
                 ("_oxygenCapacity", oxygenCapacity), ("_oxygenDrainPeriod", oxygenDrainPeriod), ("_oxygenRefillTime", oxygenRefillTime),
-                ("_darkAmbient", darkAmbient), ("_darkVision", darkVision));
+                ("_darkAmbient", darkAmbient), ("_darkVision", darkVision),
+                ("_dnaCacheAmount", dnaCache), ("_matCollapseDelay", matDelay), ("_h2sDamagePeriod", h2sPeriod), ("_mudslideSpeed", mudSpeed));
             WriteAsset<EconomyRules>(EnsureFolder(dataDir + "/Evolution") + "/EconomyRules.asset",
                 ("_biomassPerHeart", biomassPerHeart), ("_biomassPerHit", biomassPerHit), ("_legacyFactor", legacyFactor),
                 ("_regionIds", regionIds), ("_regionExtraHearts", regionHearts));

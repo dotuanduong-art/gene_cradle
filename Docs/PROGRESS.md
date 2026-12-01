@@ -49,10 +49,15 @@ PR: task 4 #21, task 5 #22.
 
 **Giai đoạn 3 xong.**
 
+## Giai đoạn 4
+- [x] 4a — nền parallax 5 lớp (Art Bible §5), PNG placeholder theo palette từng vùng, prefab `PH_Background_<vùng>`. Làm: implementer (sonnet); phiên chính sửa 1 lỗi biên dịch test. Review sonnet: sửa mốc camera khi chuyển phòng. PR #29.
+- [x] 4b — thành phần sự kiện: rương DNA, đền năng lực, cửa tắt, thảm sập, bùn H2S, lở bùn, bóng Anomalocaris, bàn/cửa ánh sáng; 4 dòng balance; `Gene/Build World Prefabs`. Làm: implementer (sonnet); phiên chính sửa fixture importer. Review sonnet: đạt. Test: EditMode 101/101, PlayMode 81/81. PR #30.
+
 ## Task tiếp theo
 - Giai đoạn 4 — graybox V1–V5: nền parallax 5 lớp, thành phần sự kiện (rương DNA, đền năng lực, lối tắt, thảm sập, H2S, lở bùn, bóng Anomalocaris, câu đố ánh sáng), rồi dựng phòng bằng Editor script.
 
 ## Quyết định [AI-chốt, cần xem lại]
+- D55: sự kiện màn chơi (rương DNA 1, thảm sập 0,6 s, H2S 1,5 s, lở bùn 3 unit/s).
 - D49: Amplectobelua đôi, Anomalocaris 3 pha (vùng tối chỉ ở pha 2; đuổi thiếu oxy thôi sau 8 s không theo xuống), kết thúc chapter bằng sự kiện.
 - D48: khung boss, Hurdia, Năm Mắt; 9 dòng AI quái mới (húc ×2,5, tóm 1,5 s, bấm 6 lần, 3 sỏi tốc độ 7 quạt ±25°, áp sát tối đa 3 s, Amplectobelua ×1,3, Anomalocaris chịu thiếu oxy 8 s).
 - D47: hành vi 10 loài, Isoxys khép vỏ 1 s, giáp vảy Wiwaxia 3, Vauxia hút 2.
