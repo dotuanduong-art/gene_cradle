@@ -12,6 +12,7 @@ namespace Gene.Tests.EditMode
         private static readonly (string, string)[] Allowed =
         {
             ("PlayerAttack", "EnemyBody"), // bite hits enemies
+            ("PlayerAttack", "Default"),   // down-bite finds Bounceable objects (pogo)
             ("EnemyAttack", "PlayerBody"), // enemy attacks and hazards hit the player
             ("PlayerBody", "Default"),     // player vs walls
             ("EnemyBody", "Default"),      // enemies vs walls
