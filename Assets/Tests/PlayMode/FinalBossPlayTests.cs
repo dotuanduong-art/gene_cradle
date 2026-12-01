@@ -45,8 +45,12 @@ namespace Gene.Tests.PlayMode
         private IEnumerator SampleMaxSpeed(Rigidbody2D body, float seconds, List<float> result)
         {
             var max = 0f;
-            for (var end = Time.time + seconds; Time.time < end; yield return new WaitForFixedUpdate())
+            var end = Time.time + seconds;
+            while (Time.time < end)
+            {
                 max = Mathf.Max(max, body.linearVelocity.magnitude);
+                yield return new WaitForFixedUpdate();
+            }
             result.Add(max);
         }
 

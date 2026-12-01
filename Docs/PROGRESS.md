@@ -37,7 +37,7 @@ PR: task 4 #21, task 5 #22.
 ## Giai đoạn 3
 - [x] Fix — file save bị khóa: SaveStore thử lại 1 lần. PR #25. Làm: phiên chính. Review: sonnet đạt.
 - [x] Fix — test bàn phím ảo cần Game view có focus: TestKeys bật `AllDeviceInputAlwaysGoesToGameView` trong lúc test. PR #26. Làm: phiên chính. Review: sonnet đạt.
-- [x] Task 8a — Boss: khung Boss (vòng lặp báo trước → đòn → nghỉ, pha theo % máu, choáng ngắt đòn), Hurdia (húc / cào sỏi, húc đôi dưới 50%), Năm Mắt (vòi tóm + bấm Cắn để thoát / vòi quét), BossArena (đóng cửa, thắng thì lưu + thưởng năng lực), PlayerGrab, Projectile. Editor `Gene/Build Boss Prefabs`. Làm: phiên chính. Review opus: sửa 2 số viết cứng thành Balance (`boss_approach_timeout`, `hurdia_pebble_spread`), đòn lao bị chặn thì dừng, tắt boss reset vòng lặp. Test: EditMode 98/98, PlayMode 66/66. PR: (xem bên dưới).
+- [x] Task 8a — Boss: khung Boss (vòng lặp báo trước → đòn → nghỉ, pha theo % máu, choáng ngắt đòn), Hurdia (húc / cào sỏi, húc đôi dưới 50%), Năm Mắt (vòi tóm + bấm Cắn để thoát / vòi quét), BossArena (đóng cửa, thắng thì lưu + thưởng năng lực), PlayerGrab, Projectile. Editor `Gene/Build Boss Prefabs`. Làm: phiên chính. Review opus: sửa 2 số viết cứng thành Balance (`boss_approach_timeout`, `hurdia_pebble_spread`), đòn lao bị chặn thì dừng, tắt boss reset vòng lặp. Test: EditMode 98/98, PlayMode 66/66. PR #27.
 
 
 ## Chỉ đạo thêm của người dùng (2026-12-01)
