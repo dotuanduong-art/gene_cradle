@@ -46,6 +46,7 @@ if (Test-Path $lock) {
 
 if ($editorOpen) {
     # Editor open: run the tests inside it through the Unity CLI + Pipeline package, never a second headless Editor.
+    $ErrorActionPreference = 'Continue' # PS 5.1 turns the CLI's stderr into terminating errors; exit codes are checked instead
     function Invoke-Editor([string[]]$cliArgs) {
         $out = & unity @cliArgs --project-path $root --caller plugin --skill run-tests --result-only 2>$null
         if ($LASTEXITCODE -ne 0) { throw "unity $($cliArgs -join ' ') failed (exit $LASTEXITCODE): $out" }
@@ -73,7 +74,7 @@ if ($editorOpen) {
     if ($LASTEXITCODE -ne 0) {
         Write-Host "Compile failed (unity recompile exit $LASTEXITCODE):" -ForegroundColor Red
         $compile.data.errors | ForEach-Object { Write-Host "  $($_.file)($($_.line),$($_.column)): $($_.code) $($_.message)" -ForegroundColor Red }
-        $compile.errors | ForEach-Object { Write-Host "  $($_.message)" -ForegroundColor Red }
+        if (-not $compile.data.errors) { $compile.errors | ForEach-Object { Write-Host "  $($_.message)" -ForegroundColor Red } }
         exit 1
     }
     # recompile returns before the domain reload ends; the Pipeline server is down until then.
@@ -87,27 +88,27 @@ if ($editorOpen) {
         $deadline = (Get-Date).AddMinutes(15)
         do {
             Start-Sleep -Seconds 2
-            # Not Invoke-Editor: with failed tests, `test status` exits non-zero and only its error message names them.
-            $envelope = (& unity command test status --project-path $root --format json 2>$null) -join "`n" | ConvertFrom-Json
+            # Not Invoke-Editor: with failed tests `test status` exits non-zero but still prints the result (CLI >= 1.1.0).
+            $result = (& unity command test status --detail failures --project-path $root --format json 2>$null) -join "`n" | ConvertFrom-Json
             if ((Get-Date) -gt $deadline) {
                 Stop-Run "${p}: no result after 15 min. If the Editor window is minimized, restore it; see CLAUDE.md 'Lệnh'."
             }
-        } while ($envelope.success -and $envelope.data.result.status -eq 'running')
-        $envelope | ConvertTo-Json -Depth 10 | Set-Content -Encoding utf8 $json
+        } while ($result.status -eq 'running')
+        $result | ConvertTo-Json -Depth 10 | Set-Content -Encoding utf8 $json
 
-        if ($envelope.success -and $envelope.data.result.status -eq 'completed') {
-            $sum = $envelope.data.result.summary
-            Write-Host ("{0}: {1} passed, 0 failed, {2} skipped (total {3}). Results: {4}" -f $p, $sum.passed, $sum.skipped, $sum.total, $json) -ForegroundColor Green
+        $sum = $result.summary
+        if ($result.status -ne 'completed' -or -not $sum) {
+            $failed = $true
+            Write-Host "${p}: run did not complete (status: $($result.status)). Unity CLI 1.1.0+ is required: unity self-update." -ForegroundColor Red
             continue
         }
-        $failed = $true
-        $message = "$($envelope.errors[0].message)$($envelope.data.result.message)"
-        if ($message -match '(\d+) of (\d+) tests failed: (.*)$') {
-            Write-Host "${p}: $($Matches[1]) of $($Matches[2]) tests failed. Results: $json" -ForegroundColor Red
-            $Matches[3] -split ',\s*' | ForEach-Object { Write-Host "  FAILED $_" -ForegroundColor Red }
-        } else {
-            Write-Host "${p}: run did not complete: $message" -ForegroundColor Red
+        $color = if ([int]$sum.failed -gt 0) { 'Red' } else { 'Green' }
+        Write-Host ("{0}: {1} passed, {2} failed, {3} skipped (total {4}). Results: {5}" -f $p, $sum.passed, $sum.failed, $sum.skipped, $sum.total, $json) -ForegroundColor $color
+        foreach ($t in @($result.results | Where-Object { $_.status -eq 'Failed' })) {
+            $message = ("$($t.message)" -split "`n" | Where-Object { $_.Trim() } | ForEach-Object { $_.Trim() }) -join ' | '
+            Write-Host "  FAILED $($t.fullName): $message" -ForegroundColor Red
         }
+        if ([int]$sum.failed -gt 0) { $failed = $true }
     }
     if ($failed) { exit 1 }
     exit 0
