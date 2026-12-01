@@ -31,13 +31,13 @@ Kỷ Cambri (538,8–485,4 triệu năm trước) là lúc phần lớn các nh�
 | Sự thật khoa học | Ý nghĩa cho gameplay |
 | --- | --- |
 | Khí hậu nhà kính, biển nông ấm phủ nhiều lục địa | Vùng nước nông sáng, ấm là "vùng an toàn" đầu game |
-| Oxy trong biển thấp và dao động mạnh; đáy biển sâu thường thiếu oxy, nhiều đợt tuyệt chủng do thiếu oxy | Mối nguy môi trường: vùng thiếu oxy làm mất máu dần, cần đột biến để vào sâu |
+| Oxy trong biển thấp và dao động mạnh; đáy biển sâu thường thiếu oxy, nhiều đợt tuyệt chủng do thiếu oxy | Mối nguy môi trường: vùng thiếu oxy rút cạn sức chứa oxy (6 giây) rồi làm mất 1 ô máu mỗi 3 giây; Mang mở rộng nâng lên 18 giây và 1 ô mỗi 9 giây. Cần đột biến để vào sâu |
 | Đáy biển phủ thảm vi khuẩn; bên dưới là bùn thiếu oxy, giàu khí độc H2S. Các loài đào hang dần phá vỡ lớp thảm (cách mạng nền đáy) | Sàn thảm vi khuẩn phá được bằng năng lực Đào; bên dưới là tầng bùn độc |
 | Rạn san hô động vật đầu tiên do bọt biển archaeocyath xây; phần lớn là ụ nhỏ cỡ một mét, nhưng có quần thể dài 1.500 km ở Siberia | Vùng rạn là mê cung dày đặc, nhiều ngóc ngách, nhiều creep |
 | Mắt xuất hiện và tạo cuộc chạy đua vũ trang giữa kẻ săn và con mồi | Mắt kép là năng lực mở khóa lớn đầu tiên |
 | Anomalocaris dài tới khoảng 1 m, mắt kép trên cuống với hơn 16.000 thấu kính, nhìn gần 360 độ, có càng tóm mồi và miệng tròn | Boss cuối, xuất hiện từ đầu như một mối đe dọa |
 | Hóa thạch ở Burgess Shale được giữ nguyên nhờ các đợt lở bùn dưới biển chôn vùi sinh vật | Sự kiện màn chơi: lở bùn, chạy thoát trước khi bị chôn |
-| Haikouichthys (khoảng 518 triệu năm trước, dài 2,5 cm) là một trong những sinh vật giống cá sớm nhất; Pikaia có dây sống và khối cơ phân đốt | Hình mẫu cho nhân vật chính: sinh vật có dây sống nhỏ bé |
+| Haikouichthys (khoảng 520 triệu năm trước, dài 2,5 cm) là một trong những sinh vật giống cá sớm nhất; Pikaia có dây sống và khối cơ phân đốt | Hình mẫu cho nhân vật chính: sinh vật có dây sống nhỏ bé |
 
 **Hai hệ sinh vật tham chiếu:** Chengjiang (Vân Nam, Trung Quốc, 525–520 triệu năm trước) và Burgess Shale (Canada, muộn hơn ít nhất 10 triệu năm). Chapter dùng sinh vật của cả hai, sắp xếp từ sớm đến muộn theo độ sâu bản đồ.
 
@@ -83,18 +83,18 @@ Năng lực chia làm hai lớp. **Bốn năng lực chìa khóa** là bắt bu�
 | 3 | Đào bùn | Lối đào hang phá vỡ thảm vi khuẩn | Chui qua sàn thảm vi khuẩn, ẩn trong bùn | Tầng bùn dưới đáy | Vùng Bùn, sau sự kiện lở bùn |
 | 4 | Mang mở rộng | Thích nghi với nước ít oxy | Ở lâu hơn trong vùng thiếu oxy | Vực sâu, đấu trường boss | Phế tích Elder Thing |
 
-**Đặc điểm nhánh (chọn 1 trong 2 mỗi ô, đổi được tại ổ gen lớn)**
+**Đặc điểm nhánh (trang bị 1 trong 2 mỗi ô; mua là mở khóa vĩnh viễn trong kỷ Cambri; mua và đổi ở mọi ổ gen, đổi miễn phí)**
 
 | Ô | Lựa chọn A | Lựa chọn B | Bí mật riêng của nhánh |
 | --- | --- | --- | --- |
-| Vũ khí | **Gai lưng** (kiểu Hallucigenia): kẻ địch chạm vào bị sát thương, đỡ đòn bằng gai | **Hàm răng**: cắn mạnh hơn 50%, hút máu nhẹ từ creep | A đi qua bụi hải quỳ độc; B phá được vỏ trứng khổng lồ |
+| Vũ khí | **Gai lưng** (kiểu Hallucigenia): kẻ địch chạm vào bị sát thương, đỡ đòn bằng gai | **Hàm răng**: sát thương cắn 8 (thay cho 5), hút máu nhẹ từ creep | A đi qua bụi hải quỳ độc; B phá được vỏ trứng khổng lồ |
 | Phòng thủ | **Vỏ khoáng**: giảm 1 sát thương mỗi đòn, bơi chậm hơn 15% | **Thân mềm**: bơi nhanh hơn 20%, thời gian bất tử khi lao dài hơn | A đứng vững trước dòng hút của bọt biển; B lách qua khe hẹp |
 | Giác quan | **Đường bên**: cảm nhận rung, thấy quái dưới bùn (Ottoia) | **Đốm phát sáng**: tự chiếu sáng, thu hút bầy creep | A tìm được ổ DNA chôn dưới bùn; B mở cửa phát sáng trong Phế tích |
 
 **Kinh tế máu và DNA**
 
 - **Sinh khối (máu):** giết quái thì đầy thanh sinh khối; mỗi lần đầy thanh tăng 1 máu tối đa. Mỗi vùng có trần riêng (+2 mỗi vùng, tối đa +8 trong chapter) để tránh farm làm game hết khó.
-- **Mảnh DNA:** rơi từ elite, rương ẩn và bí mật. Dùng tại ổ gen để mở đặc điểm nhánh (3–5 mảnh một đặc điểm).
+- **Mảnh DNA:** rơi từ elite, rương ẩn và bí mật. Dùng tại ổ gen để mở đặc điểm nhánh (3–5 mảnh một đặc điểm). DNA không khóa theo kỷ: phần chưa tiêu mang sang chapter sau (6 DNA của Anomalocaris để tiêu ở chapter 2). Đủ 26 DNA của chapter thì mua được cả 6 đặc điểm (cho người chơi muốn hoàn thành 100%).
 - **Khi chết:** hồi sinh ở ổ gen gần nhất, sinh khối chưa đầy và DNA chưa dùng rơi lại thành một "vỏ gen" ở chỗ chết. Chết lần nữa trước khi nhặt lại thì mất hết.
 - **Lore:** mỗi lần hồi sinh là một bản sao gen mới được Elder Thing dựng lại; ổ gen chính là máy móc của chúng.
 
@@ -130,7 +130,7 @@ Năm vùng đi từ nước nông sáng xuống vực tối thiếu oxy. Bản �
 1. **Cổng dòng chảy:** chỉ vượt được bằng dash, để người chơi thấy ngay giá trị của năng lực mới.
 2. **Bọt biển hút:** bọt biển Vauxia kéo người chơi lại gần, kết hợp với Hallucigenia gai lưng để tạo thử thách platforming.
 3. **Phòng đấu:** Wiwaxia và Leanchoilia cùng lúc, dạy người chơi ưu tiên mục tiêu.
-4. **Ổ gen lớn đầu tiên:** nơi chọn đặc điểm nhánh lần đầu.
+4. **Ổ gen lớn đầu tiên:** thường là lúc người chơi đủ DNA để mua đặc điểm nhánh đầu tiên (mua được ở mọi ổ gen).
 5. **Elite Năm Mắt (Opabinia):** vòi kéo người chơi vào gần. Thưởng: **Mắt kép**.
 6. **Rạn Tối:** khu vực bên dưới rạn, không có Mắt kép thì gần như mù. Một cặp Amplectobelua săn người chơi; đánh bại chúng mở lối tắt về V1.
 
@@ -231,7 +231,7 @@ Bước tiếp theo là làm một **vertical slice**: chỉ V1 và mini-boss Hu
 
 **Câu hỏi mở**
 
-- Cho đổi đặc điểm nhánh tự do tại ổ gen lớn, hay tốn DNA, hay không cho đổi?
+- ~~Cho đổi đặc điểm nhánh tự do tại ổ gen lớn, hay tốn DNA, hay không cho đổi?~~ Đã chốt: đổi miễn phí ở mọi ổ gen (DECISIONS D21).
 - Sau chapter 1 có cho quay lại kỷ Cambri không? Nếu có thì qua cơ chế nào?
 - Chapter 2 là kỷ Ordovic hay nhảy thẳng sang Devon?
 - 2D vẽ tay hay pixel art?
