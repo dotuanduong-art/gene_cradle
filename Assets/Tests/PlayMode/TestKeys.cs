@@ -14,6 +14,9 @@ namespace Gene.Tests.PlayMode
             InputSystem.Update();
         }
 
+        /// <summary>Queues the key state for the next frame's input update, so WasPressedThisFrame sees it in that frame's Update.</summary>
+        public void Queue(params Key[] keys) => InputSystem.QueueStateEvent(_keyboard, new KeyboardState(keys));
+
         public void Remove() => InputSystem.RemoveDevice(_keyboard);
     }
 }

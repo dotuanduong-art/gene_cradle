@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using Gene.Combat;
@@ -12,7 +13,7 @@ using UnityEngine;
 
 namespace Gene.Editor
 {
-    /// <summary>Writes Docs/Balance/*.csv into ScriptableObject assets (T7). Reads Người chơi, Năng lực, Kẻ địch (every row), Đặc điểm, Kinh tế vùng and AI quái.</summary>
+    /// <summary>Writes Docs/Balance/*.csv into ScriptableObject assets (T7). Reads Người chơi, Năng lực, Kẻ địch (every row), Đặc điểm, Kinh tế vùng, AI quái and Boss.</summary>
     public static class BalanceImporter
     {
         private const string PlayerSheet = "Người chơi";
@@ -21,6 +22,7 @@ namespace Gene.Editor
         private const string TraitSheet = "Đặc điểm";
         private const string RegionSheet = "Kinh tế vùng";
         private const string AiSheet = "AI quái";
+        private const string BossSheet = "Boss";
         private const string Value = "Giá trị";
 
         [MenuItem("Gene/Import Balance")]
@@ -46,6 +48,7 @@ namespace Gene.Editor
             var traits = Load(csvDir, TraitSheet);
             var regions = Load(csvDir, RegionSheet);
             var ai = Load(csvDir, AiSheet);
+            var bosses = Load(csvDir, BossSheet);
 
             var health = player.GetInt("start_health", Value);
             var speed = player.GetFloat("swim_speed", Value);
@@ -90,6 +93,10 @@ namespace Gene.Editor
                 duration: abilities.GetFloat(id, "Thời lượng (giây)"),
                 cooldown: abilities.GetFloat(id, "Hồi chiêu (giây)"))).ToList();
 
+            var bossRows = bosses.Ids.Select(id => (id, phase: LeadingInt(bosses, id, "Pha"),
+                from: float.TryParse(bosses.GetText(id, "Từ % máu"), NumberStyles.Float, CultureInfo.InvariantCulture, out var f) ? f : -1f, // text = started by an event
+                windup: bosses.GetFloat(id, "Báo trước (giây)"), damage: bosses.GetInt(id, "Sát thương (ô máu)"))).ToList();
+
             var abilityDir = EnsureFolder(dataDir + "/Abilities");
             var existing = AssetDatabase.FindAssets("t:" + nameof(AbilityData), new[] { abilityDir })
                 .Select(AssetDatabase.GUIDToAssetPath)
@@ -125,6 +132,14 @@ namespace Gene.Editor
                 ("_separationWeight", ai.GetFloat("flock_separation_weight", Value)), ("_alignmentWeight", ai.GetFloat("flock_alignment_weight", Value)),
                 ("_cohesionWeight", ai.GetFloat("flock_cohesion_weight", Value)), ("_fleeWeight", ai.GetFloat("flock_flee_weight", Value)),
                 ("_maxPerRoom", ai.GetInt("flock_max_per_room", Value)));
+            WriteAsset<BossRules>(enemyDir + "/BossRules.asset",
+                ("_chargeSpeedFactor", ai.GetFloat("boss_charge_speed_factor", Value)), ("_grabHoldTime", ai.GetFloat("grab_hold_time", Value)),
+                ("_grabEscapePresses", ai.GetInt("grab_escape_presses", Value)), ("_hurdiaPebbleCount", ai.GetInt("hurdia_pebble_count", Value)),
+                ("_hurdiaPebbleSpeed", ai.GetFloat("hurdia_pebble_speed", Value)), ("_amplectobeluaEnrageSpeed", ai.GetFloat("amplectobelua_enrage_speed", Value)),
+                ("_anomalocarisOxygenTime", ai.GetFloat("anomalocaris_oxygen_time", Value)));
+            foreach (var row in bossRows)
+                WriteAsset<BossAttack>($"{EnsureFolder(dataDir + "/Bosses")}/Attack_{Pascal(row.id)}.asset",
+                    ("_id", row.id), ("_phase", row.phase), ("_fromHealth", row.from), ("_windup", row.windup), ("_damage", row.damage));
             foreach (var row in traitRows)
                 WriteAsset<TraitData>($"{EnsureFolder(dataDir + "/Traits")}/Trait_{Pascal(row.id)}.asset",
                     ("_id", row.id), ("_slot", row.slot), ("_chapterId", row.chapter), ("_dnaCost", row.cost),
@@ -150,6 +165,14 @@ namespace Gene.Editor
 
         private static int OptInt(BalanceSheet sheet, string id, string column) =>
             sheet.GetText(id, column).Trim().Length == 0 ? 0 : sheet.GetInt(id, column);
+
+        // "1 Săn mồi" -> 1
+        private static int LeadingInt(BalanceSheet sheet, string id, string column)
+        {
+            var text = sheet.GetText(id, column).Trim();
+            var digits = new string(text.TakeWhile(char.IsDigit).ToArray());
+            return digits.Length > 0 ? int.Parse(digits, CultureInfo.InvariantCulture) : throw new FormatException($"{BossSheet}.csv: {id}: '{column}' does not start with a number.");
+        }
 
         private static TraitSlot ParseSlot(BalanceSheet sheet, string id)
         {

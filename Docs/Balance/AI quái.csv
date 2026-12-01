@@ -13,3 +13,10 @@ Thời gian bị đẩy lùi,0.25,giây,Quái ngừng tự lái trong thời gia
 Thời gian khép vỏ Isoxys,1,giây,LDD §3: khép vỏ khi bị đánh (đỡ đòn 1 giây),isoxys_shell_time
 Giáp vảy Wiwaxia,3,sát thương,Trừ vào mỗi đòn khi vảy còn; vỡ khi bị choáng [AI-chốt],wiwaxia_scale_armor
 Lực hút bọt biển Vauxia,2,unit/s,Kéo người chơi trong Tầm phát hiện; nhỏ hơn tốc độ bơi nên thoát được [AI-chốt],vauxia_pull_speed
+Hệ số tốc độ lao của boss,2.5,× Tốc độ,"Đòn lao = Tốc độ ở sheet Kẻ địch × hệ số. Hurdia 10, Anomalocaris 15 (≈ dash 14) [AI-chốt]",boss_charge_speed_factor
+Thời gian bị tóm trước khi bị cắn,1.5,giây,Vòi/càng tóm người chơi; hết giờ chưa thoát thì nhận sát thương đòn rồi được thả [AI-chốt],grab_hold_time
+Số lần bấm để thoát khi bị tóm,6,lần,Bấm cắn liên tục (LDD §7) [AI-chốt],grab_escape_presses
+Số sỏi Hurdia bắn mỗi lần cào,3,viên,[AI-chốt],hurdia_pebble_count
+Tốc độ sỏi Hurdia,7,unit/s,[AI-chốt],hurdia_pebble_speed
+Hệ số tốc độ Amplectobelua còn lại,1.3,×,Boss.csv: con còn lại nhanh hơn 30%,amplectobelua_enrage_speed
+Thời gian Anomalocaris chịu thiếu oxy,8,giây,"Ở vùng thiếu oxy quá thời gian này thì kiệt sức (choáng). Người chơi có 6 s, Mang mở rộng 18 s (LDD §7: chịu lâu hơn nó) [AI-chốt]",anomalocaris_oxygen_time

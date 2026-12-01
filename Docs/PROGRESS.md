@@ -54,3 +54,8 @@ PR: task 4 #21, task 5 #22.
 - Cần chơi thử: Vauxia hút có thoát được dễ không; bọ ba thùy cuộn ép phải pogo; Ottoia bùn sủi 1 giây có kịp né.
 - Cần chơi thử: độ tối vùng tối (0,05) và vòng sáng 1,5 ô có đủ thấy đường không; nhịp mất máu khi hết oxy.
 - Cần chơi thử: dash qua dòng chảy, Đào bùn trên tilemap thật, đi qua cửa có tường/sàn gần điểm xuất hiện (khi có graybox).
+
+## Đang làm: task 8a (feature/bosses, chưa PR)
+- Xong: khung Boss, Hurdia, Opabinia, BossArena, PlayerGrab, Projectile, importer Boss sheet, BossPlayTests (EditMode 97/97, PlayMode 64/64).
+- Còn: Editor/BossPrefabBuilder (PH sprite + prefab Hurdia/Opabinia), D48 trong DECISIONS, review opus, PR, merge. Sau đó 8b (Amplectobelua đôi, Anomalocaris 3 pha).
+- Vấn đề mở: IOException ngẫu nhiên trong EconomyPlayTests (file save bị khóa); SaveStore có thể cần thử lại.
