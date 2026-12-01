@@ -131,6 +131,7 @@ Assets/Tests/ EditMode/, PlayMode/
 - Mỗi feature có Assembly Definition riêng. Chỉ phụ thuộc theo một chiều, không có vòng phụ thuộc; giao tiếp ngang hàng qua `EventBus` với sự kiện có kiểu.
   Sơ đồ: `Core` ← `Combat`, `Evolution` ← `Player` (Player được tham chiếu Combat và Evolution; Core không tham chiếu ai).
 - Không có singleton rải rác. Dịch vụ toàn cục đăng ký trong `Services` ở scene `Boot`.
+- **Domain reload đang tắt.** Mọi biến static phải tự reset bằng `[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]`. Có test cho việc này nếu được.
 - **Không viết cứng số cân bằng.** Mọi số nằm trong ScriptableObject ở `Data/`, nhập từ `Docs/Balance/*.csv`. Field cân bằng không có giá trị mặc định trong code.
 - Logic thuần (sát thương, sinh khối, tiến hóa, quy tắc thời kỳ, save) viết trong class C# thường để test được bằng EditMode.
 - Năng lực mới = một class kế thừa `Ability` + một `AbilityData` asset. Không sửa `PlayerController` để thêm năng lực.
