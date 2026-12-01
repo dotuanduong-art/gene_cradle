@@ -53,18 +53,25 @@ namespace Gene.World
         {
             IsLoading = true;
             var previous = Current ? Current.gameObject.scene : default;
+            var body = _player.GetComponent<Rigidbody2D>();
+            // Rooms share one coordinate space: never let the player touch two rooms' geometry at once.
+            body.simulated = false;
             if (!previous.IsValid() || previous.name != roomId)
+            {
+                if (previous.IsValid())
+                    foreach (var root in previous.GetRootGameObjects()) root.SetActive(false);
                 yield return LoadScene(_map.Find(roomId).ScenePath);
+            }
 
             var scene = SceneManager.GetSceneByName(roomId);
             Current = scene.GetRootGameObjects().Select(g => g.GetComponentInChildren<Room>(true)).First(r => r);
 
-            var body = _player.GetComponent<Rigidbody2D>();
             var from = (Vector2)_player.transform.position;
             var to = arrival(Current);
             body.position = to;
             _player.transform.position = to;
             Physics2D.SyncTransforms();
+            body.simulated = true;
 
             _confiner.BoundingShape2D = Current.Bounds;
             _confiner.InvalidateBoundingShapeCache();

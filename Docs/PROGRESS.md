@@ -12,11 +12,14 @@ Kế hoạch: prompt "Đổi kế hoạch: BỎ cửa playtest M0" (2026-12-01).
 - [x] Task 1 — Khung Ability, AbilityGate, Bứt cơ, Đào bùn, dòng chảy, thảm vi khuẩn, tường giả (Mắt kép). Nhánh `feature/abilities`. Làm: phiên chính. Review: reviewer (đạt). Test: EditMode 58/58, PlayMode 20/20.
   Mắt kép (vùng tối) và Mang mở rộng (oxy) nằm ở task 5.
 
+- [x] Task 2 — Room, RoomTransition, RoomService (tải cộng thêm, Confiner2D), MapData + MapDataBuilder (menu Gene/Build Map Data), BrokenDoors. Phòng test ở `Scenes/Dev/Rooms`. Làm: phiên chính. Review: đạt (đã sửa: tắt vật lý người chơi + ẩn phòng cũ khi chuyển phòng). Test: EditMode 60/60, PlayMode 22/22.
+  Boot `RoomService._map` để trống cho tới khi có `Map_Ch1.asset` (giai đoạn 4).
+
 ## Task tiếp theo
-- Task 2 — Room, RoomTransition, RoomService (tải scene cộng thêm), MapData sinh từ scene. Bản nháp ở nhánh `feature/rooms`.
+- Task 3 — SaveSystem 3 khe + .bak, GeneCradle, vỏ gen. Nhánh `feature/save`.
 
 ## Quyết định [AI-chốt, cần xem lại]
 - D38–D41 trong `Docs/DECISIONS.md` (API năng lực, current_speed = 8, assembly World, cách Đào bùn).
 
 ## Vấn đề còn mở
-- Cần chơi thử: dash qua dòng chảy, Đào bùn trên tilemap thật (khi có graybox).
+- Cần chơi thử: dash qua dòng chảy, Đào bùn trên tilemap thật, đi qua cửa có tường/sàn gần điểm xuất hiện (khi có graybox).
