@@ -144,11 +144,27 @@ Assets/Tests/ EditMode/, PlayMode/
 - Không dùng `FindObjectOfType`/`GameObject.Find` trong code gameplay.
 
 ### Lệnh
-**Luôn chạy test bằng `tools/run-tests.ps1`, không gõ lệnh Unity tay.** Script tự tìm Unity đúng phiên bản trong `ProjectVersion.txt`, chạy headless, ghi `Logs/tests/<platform>-<thời gian>.xml`, in tóm tắt và tên test hỏng, trả mã khác 0 nếu test hỏng, lỗi biên dịch hoặc Editor đang mở project.
+**Luôn chạy test bằng `tools/run-tests.ps1`, không gõ lệnh Unity tay.** Script trả mã khác 0 nếu test hỏng, lỗi biên dịch, hoặc không chạy được; in tóm tắt và tên test hỏng.
+- **Editor đang mở project** (thường gặp): script chạy test *trong* Editor đó qua Unity CLI + package Pipeline:
+  kiểm tra Editor `ready`, không ở Play Mode, không có scene chưa lưu → `unity recompile` (in lỗi biên dịch) →
+  `unity command test run` → ghi `Logs/tests/<platform>-<thời gian>.json`. Editor không cần focus.
+- **Editor đóng**: script tự tìm Unity đúng phiên bản trong `ProjectVersion.txt`, chạy headless, ghi `.xml` + `.log`.
 ```powershell
 powershell -ExecutionPolicy Bypass -File tools/run-tests.ps1 -Platform All   # hoặc EditMode / PlayMode
 ```
-Khi Editor đang mở và có Unity MCP: chạy test, kiểm tra Console, thao tác scene/prefab qua MCP.
+
+**Làm việc khi Editor đang mở** (người dùng giữ Editor mở để chơi thử):
+- Kiểm tra trước: `unity status --project-path "D:\Gene Cradle" --format json` (state `ready`).
+- Tạo/sửa scene, prefab, asset **trong Editor đang mở** bằng `unity command ...` hoặc `unity command script eval '<C#>'`
+  (luôn kèm `--project-path`). Tìm lệnh bằng `unity command --query <từ khóa>`.
+- **Không** chạy Editor headless song song (`-batchmode`, `-executeMethod`). **Không** bắt người dùng đóng Editor.
+- Sau khi sửa code: `unity recompile --project-path "D:\Gene Cradle"`, đọc lỗi biên dịch, sửa xong mới chạy test.
+- **Không bao giờ** vào hay thoát Play Mode khi người dùng đang chơi thử. Trước khi chạy test PlayMode, kiểm tra Editor không ở Play Mode
+  (script tự kiểm tra và dừng). Đang ở Play Mode thì báo người dùng, không tự thoát.
+- Lưu scene có thay đổi của mình (`unity command scene save --path <scene>`) trước khi chạy test; scene chưa lưu làm test runner treo ở hộp thoại lưu.
+- Không sửa/khôi phục file scene trên đĩa (kể cả `git checkout`) khi scene đó đang mở: Editor hiện hộp thoại "modified externally" và khóa luồng chính,
+  mọi `unity command` sẽ timeout.
+- Lệnh `unity command` timeout: kiểm tra Play Mode (`script eval 'return UnityEditor.EditorApplication.isPlaying;'`) và hộp thoại modal trước khi thử lại.
 
 ### Git
 - Làm trên nhánh `feature/<tên-ngắn>`. **Không bao giờ** push hay commit thẳng vào `main`.
