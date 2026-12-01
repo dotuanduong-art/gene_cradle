@@ -51,7 +51,7 @@ PR: task 4 #21, task 5 #22.
 
 ## Giai đoạn 4
 - [x] 4a — nền parallax 5 lớp (Art Bible §5), PNG placeholder theo palette từng vùng, prefab `PH_Background_<vùng>`. Làm: implementer (sonnet); phiên chính sửa 1 lỗi biên dịch test. Review sonnet: sửa mốc camera khi chuyển phòng. PR #29.
-- [x] 4b — thành phần sự kiện: rương DNA, đền năng lực, cửa tắt, thảm sập, bùn H2S, lở bùn, bóng Anomalocaris, bàn/cửa ánh sáng; 4 dòng balance; `Gene/Build World Prefabs`. Làm: implementer (sonnet); phiên chính sửa fixture importer. Review sonnet: đạt. Test: EditMode 101/101, PlayMode 81/81. PR: (xem bên dưới).
+- [x] 4b — thành phần sự kiện: rương DNA, đền năng lực, cửa tắt, thảm sập, bùn H2S, lở bùn, bóng Anomalocaris, bàn/cửa ánh sáng; 4 dòng balance; `Gene/Build World Prefabs`. Làm: implementer (sonnet); phiên chính sửa fixture importer. Review sonnet: đạt. Test: EditMode 101/101, PlayMode 81/81. PR #30.
 
 ## Task tiếp theo
 - Giai đoạn 4 — graybox V1–V5: nền parallax 5 lớp, thành phần sự kiện (rương DNA, đền năng lực, lối tắt, thảm sập, H2S, lở bùn, bóng Anomalocaris, câu đố ánh sáng), rồi dựng phòng bằng Editor script.
