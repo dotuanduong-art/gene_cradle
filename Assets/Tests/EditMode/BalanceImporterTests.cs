@@ -34,11 +34,26 @@ namespace Gene.Tests.EditMode
             "Thời gian không giảm tốc sau pogo,0.1,pogo_no_decel_time\n" +
             "Tốc độ dòng chảy mạnh,8,current_speed\n" +
             "Thời gian hồi sinh,1,respawn_delay\n" +
+            "Sinh khối cho +1 máu tối đa,30,biomass_per_heart\n" +
+            "Sinh khối mỗi đòn trúng,1,biomass_per_hit\n" +
+            "Hệ số di sản gen,0.25,legacy_factor\n" +
             "\"Sát thương môi trường (gai, bùn độc)\",1,env_damage\n";
 
         private const string EnemyCsv =
-            "Kẻ địch,Máu,Id\n" +
-            "Hình nộm luyện tập (sandbox),15,dummy\n";
+            "Kẻ địch,Máu,Sinh khối rơi,DNA rơi,Id\n" +
+            "Hình nộm luyện tập (sandbox),15,2,3,dummy\n";
+
+        private const string TraitCsv =
+            "Ô,Đặc điểm,Chi phí DNA,Kỷ,Hệ số tốc độ bơi,Giáp,Sát thương cắn,Bất tử lao thêm (giây),Bán kính sáng (ô),Hút sinh khối,Sát thương gai,Id\n" +
+            "Phòng thủ,Vỏ khoáng,4,ch1,0.85,1,,,,,,mineral_shell\n" +
+            "Vũ khí,Hàm răng,5,ch1,1,,8,,,1,,jaw_teeth\n" +
+            "Tổng,,9,,,,,,,,,\n";
+
+        private const string RegionCsv =
+            "Vùng,Trần máu thêm,Id\n" +
+            "V1,2,v1\n" +
+            "V5,0,v5\n" +
+            "Tổng,2,\n";
 
         private const string AbilityCsv =
             "Năng lực,Công suất,Thời lượng (giây),Hồi chiêu (giây),Id\n" +
@@ -65,6 +80,8 @@ namespace Gene.Tests.EditMode
             File.WriteAllText(Path.Combine(_csvDir, "Người chơi.csv"), player);
             File.WriteAllText(Path.Combine(_csvDir, "Năng lực.csv"), ability);
             File.WriteAllText(Path.Combine(_csvDir, "Kẻ địch.csv"), EnemyCsv);
+            File.WriteAllText(Path.Combine(_csvDir, "Đặc điểm.csv"), TraitCsv);
+            File.WriteAllText(Path.Combine(_csvDir, "Kinh tế vùng.csv"), RegionCsv);
         }
 
         private static T Load<T>(string relative) where T : Object =>
@@ -95,6 +112,8 @@ namespace Gene.Tests.EditMode
             var dummy = Load<EnemyData>("Enemies/Enemy_Dummy.asset");
             Assert.AreEqual("dummy", dummy.Id);
             Assert.AreEqual(15, dummy.MaxHealth);
+            Assert.AreEqual(2, dummy.BiomassDrop);
+            Assert.AreEqual(3, dummy.DnaDrop);
 
             var dash = Load<AbilityData>("Abilities/Ability_MyomereDash.asset");
             Assert.AreEqual("myomere_dash", dash.Id);
@@ -102,6 +121,36 @@ namespace Gene.Tests.EditMode
             Assert.AreEqual(0.2f, dash.Duration);
             Assert.AreEqual(0.6f, dash.Cooldown);
             Assert.IsNotNull(Load<AbilityData>("Abilities/Ability_Burrow.asset"));
+        }
+
+        [Test]
+        public void Import_WritesEconomyRulesAndTraits()
+        {
+            BalanceImporter.Import(_csvDir, DataDir);
+
+            var rules = Load<EconomyRules>("Evolution/EconomyRules.asset");
+            Assert.AreEqual(30, rules.BiomassPerHeart);
+            Assert.AreEqual(1, rules.BiomassPerHit);
+            Assert.AreEqual(0.25f, rules.LegacyFactor);
+            Assert.AreEqual(2, rules.CapFor("v1"));
+            Assert.AreEqual(0, rules.CapFor("v5"));
+            Assert.AreEqual(0, rules.CapFor("v9"), "unknown region");
+
+            var shell = Load<TraitData>("Traits/Trait_MineralShell.asset");
+            Assert.AreEqual("mineral_shell", shell.Id);
+            Assert.AreEqual(TraitSlot.Defense, shell.Slot);
+            Assert.AreEqual("ch1", shell.ChapterId);
+            Assert.AreEqual(4, shell.DnaCost);
+            Assert.AreEqual(0.85f, shell.SwimSpeedMultiplier);
+            Assert.AreEqual(1, shell.Armor);
+            Assert.AreEqual(0, shell.BiteDamage, "blank cell = 0");
+
+            var jaw = Load<TraitData>("Traits/Trait_JawTeeth.asset");
+            Assert.AreEqual(TraitSlot.Weapon, jaw.Slot);
+            Assert.AreEqual(1f, jaw.SwimSpeedMultiplier, "blank speed cell = 1");
+            Assert.AreEqual(8, jaw.BiteDamage);
+            Assert.AreEqual(1, jaw.BiomassLeech);
+            Assert.AreEqual(2, AssetDatabase.FindAssets("t:TraitData", new[] { DataDir }).Length, "the total row is not a trait");
         }
 
         [Test]

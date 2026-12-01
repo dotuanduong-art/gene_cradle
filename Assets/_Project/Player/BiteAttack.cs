@@ -34,6 +34,9 @@ namespace Gene.Player
             _visual.enabled = Time.time < _readyAt; // placeholder: the bite box stays visible until the next bite is ready
         }
 
+        private int BiteDamage(BodyProfile p) =>
+            _controller.Context.BiteDamageOverride > 0 ? _controller.Context.BiteDamageOverride : p.BiteDamage;
+
         /// <summary>Bites in <paramref name="direction"/> (a unit axis). False while on cooldown.</summary>
         public bool TryBite(Vector2 direction)
         {
@@ -45,7 +48,7 @@ namespace Gene.Player
             var halfBody = Vector2.Scale(_body.size * 0.5f, new Vector2(Mathf.Abs(direction.x), Mathf.Abs(direction.y)));
             var center = _body.offset + direction * (halfBody.magnitude + p.BiteRange * 0.5f);
             var down = direction == Vector2.down;
-            var touched = _hitbox.Strike(center, Vector2.one * p.BiteRange, new DamageInfo(down ? p.PogoDamage : p.BiteDamage, direction));
+            var touched = _hitbox.Strike(center, Vector2.one * p.BiteRange, new DamageInfo(down ? p.PogoDamage : BiteDamage(p), direction));
 
             if (down)
                 foreach (var c in touched)

@@ -1,4 +1,5 @@
 using Gene.Combat;
+using Gene.Core;
 using UnityEngine;
 
 namespace Gene.Enemies
@@ -18,7 +19,9 @@ namespace Gene.Enemies
 
         private void Update()
         {
-            if (_health.IsDead) gameObject.SetActive(false);
+            if (!_health.IsDead) return;
+            Services.Get<EventBus>().Raise(new EnemyKilled(_data));
+            gameObject.SetActive(false);
         }
     }
 }

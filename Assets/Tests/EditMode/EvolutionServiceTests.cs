@@ -12,7 +12,7 @@ namespace Gene.Tests.EditMode
             var bus = new EventBus();
             var raised = 0;
             bus.Subscribe<AbilityUnlocked>(e => { Assert.AreEqual("burrow", e.Id); raised++; });
-            var evolution = new EvolutionService(bus, new SaveData());
+            var evolution = new EvolutionService(bus, new SaveData(), null, EconomyTestData.Rules());
 
             Assert.IsFalse(evolution.HasAbility("burrow"));
             evolution.UnlockAbility("burrow");

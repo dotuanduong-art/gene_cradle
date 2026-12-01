@@ -18,6 +18,8 @@ namespace Gene.Editor
         private const string PlayerSheet = "Người chơi";
         private const string AbilitySheet = "Năng lực";
         private const string EnemySheet = "Kẻ địch";
+        private const string TraitSheet = "Đặc điểm";
+        private const string RegionSheet = "Kinh tế vùng";
         // Only enemies that exist in the game yet; M1 adds species here.
         private static readonly string[] ImportedEnemies = { "dummy" };
         private const string Value = "Giá trị";
@@ -42,6 +44,8 @@ namespace Gene.Editor
             var player = Load(csvDir, PlayerSheet);
             var abilities = Load(csvDir, AbilitySheet);
             var enemies = Load(csvDir, EnemySheet);
+            var traits = Load(csvDir, TraitSheet);
+            var regions = Load(csvDir, RegionSheet);
 
             var health = player.GetInt("start_health", Value);
             var speed = player.GetFloat("swim_speed", Value);
@@ -59,7 +63,19 @@ namespace Gene.Editor
             var pogoHold = player.GetFloat("pogo_no_decel_time", Value);
             var currentSpeed = player.GetFloat("current_speed", Value);
             var respawnDelay = player.GetFloat("respawn_delay", Value);
-            var enemyRows = ImportedEnemies.Select(id => (id, health: enemies.GetInt(id, "Máu"))).ToList();
+            var biomassPerHeart = player.GetInt("biomass_per_heart", Value);
+            var biomassPerHit = player.GetInt("biomass_per_hit", Value);
+            var legacyFactor = player.GetFloat("legacy_factor", Value);
+            var regionIds = regions.Ids.ToArray();
+            var regionHearts = regionIds.Select(id => regions.GetInt(id, "Trần máu thêm")).ToArray();
+            var enemyRows = ImportedEnemies.Select(id => (id, health: enemies.GetInt(id, "Máu"),
+                biomass: enemies.GetInt(id, "Sinh khối rơi"), dna: enemies.GetInt(id, "DNA rơi"))).ToList();
+            var traitRows = traits.Ids.Select(id => (id, slot: ParseSlot(traits, id), chapter: traits.GetText(id, "Kỷ").Trim(),
+                cost: traits.GetInt(id, "Chi phí DNA"),
+                swim: OptFloat(traits, id, "Hệ số tốc độ bơi", 1f), armor: OptInt(traits, id, "Giáp"),
+                bite: OptInt(traits, id, "Sát thương cắn"), dash: OptFloat(traits, id, "Bất tử lao thêm (giây)", 0f),
+                light: OptFloat(traits, id, "Bán kính sáng (ô)", 0f), leech: OptInt(traits, id, "Hút sinh khối"),
+                spine: OptInt(traits, id, "Sát thương gai"))).ToList();
             var abilityRows = abilities.Ids.Select(id => (id,
                 power: abilities.GetFloat(id, "Công suất"),
                 duration: abilities.GetFloat(id, "Thời lượng (giây)"),
@@ -79,9 +95,17 @@ namespace Gene.Editor
                 ("_pogoDamage", pogoDamage), ("_pogoBounceSpeed", pogoSpeed), ("_pogoNoDecelTime", pogoHold));
             WriteAsset<CombatRules>(EnsureFolder(dataDir + "/Combat") + "/CombatRules.asset", ("_envDamage", envDamage), ("_hitstopFrames", hitstopFrames));
             WriteAsset<WorldRules>(EnsureFolder(dataDir + "/World") + "/WorldRules.asset", ("_currentSpeed", currentSpeed), ("_respawnDelay", respawnDelay));
+            WriteAsset<EconomyRules>(EnsureFolder(dataDir + "/Evolution") + "/EconomyRules.asset",
+                ("_biomassPerHeart", biomassPerHeart), ("_biomassPerHit", biomassPerHit), ("_legacyFactor", legacyFactor),
+                ("_regionIds", regionIds), ("_regionExtraHearts", regionHearts));
             foreach (var row in enemyRows)
                 WriteAsset<EnemyData>($"{EnsureFolder(dataDir + "/Enemies")}/Enemy_{Pascal(row.id)}.asset",
-                    ("_id", row.id), ("_maxHealth", row.health));
+                    ("_id", row.id), ("_maxHealth", row.health), ("_biomassDrop", row.biomass), ("_dnaDrop", row.dna));
+            foreach (var row in traitRows)
+                WriteAsset<TraitData>($"{EnsureFolder(dataDir + "/Traits")}/Trait_{Pascal(row.id)}.asset",
+                    ("_id", row.id), ("_slot", row.slot), ("_chapterId", row.chapter), ("_dnaCost", row.cost),
+                    ("_swimSpeedMultiplier", row.swim), ("_armor", row.armor), ("_biteDamage", row.bite),
+                    ("_dashInvulnBonus", row.dash), ("_lightRadius", row.light), ("_biomassLeech", row.leech), ("_spineDamage", row.spine));
 
             foreach (var row in abilityRows)
             {
@@ -94,6 +118,25 @@ namespace Gene.Editor
             var unused = player.UnusedIds.ToList();
             if (unused.Count > 0)
                 Debug.LogWarning($"{PlayerSheet}.csv: {unused.Count} Id not used by any asset yet: {string.Join(", ", unused)}");
+        }
+
+        // Trait effect cells are blank when the trait does not have that effect.
+        private static float OptFloat(BalanceSheet sheet, string id, string column, float blank) =>
+            sheet.GetText(id, column).Trim().Length == 0 ? blank : sheet.GetFloat(id, column);
+
+        private static int OptInt(BalanceSheet sheet, string id, string column) =>
+            sheet.GetText(id, column).Trim().Length == 0 ? 0 : sheet.GetInt(id, column);
+
+        private static TraitSlot ParseSlot(BalanceSheet sheet, string id)
+        {
+            var text = sheet.GetText(id, "Ô").Trim();
+            return text switch
+            {
+                "Vũ khí" => TraitSlot.Weapon,
+                "Phòng thủ" => TraitSlot.Defense,
+                "Giác quan" => TraitSlot.Sense,
+                _ => throw new InvalidDataException($"{TraitSheet}.csv: unknown slot '{text}' for '{id}'."),
+            };
         }
 
         private static BalanceSheet Load(string csvDir, string sheet) =>
@@ -121,6 +164,15 @@ namespace Gene.Editor
                     case int i: property.intValue = i; break;
                     case float f: property.floatValue = f; break;
                     case string s: property.stringValue = s; break;
+                    case Enum e: property.enumValueIndex = Convert.ToInt32(e); break;
+                    case string[] strings:
+                        property.arraySize = strings.Length;
+                        for (var k = 0; k < strings.Length; k++) property.GetArrayElementAtIndex(k).stringValue = strings[k];
+                        break;
+                    case int[] ints:
+                        property.arraySize = ints.Length;
+                        for (var k = 0; k < ints.Length; k++) property.GetArrayElementAtIndex(k).intValue = ints[k];
+                        break;
                 }
             }
             so.ApplyModifiedPropertiesWithoutUndo();

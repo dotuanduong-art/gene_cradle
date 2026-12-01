@@ -8,7 +8,7 @@ namespace Gene.Player
         public void Tick(PlayerContext ctx, Vector2 input, float dt)
         {
             var p = ctx.Profile;
-            ctx.Rb.linearVelocity = SwimMotor.Step(ctx.Rb.linearVelocity, input, p.MaxSpeed, p.Acceleration, p.Deceleration, dt);
+            ctx.Rb.linearVelocity = SwimMotor.Step(ctx.Rb.linearVelocity, input, p.MaxSpeed * ctx.SpeedMultiplier, p.Acceleration, p.Deceleration, dt);
         }
     }
 }

@@ -8,9 +8,13 @@ namespace Gene.Enemies
     {
         [SerializeField] private string _id;
         [SerializeField] private int _maxHealth;
+        [SerializeField] private int _biomassDrop;
+        [SerializeField] private int _dnaDrop;
 
         public string Id => _id;
         /// <summary>Damage scale (D09).</summary>
         public int MaxHealth => _maxHealth;
+        public int BiomassDrop => _biomassDrop;
+        public int DnaDrop => _dnaDrop;
     }
 }
