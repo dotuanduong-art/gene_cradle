@@ -43,6 +43,10 @@ namespace Gene.Tests.EditMode
             "Sinh khối cho +1 máu tối đa,30,biomass_per_heart\n" +
             "Sinh khối mỗi đòn trúng,1,biomass_per_hit\n" +
             "Hệ số di sản gen,0.25,legacy_factor\n" +
+            "DNA mỗi rương ẩn,1,dna_cache_amount\n" +
+            "Thời gian thảm sập,0.6,mat_collapse_delay\n" +
+            "Chu kỳ mất máu H2S,1.5,h2s_damage_period\n" +
+            "Tốc độ lở bùn,3,mudslide_speed\n" +
             "\"Sát thương môi trường (gai, bùn độc)\",1,env_damage\n";
 
         private const string EnemyCsv =
