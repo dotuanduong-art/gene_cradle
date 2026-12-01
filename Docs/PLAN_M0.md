@@ -87,7 +87,7 @@ T14 Font tiếng Việt [NGƯỜI] (song song, không chặn)
 - Test EditMode: parse đúng số thập phân bất kể locale máy (máy VN dùng dấu phẩy); ô có dấu phẩy trong ngoặc kép; dòng không `Id` bị bỏ qua; `Id` thiếu mà asset cần → lỗi rõ tên `Id`; `Id` lạ → cảnh báo; chạy importer hai lần cho kết quả như nhau.
 - Xong khi: sửa số trong xlsx → chạy script → bấm menu → asset đổi đúng; test xanh.
 
-### T8 — BodyProfile + SwimLocomotion + graybox · [AI] · tuần 2–3
+### T8 — BodyProfile + SwimLocomotion + graybox · [AI] · tuần 2–3 · **Xong** (PR #10)
 - Tạo: `Player/PlayerController.cs` (enum state machine theo TDD mục 4), `Player/PlayerContext.cs`, `Player/Locomotion/ILocomotion.cs`, `Player/Locomotion/SwimLocomotion.cs`, `GameControls.inputactions` (map `Gameplay`, `UI`; chưa gán Nhảy ở chapter 1, D07), scene `Scenes/Prototype/Graybox_Swim.unity` (qua MCP, khối hình học + `PH_*`).
 - Dưới nước: `gravityScale = 0`, độ nổi 0 (D07). Gia tốc 40, giảm tốc 30, tốc độ tối đa 6 — đọc từ asset (`swim_acceleration`, `swim_deceleration`, `swim_speed`).
 - Logic vận tốc là hàm thuần (`SwimMath.Step(current, input, profile, dt)`).
@@ -95,7 +95,7 @@ T14 Font tiếng Việt [NGƯỜI] (song song, không chặn)
 - Test PlayMode: giữ phải 1 giây → đi sang phải, tốc độ ≈ `maxSpeed`; thả cần → không trôi xuống (không trọng lực).
 - Xong khi: test xanh; bơi 8 hướng trong graybox. **Người chơi thử:** graybox, cảm giác tăng/giảm tốc, đổi hướng.
 
-### T9 — Chỉnh cảm giác bơi · [NGƯỜI] · tuần 3
+### T9 — Chỉnh cảm giác bơi · [NGƯỜI] · tuần 3 · **Xong** (playtest 2026-12-01: giữ số 6 / 40 / 30)
 - AI hỗ trợ: menu debug (F1, chỉ trong dev build qua scripting define) chỉnh số live và in ra để chép lại vào `Balance.xlsx`.
 - Xong khi: người làm thấy "đã tay", số mới đã ghi vào `Balance.xlsx`, xuất lại CSV và nhập lại qua T7.
 
