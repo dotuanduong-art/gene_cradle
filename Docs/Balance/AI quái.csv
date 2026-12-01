@@ -10,3 +10,6 @@ Trọng số gắn kết,0.8,hệ số,[AI-chốt],flock_cohesion_weight
 Trọng số né người chơi,2,hệ số,Bầy Marrella/Isoxys tản ra khi người chơi trong Tầm phát hiện [AI-chốt],flock_flee_weight
 Số con tối đa mỗi phòng,40,con,TDD §6,flock_max_per_room
 Thời gian bị đẩy lùi,0.25,giây,Quái ngừng tự lái trong thời gian này sau khi trúng đòn để lực đẩy lùi có tác dụng [AI-chốt],enemy_knockback_time
+Thời gian khép vỏ Isoxys,1,giây,LDD §3: khép vỏ khi bị đánh (đỡ đòn 1 giây),isoxys_shell_time
+Giáp vảy Wiwaxia,3,sát thương,Trừ vào mỗi đòn khi vảy còn; vỡ khi bị choáng [AI-chốt],wiwaxia_scale_armor
+Lực hút bọt biển Vauxia,2,unit/s,Kéo người chơi trong Tầm phát hiện; nhỏ hơn tốc độ bơi nên thoát được [AI-chốt],vauxia_pull_speed
