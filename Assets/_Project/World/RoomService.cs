@@ -40,22 +40,29 @@ namespace Gene.World
 
         /// <summary>Arrive through a door of the target room.</summary>
         public Coroutine Enter(string roomId, string doorId) =>
-            StartCoroutine(Load(roomId, room => FindDoor(room, doorId).SpawnPoint));
+            StartCoroutine(Load(roomId, room => FindDoor(room, doorId).SpawnPoint, false));
 
-        /// <summary>Arrive at a position in the target room (respawn, loading a save).</summary>
-        public Coroutine EnterAt(string roomId, Vector2 position) => StartCoroutine(Load(roomId, _ => position));
+        /// <summary>Arrive at a position in the target room.</summary>
+        public Coroutine EnterAt(string roomId, Vector2 position) => StartCoroutine(Load(roomId, _ => position, false));
+
+        /// <summary>Arrive where <paramref name="arrival"/> says once the room is loaded; reload resets the room even if it is the current one (respawn).</summary>
+        public Coroutine Enter(string roomId, Func<Room, Vector2> arrival, bool reload) => StartCoroutine(Load(roomId, arrival, reload));
 
         private static RoomTransition FindDoor(Room room, string doorId) =>
-            room.gameObject.scene.GetRootGameObjects().SelectMany(g => g.GetComponentsInChildren<RoomTransition>(true))
-                .FirstOrDefault(d => d.Id == doorId) ?? throw new InvalidOperationException($"{room.Id}: no door '{doorId}'.");
+            room.FindAll<RoomTransition>().FirstOrDefault(d => d.Id == doorId) ?? throw new InvalidOperationException($"{room.Id}: no door '{doorId}'.");
 
-        private IEnumerator Load(string roomId, Func<Room, Vector2> arrival)
+        private IEnumerator Load(string roomId, Func<Room, Vector2> arrival, bool reload)
         {
             IsLoading = true;
             var previous = Current ? Current.gameObject.scene : default;
             var body = _player.GetComponent<Rigidbody2D>();
             // Rooms share one coordinate space: never let the player touch two rooms' geometry at once.
             body.simulated = false;
+            if (reload && previous.IsValid() && previous.name == roomId)
+            {
+                yield return SceneManager.UnloadSceneAsync(previous);
+                previous = default;
+            }
             if (!previous.IsValid() || previous.name != roomId)
             {
                 if (previous.IsValid())

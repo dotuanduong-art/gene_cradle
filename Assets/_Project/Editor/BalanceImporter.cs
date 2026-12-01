@@ -58,6 +58,7 @@ namespace Gene.Editor
             var pogoSpeed = player.GetFloat("pogo_bounce_speed", Value);
             var pogoHold = player.GetFloat("pogo_no_decel_time", Value);
             var currentSpeed = player.GetFloat("current_speed", Value);
+            var respawnDelay = player.GetFloat("respawn_delay", Value);
             var enemyRows = ImportedEnemies.Select(id => (id, health: enemies.GetInt(id, "Máu"))).ToList();
             var abilityRows = abilities.Ids.Select(id => (id,
                 power: abilities.GetFloat(id, "Công suất"),
@@ -77,7 +78,7 @@ namespace Gene.Editor
                 ("_hurtInvulnTime", invuln), ("_knockbackSpeed", knockback),
                 ("_pogoDamage", pogoDamage), ("_pogoBounceSpeed", pogoSpeed), ("_pogoNoDecelTime", pogoHold));
             WriteAsset<CombatRules>(EnsureFolder(dataDir + "/Combat") + "/CombatRules.asset", ("_envDamage", envDamage), ("_hitstopFrames", hitstopFrames));
-            WriteAsset<WorldRules>(EnsureFolder(dataDir + "/World") + "/WorldRules.asset", ("_currentSpeed", currentSpeed));
+            WriteAsset<WorldRules>(EnsureFolder(dataDir + "/World") + "/WorldRules.asset", ("_currentSpeed", currentSpeed), ("_respawnDelay", respawnDelay));
             foreach (var row in enemyRows)
                 WriteAsset<EnemyData>($"{EnsureFolder(dataDir + "/Enemies")}/Enemy_{Pascal(row.id)}.asset",
                     ("_id", row.id), ("_maxHealth", row.health));

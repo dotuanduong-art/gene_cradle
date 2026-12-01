@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 namespace Gene.World
@@ -19,5 +21,9 @@ namespace Gene.World
         /// <summary>Map position of the bounds' bottom-left corner, in units.</summary>
         public Vector2 MapPosition => _mapPosition;
         public BoxCollider2D Bounds => GetComponent<BoxCollider2D>();
+
+        /// <summary>Every T in this room's scene, inactive ones included.</summary>
+        public IEnumerable<T> FindAll<T>() where T : Component =>
+            gameObject.scene.GetRootGameObjects().SelectMany(g => g.GetComponentsInChildren<T>(true));
     }
 }
