@@ -23,7 +23,12 @@ Kế hoạch: prompt "Đổi kế hoạch: BỎ cửa playtest M0" (2026-12-01).
 - [x] Task 5 — OxygenModel, HypoxicZone, DarkZone, PlayerOxygen (Mang mở rộng ×3), PlayerVision (Global Light 2D + vòng sáng quanh nhân vật, Mắt kép, Đốm phát sáng), `Room._ambient`. Làm: phiên chính. Test: EditMode 84/84, PlayMode 35/35.
   Sửa kèm: Rigidbody người chơi `NeverSleep` (đứng yên trong vùng thì không còn bị tính, oxy tự đầy lại).
 
+PR: task 4 #21, task 5 #22.
+
 **Giai đoạn 1 xong.** Hệ thống lõi đủ: năng lực + cổng, phòng + bản đồ, save 3 khe, kinh tế + đặc điểm, oxy + vùng tối.
+
+## Giai đoạn 2 — Quái
+- [x] Task 6 — `Enemy` (state machine enum: Idle, Patrol, Chase, Windup, Attack, Recover, Stunned, Dead), `Senses` (tầm + tầm nhìn, bỏ qua người chơi đang Đào bùn qua `Hurtbox.Hidden`), choáng theo ngưỡng (không khóa choáng), đẩy lùi, `ContactDamage`, `MeleeAttack`, `FlockAgent` + `FlockMath` (boids, tối đa 40/phòng). Importer đọc mọi dòng Kẻ địch + sheet mới `AI quái`. Làm: implementer (sonnet) theo spec phiên chính. Review: đạt (sửa thêm: rung tại chỗ khi đuổi, khóa choáng). Test: EditMode 93/93, PlayMode 44/44.
 
 ## Chỉ đạo thêm của người dùng (2026-12-01)
 - Asset: tự dựng placeholder trước, nhưng phải **đầy đủ** (mỗi thứ game cần đều có hình thay thế, không bỏ trống). Được tìm mẹo trên mạng để dựng màn và UI/UX cho hoàn chỉnh.
@@ -31,9 +36,10 @@ Kế hoạch: prompt "Đổi kế hoạch: BỎ cửa playtest M0" (2026-12-01).
 - Placeholder vẫn theo CLAUDE.md: hình học tạo bằng code, `Art/_Placeholder/PH_*`, màu lấy từ palette vùng.
 
 ## Task tiếp theo
-- Giai đoạn 2, task 6 — EnemyBrain, state dùng chung, FlockAgent. Nhánh `feature/enemy-brain`.
+- Task 7 — 10 loài quái (không gồm boss) + prefab placeholder (Editor script). Nhánh `feature/species`.
 
 ## Quyết định [AI-chốt, cần xem lại]
+- D46: khung AI quái, sheet `AI quái` (choáng 1,2 s, đẩy lùi 6, quên mục tiêu 2 s, số bầy).
 - D45: oxy nạp lại 1 giây, vùng tối 0,05, nhìn 1,5 ô (Mắt kép 6), NeverSleep.
 - D44: cột hiệu ứng đặc điểm, sát thương gai 3, `legacy_factor` 0,25, di sản không đổi sát thương cắn.
 - D38–D43 trong `Docs/DECISIONS.md` (API năng lực, current_speed = 8, assembly World, cách Đào bùn, cấu trúc save, ổ gen/chết, respawn_delay = 1).

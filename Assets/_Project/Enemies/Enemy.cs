@@ -67,7 +67,7 @@ namespace Gene.Enemies
         {
             if (e.Target != _health || State == EnemyState.Dead) return;
             _knockUntil = Time.time + _rules.KnockbackTime;
-            if (_data.StunThreshold <= 0) return;
+            if (_data.StunThreshold <= 0 || State == EnemyState.Stunned) return; // no stun-lock: hits while stunned don't count (D46)
             _dazed += e.Info.Amount;
             if (_dazed < _data.StunThreshold) return;
             _dazed = 0;
@@ -177,7 +177,12 @@ namespace Gene.Enemies
             Steer(new Vector2(_patrolSide * Speed, 0f));
         }
 
-        protected virtual void TickChase() => Steer((_lastSeenAt - Body.position).normalized * Speed);
+        protected virtual void TickChase()
+        {
+            var to = _lastSeenAt - Body.position;
+            // Within one step of the last seen spot: wait there instead of jittering across it.
+            Steer(to.magnitude <= Speed * Time.fixedDeltaTime ? Vector2.zero : to.normalized * Speed);
+        }
 
         protected virtual bool InAttackRange(Hurtbox target) => false;
 

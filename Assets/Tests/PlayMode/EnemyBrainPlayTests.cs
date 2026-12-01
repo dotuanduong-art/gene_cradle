@@ -170,8 +170,12 @@ namespace Gene.Tests.PlayMode
             health.TakeDamage(new DamageInfo(6, Vector2.right));
             Assert.AreEqual(EnemyState.Stunned, enemy.State, "12 >= 10");
 
-            yield return new WaitForSeconds(_rules.StunTime + 0.2f);
-            Assert.AreNotEqual(EnemyState.Stunned, enemy.State);
+            yield return new WaitForSeconds(_rules.StunTime * 0.5f);
+            health.TakeDamage(new DamageInfo(12, Vector2.right)); // would re-stun and restart the timer if it counted
+            yield return new WaitForSeconds(_rules.StunTime * 0.5f + 0.2f);
+            Assert.AreNotEqual(EnemyState.Stunned, enemy.State, "no stun-lock");
+            health.TakeDamage(new DamageInfo(6, Vector2.right));
+            Assert.AreNotEqual(EnemyState.Stunned, enemy.State, "hits taken while stunned did not count");
         }
 
         [UnityTest]
