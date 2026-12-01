@@ -315,6 +315,54 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 989b6560adcdc7a489e5b1dbea71c073, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Gene.Combat::Gene.Combat.Hitbox
+--- !u!1 &297468048
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 297468050}
+  - component: {fileID: 297468049}
+  m_Layer: 0
+  m_Name: RoomService
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &297468049
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 297468048}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fa2b7651df3b6e0428efc3585918e5c9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Gene.World::Gene.World.RoomService
+  _map: {fileID: 0}
+  _player: {fileID: 1864961219}
+  _camera: {fileID: 659033858}
+  _confiner: {fileID: 659033862}
+--- !u!4 &297468050
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 297468048}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &659033856
 GameObject:
   m_ObjectHideFlags: 0
@@ -328,6 +376,7 @@ GameObject:
   - component: {fileID: 659033857}
   - component: {fileID: 659033860}
   - component: {fileID: 659033861}
+  - component: {fileID: 659033862}
   m_Layer: 0
   m_Name: CM Default
   m_TagString: Untagged
@@ -460,6 +509,26 @@ MonoBehaviour:
     FrequencyGain: 1
     Duration: 1
     m_NoiseOffsets: {x: 0, y: 0, z: 0}
+--- !u!114 &659033862
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 659033856}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f453f694addf4275988fac205bc91968, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineConfiner2D
+  BoundingShape2D: {fileID: 0}
+  Damping: 0.5
+  SlowingDistance: 5
+  OversizeWindow:
+    Enabled: 0
+    MaxWindowSize: 0
+    Padding: 0
+  m_LegacyMaxWindowSize: -2
 --- !u!1 &1681732688
 GameObject:
   m_ObjectHideFlags: 0
@@ -1068,3 +1137,4 @@ SceneRoots:
   - {fileID: 1864961223}
   - {fileID: 1899021462}
   - {fileID: 1681732690}
+  - {fileID: 297468050}
