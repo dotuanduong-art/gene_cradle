@@ -1,7 +1,7 @@
 {
     "name": "Gene.Combat",
     "rootNamespace": "",
-    "references": ["Gene.Core"],
+    "references": ["Gene.Core", "Unity.Cinemachine"],
     "includePlatforms": [],
     "excludePlatforms": [],
     "allowUnsafeCode": false,
