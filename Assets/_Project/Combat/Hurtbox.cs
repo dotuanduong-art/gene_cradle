@@ -8,6 +8,9 @@ namespace Gene.Combat
     {
         private Health _health;
 
+        /// <summary>True while the owner cannot be seen by enemies (Đào bùn).</summary>
+        public bool Hidden { get; set; }
+
         public Health Health => _health ? _health : _health = GetComponent<Health>();
 
         public void Hit(DamageInfo info) => Health.TakeDamage(info);
