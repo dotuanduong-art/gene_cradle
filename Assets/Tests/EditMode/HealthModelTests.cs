@@ -58,5 +58,29 @@ namespace Gene.Tests.EditMode
             h.GrantInvulnerability(2.5f);
             Assert.AreEqual(3f, h.InvulnerableUntil);
         }
+
+        [Test]
+        public void RaiseMax_AddsAFilledCell()
+        {
+            var h = new HealthModel(5, 0f);
+            h.TakeDamage(2, 0f);
+
+            h.RaiseMax(1);
+
+            Assert.AreEqual(6, h.Max);
+            Assert.AreEqual(4, h.Current, "keeps the missing hearts, the new one comes full");
+        }
+
+        [Test]
+        public void RaiseMax_WhenDead_DoesNotRevive()
+        {
+            var h = new HealthModel(5, 0f);
+            h.TakeDamage(9, 0f);
+
+            h.RaiseMax(1);
+
+            Assert.AreEqual(6, h.Max);
+            Assert.IsTrue(h.IsDead);
+        }
     }
 }

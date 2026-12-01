@@ -14,3 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Gene.Enemies::Gene.Enemies.EnemyData
   _id: dummy
   _maxHealth: 15
+  _biomassDrop: 0
+  _dnaDrop: 0

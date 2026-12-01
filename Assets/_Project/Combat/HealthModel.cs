@@ -16,7 +16,7 @@ namespace Gene.Combat
             _invulnTime = invulnTime;
         }
 
-        public int Max { get; }
+        public int Max { get; private set; }
         public int Current { get; private set; }
         /// <summary>Flat reduction, e.g. the Vỏ khoáng trait.</summary>
         public int Armor { get; set; }
@@ -24,6 +24,13 @@ namespace Gene.Combat
         public bool IsDead => Current <= 0;
 
         public bool IsInvulnerable(float now) => now < InvulnerableUntil;
+
+        /// <summary>A heart cell was gained: the new cell comes filled. A dead model stays dead.</summary>
+        public void RaiseMax(int by)
+        {
+            Max += by;
+            if (!IsDead) Current += by;
+        }
 
         /// <summary>E.g. a dash. Never shortens invulnerability already running.</summary>
         public void GrantInvulnerability(float until) => InvulnerableUntil = Mathf.Max(InvulnerableUntil, until);

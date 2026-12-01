@@ -3,6 +3,7 @@ using System.IO;
 using System.Linq;
 using Gene.Combat;
 using Gene.Core;
+using Gene.Enemies;
 using Gene.Evolution;
 using Gene.Player;
 using UnityEngine;
@@ -22,11 +23,14 @@ namespace Gene.World
         [SerializeField] private WorldRules _rules;
         [SerializeField] private PlayerController _player;
         [SerializeField] private Sprite _shellSprite;
+        [SerializeField] private TraitData[] _traits;
+        [SerializeField] private EconomyRules _economy;
 
         private EventBus _bus;
         private EvolutionService _evolution;
         private SaveStore _store;
         private bool _respawning;
+        private string _region;
 
         public SaveData Data => _evolution.Data;
         public int Slot { get; private set; } = -1;
@@ -39,18 +43,24 @@ namespace Gene.World
         private void Awake()
         {
             _bus = Services.Get<EventBus>();
-            _evolution = new EvolutionService(_bus, new SaveData());
+            _evolution = new EvolutionService(_bus, new SaveData(), _traits, _economy);
             Services.Register(_evolution);
             Services.Register(this);
             SaveDirectory = Path.Combine(Application.persistentDataPath, "saves");
             _bus.Subscribe<Died>(OnDied);
             _bus.Subscribe<RoomEntered>(OnRoomEntered);
+            _bus.Subscribe<Damaged>(OnDamaged);
+            _bus.Subscribe<EnemyKilled>(OnEnemyKilled);
+            _bus.Subscribe<HeartGained>(OnHeartGained);
         }
 
         private void OnDestroy()
         {
             _bus.Unsubscribe<Died>(OnDied);
             _bus.Unsubscribe<RoomEntered>(OnRoomEntered);
+            _bus.Unsubscribe<Damaged>(OnDamaged);
+            _bus.Unsubscribe<EnemyKilled>(OnEnemyKilled);
+            _bus.Unsubscribe<HeartGained>(OnHeartGained);
         }
 
         private void Update()
@@ -94,9 +104,9 @@ namespace Gene.World
         public void CollectShell()
         {
             if (!Data.HasShell) return;
-            Data.Biomass += Data.Shell.Biomass;
-            Data.Dna += Data.Shell.Dna;
             Data.HasShell = false;
+            _evolution.AddBiomass(Data.Shell.Biomass, _region); // may fill a heart; raises the bar events
+            _evolution.AddDna(Data.Shell.Dna);
         }
 
         private void OnDied(Died e)
@@ -136,14 +146,32 @@ namespace Gene.World
         {
             var p = _player.Profile;
             _player.GetComponent<Health>().Init(Data.MaxHealth, p.HurtInvulnTime, p.KnockbackSpeed);
+            _bus.Raise(new TraitsChanged()); // Init built a fresh health model: PlayerTraits re-applies armor
         }
 
         private void OnRoomEntered(RoomEntered e)
         {
+            _region = e.Region;
             if (!IsPlaying) return;
             if (!Data.ExploredRooms.Contains(e.RoomId)) Data.ExploredRooms.Add(e.RoomId);
             if (Data.HasShell && Data.Shell.Room == e.RoomId) SpawnShell();
         }
+
+        // Biomass per landed hit and the drops of a kill (GDD 4.4); the region decides whether it still buys hearts.
+        private void OnDamaged(Damaged e)
+        {
+            if (!IsPlaying || e.Target.gameObject == _player.gameObject || e.Info.Amount <= 0) return;
+            _evolution.AddBiomass(_economy.BiomassPerHit, _region);
+        }
+
+        private void OnEnemyKilled(EnemyKilled e)
+        {
+            if (!IsPlaying) return;
+            _evolution.AddBiomass(e.Data.BiomassDrop, _region);
+            _evolution.AddDna(e.Data.DnaDrop);
+        }
+
+        private void OnHeartGained(HeartGained e) => _player.GetComponent<Health>().RaiseMax(1);
 
         private void SpawnShell()
         {

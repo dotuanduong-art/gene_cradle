@@ -29,7 +29,7 @@ namespace Gene.Player
             ctx.Rb.linearVelocity = direction * Data.Power;
             ctx.DashingUntil = until;
             ctx.LocomotionPausedUntil = until;
-            ctx.Health.GrantInvulnerability(Data.Duration);
+            ctx.Health.GrantInvulnerability(Data.Duration + ctx.DashInvulnBonus);
             _readyAt = Time.time + Data.Cooldown;
             return true;
         }

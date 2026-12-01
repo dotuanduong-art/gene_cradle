@@ -23,6 +23,8 @@ namespace Gene.Combat
 
         public void GrantInvulnerability(float seconds) => Model.GrantInvulnerability(Time.time + seconds);
 
+        public void RaiseMax(int by) => Model.RaiseMax(by);
+
         public void TakeDamage(DamageInfo info)
         {
             var result = Model.TakeDamage(info.Amount, Time.time);
