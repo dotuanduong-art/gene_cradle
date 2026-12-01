@@ -13,3 +13,4 @@ MonoBehaviour:
   m_Name: CombatRules
   m_EditorClassIdentifier: Gene.Combat::Gene.Combat.CombatRules
   _envDamage: 1
+  _hitstopFrames: 3
