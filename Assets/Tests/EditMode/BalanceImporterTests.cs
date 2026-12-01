@@ -32,6 +32,7 @@ namespace Gene.Tests.EditMode
             "Sát thương pogo,5,pogo_damage\n" +
             "Vận tốc nảy pogo,10,pogo_bounce_speed\n" +
             "Thời gian không giảm tốc sau pogo,0.1,pogo_no_decel_time\n" +
+            "Tốc độ dòng chảy mạnh,8,current_speed\n" +
             "\"Sát thương môi trường (gai, bùn độc)\",1,env_damage\n";
 
         private const string EnemyCsv =

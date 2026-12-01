@@ -16,6 +16,8 @@ namespace Gene.Player
         private readonly ILocomotion _locomotion = new SwimLocomotion(); // only Medium.Water exists in chapter 1
 
         public BodyProfile Profile => _profile;
+        public PlayerContext Context => _ctx;
+        public bool IsDashing => Time.time < _ctx.DashingUntil;
         public Vector2 Velocity => _ctx?.Rb.linearVelocity ?? Vector2.zero;
         /// <summary>Move value after the Input System's stick deadzone.</summary>
         public Vector2 MoveInput { get; private set; }
@@ -24,8 +26,9 @@ namespace Gene.Player
 
         private void Awake()
         {
-            _ctx = new PlayerContext(_profile, GetComponent<Rigidbody2D>());
-            GetComponent<Health>().Init(_profile.BaseHealth, _profile.HurtInvulnTime, _profile.KnockbackSpeed);
+            var health = GetComponent<Health>();
+            _ctx = new PlayerContext(_profile, GetComponent<Rigidbody2D>(), health);
+            health.Init(_profile.BaseHealth, _profile.HurtInvulnTime, _profile.KnockbackSpeed);
         }
         private void OnEnable() => _move.action.Enable();
         private void OnDisable() => _move.action.Disable();
@@ -39,6 +42,7 @@ namespace Gene.Player
         private void FixedUpdate()
         {
             if (Pogo.HoldsVelocity(Time.time - _bouncedAt, _profile.PogoNoDecelTime)) return;
+            if (Time.time < _ctx.LocomotionPausedUntil) return;
             _locomotion.Tick(_ctx, MoveInput, Time.fixedDeltaTime);
         }
 

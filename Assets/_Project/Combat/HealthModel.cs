@@ -25,6 +25,9 @@ namespace Gene.Combat
 
         public bool IsInvulnerable(float now) => now < InvulnerableUntil;
 
+        /// <summary>E.g. a dash. Never shortens invulnerability already running.</summary>
+        public void GrantInvulnerability(float until) => InvulnerableUntil = Mathf.Max(InvulnerableUntil, until);
+
         public HitResult TakeDamage(int amount, float now)
         {
             if (IsDead || IsInvulnerable(now)) return HitResult.Ignored;

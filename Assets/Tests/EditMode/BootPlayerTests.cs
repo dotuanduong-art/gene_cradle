@@ -3,6 +3,7 @@ using Gene.Combat;
 using Gene.Player;
 using NUnit.Framework;
 using UnityEditor.SceneManagement;
+using Gene.World;
 using UnityEngine;
 
 namespace Gene.Tests.EditMode
@@ -40,6 +41,19 @@ namespace Gene.Tests.EditMode
             Assert.IsNotNull(hitbox, "bite hitbox");
             Assert.AreEqual("PlayerAttack", LayerMask.LayerToName(hitbox.gameObject.layer));
             Assert.IsTrue(hitbox.GetComponent<BoxCollider2D>().isTrigger);
+        }
+
+        [Test]
+        public void Boot_HasGameSession_PlayerHasAbilitiesWithData()
+        {
+            var scene = EditorSceneManager.OpenScene("Assets/_Project/Scenes/Boot.unity");
+            var roots = scene.GetRootGameObjects();
+            Assert.IsTrue(roots.Any(g => g.GetComponentInChildren<GameSession>(true)), "GameSession in Boot");
+
+            var player = roots.Select(g => g.GetComponentInChildren<PlayerController>(true)).First(c => c).gameObject;
+            Assert.IsNotNull(player.GetComponent<PlayerAbilities>());
+            Assert.AreEqual("myomere_dash", player.GetComponent<MyomereDash>().Data.Id);
+            Assert.AreEqual("burrow", player.GetComponent<Burrow>().Data.Id);
         }
     }
 }

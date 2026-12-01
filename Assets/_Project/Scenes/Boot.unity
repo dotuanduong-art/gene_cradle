@@ -460,6 +460,50 @@ MonoBehaviour:
     FrequencyGain: 1
     Duration: 1
     m_NoiseOffsets: {x: 0, y: 0, z: 0}
+--- !u!1 &1681732688
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1681732690}
+  - component: {fileID: 1681732689}
+  m_Layer: 0
+  m_Name: GameSession
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1681732689
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1681732688}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14d020b0b1042124785c38b994b37691, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Gene.World::Gene.World.GameSession
+--- !u!4 &1681732690
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1681732688}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1853039062
 GameObject:
   m_ObjectHideFlags: 0
@@ -671,6 +715,9 @@ GameObject:
   - component: {fileID: 1864961226}
   - component: {fileID: 1864961225}
   - component: {fileID: 1864961224}
+  - component: {fileID: 1864961229}
+  - component: {fileID: 1864961228}
+  - component: {fileID: 1864961227}
   m_Layer: 10
   m_Name: Player
   m_TagString: Untagged
@@ -872,6 +919,45 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1795f191b2bfb9b4fadcbcc94129d336, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Gene.Combat::Gene.Combat.Health
+--- !u!114 &1864961227
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1864961218}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b17aaf6d3c2c8749b09607d742488c3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Gene.Player::Gene.Player.Burrow
+  _data: {fileID: 11400000, guid: 6aac2c91bf5f0a64a94e85acd3392b61, type: 2}
+--- !u!114 &1864961228
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1864961218}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dd16bbecc4d1e494db0fa1940a9e65ad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Gene.Player::Gene.Player.MyomereDash
+  _data: {fileID: 11400000, guid: 8e91e214a7965a249bb70a708e82a7cd, type: 2}
+  _dash: {fileID: 8313057701984359792, guid: e0bd1c6f9c1c9874ca5d15700c6895b5, type: 3}
+--- !u!114 &1864961229
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1864961218}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 246d55baa39740d4eb42a0250dac552f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Gene.Player::Gene.Player.PlayerAbilities
 --- !u!1 &1899021459
 GameObject:
   m_ObjectHideFlags: 0
@@ -981,3 +1067,4 @@ SceneRoots:
   - {fileID: 659033859}
   - {fileID: 1864961223}
   - {fileID: 1899021462}
+  - {fileID: 1681732690}

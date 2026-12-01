@@ -59,8 +59,9 @@ namespace Gene.Tests.PlayMode
             Assert.AreEqual(_player.Profile.PogoBounceSpeed, _rb.linearVelocity.y);
             Assert.AreEqual(dummy.Max - _player.Profile.PogoDamage, dummy.Current);
 
-            var start = Time.time;
-            while (Time.time - start < _player.Profile.PogoNoDecelTime * 0.8f)
+            // Count whole fixed steps: comparing Time.time differences flips at a step boundary once Time.time is large.
+            var heldSteps = Mathf.FloorToInt(_player.Profile.PogoNoDecelTime / Time.fixedDeltaTime + 1e-3f) - 1;
+            for (var i = 0; i < heldSteps; i++)
             {
                 yield return new WaitForFixedUpdate();
                 Assert.AreEqual(_player.Profile.PogoBounceSpeed, _rb.linearVelocity.y, "no slowdown yet");

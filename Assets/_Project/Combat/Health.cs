@@ -21,6 +21,8 @@ namespace Gene.Combat
             TryGetComponent(out _body);
         }
 
+        public void GrantInvulnerability(float seconds) => Model.GrantInvulnerability(Time.time + seconds);
+
         public void TakeDamage(DamageInfo info)
         {
             var result = Model.TakeDamage(info.Amount, Time.time);
