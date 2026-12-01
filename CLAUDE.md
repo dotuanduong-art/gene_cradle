@@ -89,7 +89,7 @@ hãy nói rõ người cần chơi thử cái gì, ở phòng nào. Đừng tuy�
 ## PHẦN 2 — Thông tin dự án
 
 ### Stack
-- Unity **6.3 LTS, khóa bản `6000.3.4f1`**, URP với 2D Renderer, C#. **Không bao giờ mở project bằng bản 6.6** (máy có cài cả hai).
+- Unity **6.6, khóa bản `6000.6.8f1`**, URP với 2D Renderer, C#. **Không mở project bằng bản khác và không tự nâng cấp** (DECISIONS D36).
 - Pixel art: **PPU = 16**, độ phân giải nội bộ **640×360**, Pixel Perfect Camera, Filter Mode = Point.
 - Package: Input System, Cinemachine, 2D Tilemap + Extras, 2D Aseprite Importer, 2D Animation,
   Addressables, Localization, UI Toolkit, Unity Test Framework.
@@ -170,6 +170,6 @@ Task chỉ được coi là xong khi:
 - Tạo hay sửa file pixel art. Art do người làm theo `Docs/ArtBible.md`.
   Ngoại lệ duy nhất: sprite placeholder hình học (ô vuông, chữ nhật, caro) tạo bằng code để test,
   đặt trong `Art/_Placeholder/`, tên bắt đầu bằng `PH_`.
-- Mở project bằng Unity khác `6000.3.4f1`, đặc biệt là bản 6.6 (sẽ nâng cấp project không quay lại được).
+- Mở project bằng Unity khác `6000.6.8f1`, hoặc tự nâng cấp phiên bản Unity / package của project (sẽ nâng cấp project không quay lại được). Nâng cấp chỉ làm khi có quyết định mới trong `Docs/DECISIONS.md`.
 - Xóa hay tạo lại file `.meta`.
 - Tắt test để làm CI xanh.
