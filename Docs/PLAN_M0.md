@@ -1,6 +1,6 @@
 # PLAN M0 — Tiền sản xuất (Gene Cradle)
 
-Ngày lập: 2026-12-01 · Trạng thái: **đã duyệt 2026-12-01** (cập nhật theo `DECISIONS.md` D01–D35)
+Ngày lập: 2026-12-01 · Trạng thái: **đã duyệt 2026-12-01** (cập nhật theo `DECISIONS.md` D01–D36)
 Nguồn: `Backlog.xlsx` (14 task M0), TDD mục 2–5, 7, 8, 10, 11, CLAUDE.md.
 
 Mục tiêu M0 (theo Backlog): một con dây sống bơi 8 hướng trên graybox, cắn và pogo giết được quái nộm, có hitstop/rung/nháy,
@@ -14,7 +14,7 @@ Ký hiệu: **[AI]** agent làm được trọn · **[NGƯỜI]** cần người
 
 ```
 T1 git + Git LFS [NGƯỜI] ─┐
-T2 Project Unity 6000.3.4f1 [NGƯỜI] ─┼─► T3 Unity MCP [NGƯỜI] ─► T4 Khung project (asmdef, test asm)
+T2 Project Unity 6000.6.8f1 [NGƯỜI] ─┼─► T3 Unity MCP [NGƯỜI] ─► T4 Khung project (asmdef, test asm)
                                      │                              │
                                      │        ┌─────────────────────┴───────────┬────────────────────┐
                                      │        ▼                                 ▼                    ▼
@@ -51,9 +51,9 @@ T14 Font tiếng Việt [NGƯỜI] (song song, không chặn)
 - Xong khi: clone sạch ở máy khác được; `git lfs ls-files` liệt kê một file `.aseprite` thử.
 
 ### T2 — Project Unity · [NGƯỜI tạo project] + [AI bổ sung package] · tuần 1
-- Người tạo project bằng `6000.3.4f1` (D03), template 2D URP, ở gốc repo. Editor Settings: Force Text, Visible Meta Files.
+- Người tạo project bằng `6000.6.8f1` (D36), template Universal 2D, ở gốc repo. Editor Settings: Force Text, Visible Meta Files.
 - AI thêm các package còn thiếu theo TDD mục 1 vào `Packages/manifest.json` (đã được yêu cầu trong task này).
-- Xong khi: mở project không lỗi, Console sạch; `ProjectSettings/ProjectVersion.txt` ghi `6000.3.4f1`; Unity CLI chạy test EditMode rỗng, exit code 0.
+- Xong khi: mở project không lỗi, Console sạch; `ProjectSettings/ProjectVersion.txt` ghi `6000.6.8f1`; Unity CLI chạy test EditMode rỗng, exit code 0.
 
 ### T3 — Unity MCP + kết nối Claude Code · [NGƯỜI] · tuần 1
 - Cài package AI Assistant (có MCP Server) hoặc bản mã nguồn mở; thêm cấu hình MCP cho Claude Code.
@@ -116,7 +116,7 @@ T14 Font tiếng Việt [NGƯỜI] (song song, không chặn)
 - Xong khi: test xanh. **Người chơi thử:** độ "nặng" của đòn.
 
 ### T12 — GitHub Actions + GameCI · [AI viết workflow] + [NGƯỜI thêm secret] · tuần 4–5
-- Tạo: `.github/workflows/test.yml` chạy EditMode + PlayMode trên mỗi PR, cache `Library/`, Unity `6000.3.4f1`.
+- Tạo: `.github/workflows/test.yml` chạy EditMode + PlayMode trên mỗi PR, cache `Library/`, Unity `6000.6.8f1`.
 - Người: thêm `UNITY_LICENSE`/`UNITY_EMAIL`/`UNITY_PASSWORD` vào GitHub Secrets (agent không nhập credential).
 - Xong khi: PR thử hiện kết quả test; một test cố ý sai làm PR đỏ (rồi bỏ test sai đó).
 
@@ -137,7 +137,7 @@ T14 Font tiếng Việt [NGƯỜI] (song song, không chặn)
 
 ## 3. Task đầu tiên của AI
 
-Sau khi người làm xong T1 (git + LFS), T2 (project 6000.3.4f1), T3 (Unity MCP):
+Sau khi người làm xong T1 (git + LFS), T2 (project 6000.6.8f1), T3 (Unity MCP):
 1. Commit nhánh `docs/decisions-m0` (mỗi file sửa một commit) và mở PR tài liệu.
 2. **T4 + T5: khung asmdef + EventBus với EditMode test.**
 
@@ -158,7 +158,7 @@ Vì sao T4 + T5: mọi hệ thống sau phụ thuộc EventBus và sơ đồ ass
 | Hitstop bằng `Time.timeScale` kẹt ở 0 hoặc xung đột với pause/menu | Trung bình | Một chỗ duy nhất sở hữu `timeScale`; test PlayMode chồng hitstop |
 | EventBus tĩnh rò state giữa các test / khi tắt domain reload | Trung bình | Reset trong `[RuntimeInitializeOnLoadMethod(SubsystemRegistration)]` và `[SetUp]` |
 | GameCI cần license Unity Personal (activation thủ công) | Trung bình | Người làm bước license theo hướng dẫn GameCI; tạm chạy test local |
-| Mở nhầm project bằng 6.6 | Thấp | Đã ghi vào CLAUDE.md (D03); CI khóa `6000.3.4f1` |
+| Mở project bằng bản Unity khác hoặc tự nâng cấp | Thấp | Đã ghi vào CLAUDE.md (D36); CI khóa `6000.6.8f1` |
 
 ---
 
