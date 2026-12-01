@@ -1,0 +1,12 @@
+Thông số,Giá trị,Đơn vị,Ghi chú,Id
+Lực đẩy lùi gốc của quái,6,unit/s,Nhân với Hệ số bị đẩy lùi ở sheet Kẻ địch [AI-chốt],enemy_knockback_speed
+Thời gian choáng,1.2,giây,Khi sát thương dồn đạt Ngưỡng choáng; dồn lại từ 0 sau khi choáng [AI-chốt],stun_time
+Thời gian quên mục tiêu,2,giây,"Mất dấu người chơi (ngoài tầm, khuất, đang Đào bùn) bao lâu thì quay về tuần tra [AI-chốt]",lose_target_time
+Bán kính hàng xóm của bầy,2,ô,FlockAgent: chỉ tính các con trong bán kính này [AI-chốt],flock_neighbor_radius
+Khoảng cách tách bầy,0.8,ô,Gần hơn thì đẩy nhau ra [AI-chốt],flock_separation_distance
+Trọng số tách,1.5,hệ số,[AI-chốt],flock_separation_weight
+Trọng số đồng hướng,1,hệ số,[AI-chốt],flock_alignment_weight
+Trọng số gắn kết,0.8,hệ số,[AI-chốt],flock_cohesion_weight
+Trọng số né người chơi,2,hệ số,Bầy Marrella/Isoxys tản ra khi người chơi trong Tầm phát hiện [AI-chốt],flock_flee_weight
+Số con tối đa mỗi phòng,40,con,TDD §6,flock_max_per_room
+Thời gian bị đẩy lùi,0.25,giây,Quái ngừng tự lái trong thời gian này sau khi trúng đòn để lực đẩy lùi có tác dụng [AI-chốt],enemy_knockback_time
