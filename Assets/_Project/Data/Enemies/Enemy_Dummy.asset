@@ -16,3 +16,11 @@ MonoBehaviour:
   _maxHealth: 15
   _biomassDrop: 0
   _dnaDrop: 0
+  _contactDamage: 0
+  _attackDamage: 0
+  _speed: 0
+  _detectRange: 0
+  _windup: 0
+  _recovery: 0
+  _stunThreshold: 0
+  _knockbackFactor: 0
