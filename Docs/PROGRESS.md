@@ -50,6 +50,8 @@ PR: task 4 #21, task 5 #22.
 - D38–D43 trong `Docs/DECISIONS.md` (API năng lực, current_speed = 8, assembly World, cách Đào bùn, cấu trúc save, ổ gen/chết, respawn_delay = 1).
 
 ## Vấn đề còn mở
+- Đã sửa (fix/save-file-lock): IOException chập chờn khi lưu (File.Replace gặp file bị tiến trình khác giữ). SaveStore thử lại 1 lần sau 100 ms; test đã dùng thư mục save tạm riêng. 3 lần chạy PlayMode liên tiếp không còn lỗi này.
+- Chạy test **headless** (Editor đóng): 3 test PlayMode di chuyển bằng bàn phím ảo luôn hỏng (Burrow qua thảm, Vỏ khoáng tốc độ, thoát Vauxia; người chơi đứng yên), trong Editor đang mở thì qua. Lỗi có sẵn trên main, chưa rõ nguyên nhân (đã thử backgroundBehavior = IgnoreFocus, không phải). Cần điều tra.
 - Cần chơi thử: trang bị Vỏ khoáng thấy bơi chậm ~15%, đòn 2 chỉ mất 1 ô (chưa có UI, cần menu tiến hóa ở giai đoạn 5).
 - Cần chơi thử: Vauxia hút có thoát được dễ không; bọ ba thùy cuộn ép phải pogo; Ottoia bùn sủi 1 giây có kịp né.
 - Cần chơi thử: độ tối vùng tối (0,05) và vòng sáng 1,5 ô có đủ thấy đường không; nhịp mất máu khi hết oxy.
