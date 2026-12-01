@@ -561,6 +561,14 @@ MonoBehaviour:
   _rules: {fileID: 11400000, guid: 936dee22c040cf9498785a63e3a3b2f2, type: 2}
   _player: {fileID: 1864961219}
   _shellSprite: {fileID: 21300000, guid: 23df9c68815542f4a8aa7fd0c322f005, type: 3}
+  _traits:
+  - {fileID: 11400000, guid: d0fbc9163e4ed6b42894f34d3cc02f0b, type: 2}
+  - {fileID: 11400000, guid: 93c418a6a9a24a945b5d07048cc5d7dc, type: 2}
+  - {fileID: 11400000, guid: 967f6c7774488c645930b542705ff1a9, type: 2}
+  - {fileID: 11400000, guid: e01d4992b35b9e64a8c691a922d36497, type: 2}
+  - {fileID: 11400000, guid: 6f51b00d827c6fb418f3a59f37de1814, type: 2}
+  - {fileID: 11400000, guid: 47f28eb78eb48f24eb0db06fb7d26c7a, type: 2}
+  _economy: {fileID: 11400000, guid: 0e8f53cef9d525a4da9d255b8cc06b3f, type: 2}
 --- !u!4 &1681732690
 Transform:
   m_ObjectHideFlags: 0
@@ -790,6 +798,7 @@ GameObject:
   - component: {fileID: 1864961229}
   - component: {fileID: 1864961228}
   - component: {fileID: 1864961227}
+  - component: {fileID: 1864961230}
   m_Layer: 10
   m_Name: Player
   m_TagString: Untagged
@@ -1030,6 +1039,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 246d55baa39740d4eb42a0250dac552f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Gene.Player::Gene.Player.PlayerAbilities
+--- !u!114 &1864961230
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1864961218}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5394b3b015d82ab4da7504c7c9963f76, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Gene.Player::Gene.Player.PlayerTraits
 --- !u!1 &1899021459
 GameObject:
   m_ObjectHideFlags: 0

@@ -71,6 +71,7 @@ namespace Gene.Tests.EditMode
         [Test]
         public void Stats_FollowEquippedTraits_AndTraitsChangedFires()
         {
+            _evolution.AddDna(2); // 3 traits × 4 DNA
             var changed = 0;
             _bus.Subscribe<TraitsChanged>(e => changed++);
             Assert.AreEqual(1f, _evolution.Stats.SwimSpeedMultiplier, Tolerance);
