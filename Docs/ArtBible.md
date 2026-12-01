@@ -95,7 +95,7 @@ Người chơi phải biết một sinh vật nguy hiểm hay không chỉ bằn
 | Thú nhỏ (Phấn trắng) | 24×16 | Lông, tai to, mắt lớn phát sáng ban đêm |
 | Vượn người (Băng hà) | 24×40 | Đứng thẳng, lông dày, cầm công cụ |
 
-**Lớp ghép đặc điểm:** mỗi dạng có các layer `body`, `head`, `weapon`, `defense`, `sense`. Đặc điểm nhánh chỉ vẽ trên layer của ô mình và không được thay đổi bóng đen tổng thể quá 20%, để hitbox không đổi.
+**Lớp ghép đặc điểm:** mỗi dạng có các layer `body`, `head`, và một layer cho mỗi lựa chọn đặc điểm theo mẫu `<ô>_<lựa chọn>`. Chapter 1: `weapon_spines` (Gai lưng), `weapon_teeth` (Hàm răng), `defense_shell` (Vỏ khoáng), `defense_soft` (Thân mềm), `sense_lateral` (Đường bên), `sense_glow` (Đốm phát sáng). Đặc điểm nhánh chỉ vẽ trên layer của mình và không được thay đổi bóng đen tổng thể quá 20%, để hitbox không đổi.
 
 ## 5. Môi trường
 
@@ -127,8 +127,9 @@ Animation ưu tiên phản hồi nhanh hơn là mượt. Đòn của người ch
 **Animation**
 
 - **Nhân vật:** tấn công không có frame chuẩn bị dài; dùng 1 frame vệt mờ (smear) để thể hiện tốc độ.
-- **Kẻ địch:** mọi đòn có frame báo trước tối thiểu 0,3 giây (boss 0,5 giây), trong đó bộ phận sắp đánh nháy màu nguy hiểm 1 lần.
+- **Kẻ địch:** mọi đòn có frame báo trước tối thiểu 0,3 giây (elite và mini-boss 0,4 giây, boss 0,5 giây), trong đó bộ phận sắp đánh nháy màu nguy hiểm 1 lần.
 - **Sinh vật dưới nước:** thân uốn theo sóng, không dừng hẳn kể cả khi đứng yên.
+- **Tag animation:** mọi sinh vật có `idle`, `move`, `attack`, `hurt`, `death`. Nhân vật thêm `dash`, `attack_up`, `attack_down`, `evolve`.
 - **Tiến hóa:** hoạt cảnh biến hình 12–16 frame, có một frame toàn màu ngọc Elder Thing ở giữa.
 - **Bị đánh:** nháy trắng 2 frame (bằng shader), đẩy lùi theo hướng đòn.
 
@@ -160,12 +161,12 @@ AI được dùng để ra bản nháp nhanh, nhưng mọi asset vào game đề
 
 **Checklist duyệt asset**
 
-- [ ] Đúng kích thước theo bảng trong GDD và mục 4
+- [ ] Đúng kích thước theo mục 4 (Art Bible là chuẩn khi khác GDD)
 - [ ] Chỉ dùng màu trong palette vùng + tối đa 2 màu riêng
 - [ ] Không có mixel, không có pixel bán trong suốt (trừ hiệu ứng được phép)
 - [ ] Bóng đen nhận ra được nhóm (con mồi, kẻ săn, Elder Thing…)
 - [ ] Viền và hướng sáng đúng quy tắc mục 2
-- [ ] Đủ tag animation: idle, move, attack, hurt, death
+- [ ] Đủ tag animation: idle, move, attack, hurt, death (nhân vật thêm dash, attack_up, attack_down, evolve)
 - [ ] Đòn tấn công có frame báo trước đủ dài và có màu nguy hiểm
 - [ ] Đọc được trên nền tối nhất và sáng nhất của vùng
 - [ ] Hình dáng khớp với phục dựng khoa học, không bịa thêm bộ phận
