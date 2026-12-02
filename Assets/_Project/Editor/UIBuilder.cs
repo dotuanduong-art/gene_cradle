@@ -1,5 +1,4 @@
 using System.IO;
-using Gene.Combat;
 using System.Linq;
 using Gene.Combat;
 using Gene.Core;
@@ -83,7 +82,7 @@ namespace Gene.Editor
                 ?? throw new System.InvalidOperationException("No PlayerController in Boot.");
             var feedback = scene.GetRootGameObjects().Select(g => g.GetComponentInChildren<HitFeedback>(true)).FirstOrDefault(c => c)
                 ?? throw new System.InvalidOperationException("No HitFeedback in Boot.");
-            Set(root.AddComponent<SettingsService>(),
+            Set(root.AddComponent<Gene.UI.SettingsService>(),
                 ("_controls", AssetDatabase.LoadAssetAtPath<InputActionAsset>(ControlsPath)), ("_feedback", feedback.Settings), ("_assist", EnsureAssistRules()),
                 ("_playerHealth", player.GetComponent<Health>()), ("_playerOxygen", player.GetComponent<PlayerOxygen>()));
             AddScreen<SettingsScreen>(root.transform, panel, "SettingsScreen", OrderSettings);
@@ -127,6 +126,8 @@ namespace Gene.Editor
             foreach (var r in scene.GetRootGameObjects())
                 if (r.GetComponentInChildren<T>(true) is { } found) return found;
             throw new System.InvalidOperationException($"No {typeof(T).Name} in {scene.name}");
+        }
+
         private static void BuildMapMenus(Transform root, PanelSettings panel)
         {
             AddScreen<MapScreen>(root, panel, "MapScreen", OrderMenu);

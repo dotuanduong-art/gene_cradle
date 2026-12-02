@@ -139,6 +139,706 @@ MonoBehaviour:
     m_Key: trait.bioluminescence.name
     m_Metadata:
       m_Items: []
+  - m_Id: 149087368921088
+    m_Key: map.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475520
+    m_Key: map.hint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475521
+    m_Key: map.region.v1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475522
+    m_Key: map.region.v2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475523
+    m_Key: map.region.v3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475524
+    m_Key: map.region.v4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475525
+    m_Key: map.region.v5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475526
+    m_Key: map.pin.none
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475527
+    m_Key: map.pin.secret
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475528
+    m_Key: map.pin.enemy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475529
+    m_Key: map.pin.dna
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475530
+    m_Key: map.pin.note
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475531
+    m_Key: map.pin.door
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475532
+    m_Key: map.pin.ability
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475533
+    m_Key: map.info
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475534
+    m_Key: map.pins.full
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475535
+    m_Key: bestiary.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475536
+    m_Key: bestiary.tab.creatures
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475537
+    m_Key: bestiary.tab.reliefs
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475538
+    m_Key: bestiary.tab.memories
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475539
+    m_Key: bestiary.empty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475540
+    m_Key: bestiary.hint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475541
+    m_Key: bestiary.unknown
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475542
+    m_Key: bestiary.kills
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475543
+    m_Key: bestiary.haikouichthys_wild.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475544
+    m_Key: bestiary.haikouichthys_wild.period
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475545
+    m_Key: bestiary.haikouichthys_wild.desc1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475546
+    m_Key: bestiary.haikouichthys_wild.desc2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475547
+    m_Key: bestiary.haikouichthys_wild.desc3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475548
+    m_Key: bestiary.marrella.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475549
+    m_Key: bestiary.marrella.period
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475550
+    m_Key: bestiary.marrella.desc1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475551
+    m_Key: bestiary.marrella.desc2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475552
+    m_Key: bestiary.marrella.desc3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475553
+    m_Key: bestiary.trilobite.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475554
+    m_Key: bestiary.trilobite.period
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475555
+    m_Key: bestiary.trilobite.desc1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475556
+    m_Key: bestiary.trilobite.desc2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475557
+    m_Key: bestiary.trilobite.desc3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475558
+    m_Key: bestiary.ottoia.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475559
+    m_Key: bestiary.ottoia.period
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475560
+    m_Key: bestiary.ottoia.desc1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475561
+    m_Key: bestiary.ottoia.desc2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475562
+    m_Key: bestiary.ottoia.desc3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475563
+    m_Key: bestiary.hallucigenia.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475564
+    m_Key: bestiary.hallucigenia.period
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475565
+    m_Key: bestiary.hallucigenia.desc1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475566
+    m_Key: bestiary.hallucigenia.desc2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475567
+    m_Key: bestiary.hallucigenia.desc3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475568
+    m_Key: bestiary.wiwaxia.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475569
+    m_Key: bestiary.wiwaxia.period
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475570
+    m_Key: bestiary.wiwaxia.desc1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475571
+    m_Key: bestiary.wiwaxia.desc2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475572
+    m_Key: bestiary.wiwaxia.desc3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475573
+    m_Key: bestiary.opabinia.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475574
+    m_Key: bestiary.opabinia.period
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475575
+    m_Key: bestiary.opabinia.desc1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475576
+    m_Key: bestiary.opabinia.desc2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475577
+    m_Key: bestiary.opabinia.desc3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475578
+    m_Key: bestiary.hurdia.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475579
+    m_Key: bestiary.hurdia.period
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475580
+    m_Key: bestiary.hurdia.desc1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475581
+    m_Key: bestiary.hurdia.desc2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475582
+    m_Key: bestiary.hurdia.desc3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475583
+    m_Key: bestiary.amplectobelua.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475584
+    m_Key: bestiary.amplectobelua.period
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475585
+    m_Key: bestiary.amplectobelua.desc1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475586
+    m_Key: bestiary.amplectobelua.desc2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475587
+    m_Key: bestiary.amplectobelua.desc3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475588
+    m_Key: bestiary.anomalocaris.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475589
+    m_Key: bestiary.anomalocaris.period
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475590
+    m_Key: bestiary.anomalocaris.desc1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475591
+    m_Key: bestiary.anomalocaris.desc2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475592
+    m_Key: bestiary.anomalocaris.desc3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475593
+    m_Key: bestiary.ctenophore.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475594
+    m_Key: bestiary.ctenophore.period
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475595
+    m_Key: bestiary.ctenophore.desc1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475596
+    m_Key: bestiary.ctenophore.desc2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475597
+    m_Key: bestiary.ctenophore.desc3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475598
+    m_Key: bestiary.isoxys.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475599
+    m_Key: bestiary.isoxys.period
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475600
+    m_Key: bestiary.isoxys.desc1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475601
+    m_Key: bestiary.isoxys.desc2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475602
+    m_Key: bestiary.isoxys.desc3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475603
+    m_Key: bestiary.leanchoilia.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475604
+    m_Key: bestiary.leanchoilia.period
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475605
+    m_Key: bestiary.leanchoilia.desc1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475606
+    m_Key: bestiary.leanchoilia.desc2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475607
+    m_Key: bestiary.leanchoilia.desc3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475608
+    m_Key: bestiary.vauxia.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475609
+    m_Key: bestiary.vauxia.period
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475610
+    m_Key: bestiary.vauxia.desc1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475611
+    m_Key: bestiary.vauxia.desc2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475612
+    m_Key: bestiary.vauxia.desc3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475613
+    m_Key: evo.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475614
+    m_Key: evo.hint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475615
+    m_Key: evo.dna
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475616
+    m_Key: evo.row.equipped
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475617
+    m_Key: evo.row.owned
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475618
+    m_Key: evo.row.cost
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475619
+    m_Key: evo.slot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475620
+    m_Key: evo.slot.Weapon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475621
+    m_Key: evo.slot.Defense
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475622
+    m_Key: evo.slot.Sense
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475623
+    m_Key: evo.slot.empty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475624
+    m_Key: evo.abilities
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475625
+    m_Key: evo.abilities.none
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475626
+    m_Key: evo.stat.none
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475627
+    m_Key: evo.stat.swim
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475628
+    m_Key: evo.stat.armor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475629
+    m_Key: evo.stat.bite
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475630
+    m_Key: evo.stat.dash
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475631
+    m_Key: evo.stat.light
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475632
+    m_Key: evo.stat.leech
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475633
+    m_Key: evo.stat.spine
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475634
+    m_Key: evo.action.equipped
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475635
+    m_Key: evo.action.equip
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475636
+    m_Key: evo.action.buy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475637
+    m_Key: evo.action.needdna
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475638
+    m_Key: evo.trait.dorsal_spines.bio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475639
+    m_Key: evo.trait.jaw_teeth.bio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475640
+    m_Key: evo.trait.mineral_shell.bio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475641
+    m_Key: evo.trait.soft_body.bio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475642
+    m_Key: evo.trait.lateral_line.bio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475643
+    m_Key: evo.trait.bioluminescence.bio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475644
+    m_Key: ability.myomere_dash.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475645
+    m_Key: ability.compound_eye.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475646
+    m_Key: ability.burrow.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475647
+    m_Key: ability.extended_gills.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475648
+    m_Key: settings.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475649
+    m_Key: settings.hint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475650
+    m_Key: settings.back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475651
+    m_Key: settings.group.audio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475652
+    m_Key: settings.group.video
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475653
+    m_Key: settings.group.controls
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475654
+    m_Key: settings.group.language
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475655
+    m_Key: settings.group.assist
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475656
+    m_Key: settings.on
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475657
+    m_Key: settings.off
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475658
+    m_Key: settings.unlimited
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475659
+    m_Key: settings.press.key
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475660
+    m_Key: settings.master
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475661
+    m_Key: settings.music
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475662
+    m_Key: settings.sfx
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475663
+    m_Key: settings.ambient
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475664
+    m_Key: settings.subtitles
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475665
+    m_Key: settings.fullscreen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475666
+    m_Key: settings.resolution
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475667
+    m_Key: settings.vsync
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475668
+    m_Key: settings.fps
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475669
+    m_Key: settings.shake
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475670
+    m_Key: settings.flash
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475671
+    m_Key: settings.rumble
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475672
+    m_Key: settings.holddash
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475673
+    m_Key: settings.resetkeys
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475674
+    m_Key: settings.key.Move.Up
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475675
+    m_Key: settings.key.Move.Down
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475676
+    m_Key: settings.key.Move.Left
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475677
+    m_Key: settings.key.Move.Right
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475678
+    m_Key: settings.key.Bite
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475679
+    m_Key: settings.key.Dash
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475680
+    m_Key: settings.key.Pause
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475681
+    m_Key: settings.key.Map
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475682
+    m_Key: settings.key.Interact
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475683
+    m_Key: settings.language
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475684
+    m_Key: settings.lang.vi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475685
+    m_Key: settings.lang.en
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475686
+    m_Key: settings.halfdamage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475687
+    m_Key: settings.oxygenoff
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475688
+    m_Key: settings.slow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475689
+    m_Key: settings.colorblind
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475690
+    m_Key: settings.cb.0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475691
+    m_Key: settings.cb.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475692
+    m_Key: settings.cb.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475693
+    m_Key: settings.cb.3
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
+using Gene.Core;
 using Gene.Evolution;
 using Gene.World;
 using UnityEngine;

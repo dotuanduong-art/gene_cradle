@@ -21,9 +21,9 @@ namespace Gene.World
         private EventBus _bus;
 
         public OxygenModel Model => _model;
-        /// <summary>The HUD ring shows only then (UIUX §2).</summary>
         /// <summary>Assist: the oxygen clock never runs (the cold has no clock yet).</summary>
         public bool TimerOff { get; set; }
+        /// <summary>The HUD ring shows only then (UIUX §2).</summary>
         public bool InHypoxia => _step - _hypoxicStep <= 1;
 
         /// <summary>Called by HypoxicZone every physics step it touches the player; lapses one step after leaving or unloading.</summary>

@@ -33,7 +33,7 @@ namespace Gene.Tests.PlayMode
             _dir = Path.Combine(Path.GetTempPath(), "GeneHudTest_" + System.Guid.NewGuid().ToString("N"));
             _session.SaveDirectory = _dir;
             yield return _session.StartNew(0, "Room_Test_01", "C1");
-            _root = Object.FindFirstObjectByType<HudController>().GetComponent<UIDocument>().rootVisualElement;
+            _root = Object.FindAnyObjectByType<HudController>().GetComponent<UIDocument>().rootVisualElement;
             yield return null;
             yield return null;
         }
@@ -45,7 +45,7 @@ namespace Gene.Tests.PlayMode
             if (Directory.Exists(_dir)) Directory.Delete(_dir, true);
         }
 
-        private static Health Player() => Object.FindFirstObjectByType<PlayerOxygen>().GetComponent<Health>();
+        private static Health Player() => Object.FindAnyObjectByType<PlayerOxygen>().GetComponent<Health>();
 
         [UnityTest]
         public IEnumerator Hud_ShowsOneBlockPerHeart_AndBreaksOneOnDamage()
