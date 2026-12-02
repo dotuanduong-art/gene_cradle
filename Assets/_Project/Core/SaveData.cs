@@ -24,6 +24,8 @@ namespace Gene.Core
         public List<string> DefeatedBosses = new();
         public List<string> ExploredRooms = new();
         public List<string> CollectedSecrets = new();
+        /// <summary>Light doors (LightDoor) that were opened; they stay open.</summary>
+        public List<string> OpenedDoors = new();
         public List<string> SeenSpecies = new();
         /// <summary>Hearts gained from biomass per region Id ("v1:2"); capped per region.</summary>
         public List<string> RegionHearts = new();
@@ -31,6 +33,20 @@ namespace Gene.Core
         public bool HasShell;
         public GeneShellData Shell = new();
         public float PlayTimeSeconds;
+        public int Deaths;
+        /// <summary>Kills per species as "id:count" (see SpeciesLog); a species with a kill is also in SeenSpecies.</summary>
+        public List<string> KillCounts = new();
+        public List<MapPin> Pins = new();
+    }
+
+    /// <summary>A pin the player placed on the map (UIUX 3). Kind indexes the six pin kinds; Position is in map units.</summary>
+    [Serializable]
+    public sealed class MapPin
+    {
+        public string Chapter;
+        public string Room;
+        public Vector2 Position;
+        public int Kind;
     }
 
     [Serializable]

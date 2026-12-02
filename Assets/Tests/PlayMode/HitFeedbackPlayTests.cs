@@ -1,5 +1,6 @@
 using System.Collections;
 using Gene.Combat;
+using Gene.Core;
 using Gene.Enemies;
 using NUnit.Framework;
 using Unity.Cinemachine;
@@ -47,6 +48,26 @@ namespace Gene.Tests.PlayMode
         {
             var end = Time.realtimeSinceStartup + seconds;
             while (Time.realtimeSinceStartup < end) yield return null;
+        }
+
+        [UnityTest]
+        public IEnumerator Hitstop_WhilePaused_NeverUnfreezesTime_AndResumeRestoresBaseScale()
+        {
+            var pause = Services.Get<GamePause>();
+            Hit();
+            pause.Push(); // a pause that begins during the hitstop
+            pause.Apply();
+            yield return WaitRealtime(0.2f); // the hitstop ends meanwhile
+            Assert.AreEqual(0f, Time.timeScale, "hitstop end must not unfreeze a paused game");
+
+            Hit();
+            Assert.AreEqual(0f, Time.timeScale);
+            yield return WaitRealtime(0.2f);
+            Assert.AreEqual(0f, Time.timeScale);
+
+            pause.Pop();
+            pause.Apply();
+            Assert.AreEqual(pause.BaseScale, Time.timeScale);
         }
 
         [UnityTest]

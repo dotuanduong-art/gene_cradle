@@ -1,0 +1,9 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/_Project/UI/Styles/UI.uss" />
+    <ui:VisualElement class="screen overlay">
+        <ui:Label text="#pause.title" class="heading" />
+        <ui:Button name="btn-resume" text="#pause.resume" class="btn" />
+        <ui:Button name="btn-settings" text="#pause.settings" class="btn" />
+        <ui:Button name="btn-title" text="#pause.title.back" class="btn" />
+    </ui:VisualElement>
+</ui:UXML>

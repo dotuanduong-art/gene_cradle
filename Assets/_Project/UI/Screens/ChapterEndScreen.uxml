@@ -1,0 +1,11 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/_Project/UI/Styles/UI.uss" />
+    <ui:VisualElement class="screen">
+        <ui:Label text="#end.title" class="heading" />
+        <ui:Label name="stat-time" class="stat" />
+        <ui:Label name="stat-deaths" class="stat" />
+        <ui:Label name="stat-secrets" class="stat" />
+        <ui:Label name="stat-species" class="stat" />
+        <ui:Button name="btn-continue" text="#end.continue" class="btn" style="margin-top: 16px;" />
+    </ui:VisualElement>
+</ui:UXML>

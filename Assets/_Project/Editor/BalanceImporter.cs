@@ -71,6 +71,10 @@ namespace Gene.Editor
             var oxygenRefillTime = player.GetFloat("oxygen_refill_time", Value);
             var darkAmbient = player.GetFloat("dark_ambient", Value);
             var darkVision = player.GetFloat("dark_vision", Value);
+            var dnaCache = player.GetInt("dna_cache_amount", Value);
+            var matDelay = player.GetFloat("mat_collapse_delay", Value);
+            var h2sPeriod = player.GetFloat("h2s_damage_period", Value);
+            var mudSpeed = player.GetFloat("mudslide_speed", Value);
             var biomassPerHeart = player.GetInt("biomass_per_heart", Value);
             var biomassPerHit = player.GetInt("biomass_per_hit", Value);
             var legacyFactor = player.GetFloat("legacy_factor", Value);
@@ -112,7 +116,8 @@ namespace Gene.Editor
             WriteAsset<CombatRules>(EnsureFolder(dataDir + "/Combat") + "/CombatRules.asset", ("_envDamage", envDamage), ("_hitstopFrames", hitstopFrames));
             WriteAsset<WorldRules>(EnsureFolder(dataDir + "/World") + "/WorldRules.asset", ("_currentSpeed", currentSpeed), ("_respawnDelay", respawnDelay),
                 ("_oxygenCapacity", oxygenCapacity), ("_oxygenDrainPeriod", oxygenDrainPeriod), ("_oxygenRefillTime", oxygenRefillTime),
-                ("_darkAmbient", darkAmbient), ("_darkVision", darkVision));
+                ("_darkAmbient", darkAmbient), ("_darkVision", darkVision),
+                ("_dnaCacheAmount", dnaCache), ("_matCollapseDelay", matDelay), ("_h2sDamagePeriod", h2sPeriod), ("_mudslideSpeed", mudSpeed));
             WriteAsset<EconomyRules>(EnsureFolder(dataDir + "/Evolution") + "/EconomyRules.asset",
                 ("_biomassPerHeart", biomassPerHeart), ("_biomassPerHit", biomassPerHit), ("_legacyFactor", legacyFactor),
                 ("_regionIds", regionIds), ("_regionExtraHearts", regionHearts));
@@ -126,7 +131,8 @@ namespace Gene.Editor
                 ("_knockbackSpeed", ai.GetFloat("enemy_knockback_speed", Value)), ("_knockbackTime", ai.GetFloat("enemy_knockback_time", Value)),
                 ("_stunTime", ai.GetFloat("stun_time", Value)), ("_loseTargetTime", ai.GetFloat("lose_target_time", Value)),
                 ("_isoxysShellTime", ai.GetFloat("isoxys_shell_time", Value)), ("_wiwaxiaScaleArmor", ai.GetInt("wiwaxia_scale_armor", Value)),
-                ("_vauxiaPullSpeed", ai.GetFloat("vauxia_pull_speed", Value)));
+                ("_vauxiaPullSpeed", ai.GetFloat("vauxia_pull_speed", Value)),
+                ("_ctenophoreLureRadius", ai.GetFloat("ctenophore_lure_radius", Value)), ("_ctenophoreLureKeep", ai.GetFloat("ctenophore_lure_keep", Value)));
             WriteAsset<FlockSettings>(enemyDir + "/FlockSettings.asset",
                 ("_neighborRadius", ai.GetFloat("flock_neighbor_radius", Value)), ("_separationDistance", ai.GetFloat("flock_separation_distance", Value)),
                 ("_separationWeight", ai.GetFloat("flock_separation_weight", Value)), ("_alignmentWeight", ai.GetFloat("flock_alignment_weight", Value)),

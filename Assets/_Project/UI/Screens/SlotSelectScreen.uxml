@@ -1,0 +1,31 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/_Project/UI/Styles/UI.uss" />
+    <ui:VisualElement class="screen">
+        <ui:Label text="#slot.heading" class="heading" />
+        <ui:VisualElement name="slot-list" class="column">
+            <ui:Button name="btn-slot-0" class="btn slot">
+                <ui:Label name="title" class="slot-title" picking-mode="Ignore" />
+                <ui:Label name="info1" class="slot-info" picking-mode="Ignore" />
+                <ui:Label name="info2" class="slot-info" picking-mode="Ignore" />
+            </ui:Button>
+            <ui:Button name="btn-slot-1" class="btn slot">
+                <ui:Label name="title" class="slot-title" picking-mode="Ignore" />
+                <ui:Label name="info1" class="slot-info" picking-mode="Ignore" />
+                <ui:Label name="info2" class="slot-info" picking-mode="Ignore" />
+            </ui:Button>
+            <ui:Button name="btn-slot-2" class="btn slot">
+                <ui:Label name="title" class="slot-title" picking-mode="Ignore" />
+                <ui:Label name="info1" class="slot-info" picking-mode="Ignore" />
+                <ui:Label name="info2" class="slot-info" picking-mode="Ignore" />
+            </ui:Button>
+            <ui:Button name="btn-back" text="#slot.back" class="btn" />
+        </ui:VisualElement>
+        <ui:VisualElement name="confirm" class="column" style="display: none;">
+            <ui:Label text="#slot.confirm" class="text" />
+            <ui:VisualElement class="row">
+                <ui:Button name="btn-yes" text="#slot.confirm.yes" class="btn danger" />
+                <ui:Button name="btn-no" text="#slot.confirm.no" class="btn" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

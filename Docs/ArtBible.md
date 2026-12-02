@@ -90,10 +90,12 @@ Người chơi phải biết một sinh vật nguy hiểm hay không chỉ bằn
 | Dạng | Kích thước | Đặc điểm hình ảnh |
 | --- | --- | --- |
 | Khối tế bào (mở đầu) | 12×12 | Tròn, trong mờ, nhân ngọc ở giữa |
-| Mẫu Lỗi (Cambri) | 24×12 | Theo D54: mã gen lỗi mang gen Elder Thing, không bắt buộc giống một loài cổ đại. Thon, bơi, hướng về phía trước, mắt luôn thấy, vân ngọc gen Elder Thing; thiết kế chốt theo ảnh ref đã khóa (`Docs/Refs/locked/ch1_hero.png`) |
+| Mẫu Lỗi (Cambri) | 48×24 | Theo D54 và D60 (24×12 cũ quá nhỏ để thấy mắt, vân ngọc, đuôi tua; hitbox giữ như cũ): mã gen lỗi mang gen Elder Thing, không bắt buộc giống một loài cổ đại. Thon, bơi, hướng về phía trước, mắt luôn thấy, vân ngọc gen Elder Thing; thiết kế chốt theo ảnh ref đã khóa (`Docs/Refs/locked/01_hero_A.png`, đuôi tua có thể lấy từ `03_hero_C`) |
 | Cá vây thùy (Devon) | 40×16 | Vây dày có xương, đầu dẹt, mắt trên đỉnh đầu |
 | Thú nhỏ (Phấn trắng) | 24×16 | Lông, tai to, mắt lớn phát sáng ban đêm |
 | Vượn người (Băng hà) | 24×40 | Đứng thẳng, lông dày, cầm công cụ |
+
+**Kích thước quái (D60):** quái nhỏ 16–24 px, quái vừa 32–48 px, boss giữ tỉ lệ LDD (Anomalocaris chiếm gần hết màn hình). Hitbox không đổi theo kích thước sprite trừ khi chơi thử cho thấy cần đổi.
 
 **Lớp ghép đặc điểm:** mỗi dạng có các layer `body`, `head`, và một layer cho mỗi lựa chọn đặc điểm theo mẫu `<ô>_<lựa chọn>`. Chapter 1: `weapon_spines` (Gai lưng), `weapon_teeth` (Hàm răng), `defense_shell` (Vỏ khoáng), `defense_soft` (Thân mềm), `sense_lateral` (Đường bên), `sense_glow` (Đốm phát sáng). Đặc điểm nhánh chỉ vẽ trên layer của mình và không được thay đổi bóng đen tổng thể quá 20%, để hitbox không đổi.
 

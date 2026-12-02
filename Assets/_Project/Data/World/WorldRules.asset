@@ -19,3 +19,7 @@ MonoBehaviour:
   _oxygenRefillTime: 1
   _darkAmbient: 0.05
   _darkVision: 1.5
+  _dnaCacheAmount: 1
+  _matCollapseDelay: 0.6
+  _h2sDamagePeriod: 1.5
+  _mudslideSpeed: 3

@@ -35,7 +35,7 @@ namespace Gene.Tests.PlayMode
             yield return new WaitForFixedUpdate();
 
             _rules = Make<EnemyRules>(("_knockbackSpeed", 6f), ("_knockbackTime", 0.1f), ("_stunTime", 0.4f), ("_loseTargetTime", 0.5f),
-                ("_isoxysShellTime", 0.5f), ("_wiwaxiaScaleArmor", 3), ("_vauxiaPullSpeed", 2f));
+                ("_isoxysShellTime", 0.5f), ("_wiwaxiaScaleArmor", 3), ("_vauxiaPullSpeed", 2f), ("_ctenophoreLureRadius", 5f), ("_ctenophoreLureKeep", 1.5f));
         }
 
         [TearDown]

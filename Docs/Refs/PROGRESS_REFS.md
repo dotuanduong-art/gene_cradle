@@ -43,7 +43,7 @@ Flow ElevenLabs: `us1FKxy3ttyLg14aGcVo` ("GeneCradle ch1 batch1"). Model: gpt-im
 | 6 | `explore/batch1/06_props_ch1.png` | 190 | xong (có chữ) |
 | 7 | `explore/batch1/07_creatures_g1.png` | 433 | xong (ảnh đầu vào: `input_sci_group1.png` người tải lên) |
 
-Đã tiêu: 1.573 credit (còn ~4.936). **CỬA 1: đang chờ người chọn.** Contact sheet: `review/batch1_contact.png`. Nhận xét từng ảnh: `log.csv`.
+Đã tiêu: 1.573 credit (còn ~4.936). **CỬA 1: người đã chọn (2026-12-02), D59–D61.** Khóa vào `locked/`: 01_hero_A, 05_bg_layers_v1, 06_props_ch1, 07_creatures_g1 (+ 03_hero_C chỉ lấy đuôi, 04_terrain_v1 chỉ tham khảo màu). Contact sheet: `review/batch1_contact.png`. Nhận xét từng ảnh: `log.csv`.
 
 **Đo được:** ô "24×12" trong ảnh nhân vật thật ra ~60×30 px; thu nhỏ thật xuống 24×12 thì cả 3 hướng thành khối màu, chỉ A còn thấy mắt.
 
@@ -86,3 +86,9 @@ Character design sheet on a flat dark blue-black background, strict side view, 2
 ```
 Creature reference sheet, 2D pixel art, strict side view, flat dark background #0B2A3A, six cells in a 3x2 grid, one species per cell, at correct relative sizes, crisp hard pixels, no anti-aliasing, no text, no labels, no UI. 1-pixel outline in a darker shade of each creature's own colour, never pure black. Max 4 light levels, light from above. The attached reference images are scientific reconstructions: use them only for anatomical shape, never for colour or rendering style. Cells: (1) Marrella: head shield with two pairs of long backward-curving spines, two pairs of antennae, many-segmented body with paired legs. (2) Isoxys: bivalved carapace with long front and rear spines, large stalked eyes, paddle limbs below. (3) Trilobite (Olenoides): three longitudinal lobes, head with genal spines, segmented thorax, spiny tail shield, antennae. (4) Ottoia: annulated priapulid worm with an everted hooked proboscis, emerging from mud. (5) Hallucigenia: slender lobopodian with seven pairs of rigid dorsal spines and thin tube legs, small head with a neck. (6) Wiwaxia: flat oval body covered in overlapping scale rows and two rows of long dorsal spines. Prey creatures (Marrella, Isoxys, trilobite) are round, small, pale, no sharp corners. Defensive creatures (Hallucigenia, Wiwaxia) have spines whose tips are danger red #D9434B. Palette (dark to light): #0B2A3A #12445A #1D6B7D #2F9A9A #5CC7B8 #A8E6CF #D9B36C #F2E6B1. Danger accents #D9434B. Collectibles #F5D547. Each species may add at most 2 colours of its own.
 ```
+
+
+## Sau cửa 1
+
+- Bỏ batch 2 (không đủ credit). Không gen thêm ảnh.
+- Phiên art/beauty-ch1 (checkout `D:\Gene Cradle`): giai đoạn 1 phòng mẫu V1_01–V1_03, sprite v2 bằng `tools/art/*.py` (D61). Tiến độ và credit âm thanh ghi ở `Docs/Refs/PROGRESS_BEAUTY.md`.

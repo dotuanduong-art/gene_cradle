@@ -1,0 +1,22 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/_Project/UI/Hud/Hud.uss" />
+    <ui:VisualElement name="hud" class="hud" picking-mode="Ignore">
+        <ui:VisualElement name="stats" class="hud-stats" picking-mode="Ignore">
+            <ui:VisualElement name="hearts" class="hud-hearts" picking-mode="Ignore" />
+            <ui:VisualElement name="bio-bar" class="hud-bio" picking-mode="Ignore">
+                <ui:VisualElement name="bio-fill" class="hud-bio-fill" picking-mode="Ignore" />
+                <ui:VisualElement name="bio-lock" class="hud-lock" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement name="dna-row" class="hud-dna" picking-mode="Ignore">
+                <ui:VisualElement name="dna-icon" class="hud-dna-icon" picking-mode="Ignore" />
+                <ui:Label name="dna-count" class="hud-dna-count" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement name="ability-slot" class="hud-ability" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:VisualElement name="boss-bar" class="hud-boss" picking-mode="Ignore">
+            <ui:VisualElement name="boss-fill" class="hud-boss-fill" picking-mode="Ignore" />
+            <ui:VisualElement name="boss-ticks" class="hud-boss-ticks" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:VisualElement name="shell-arrow" class="hud-arrow" picking-mode="Ignore" />
+    </ui:VisualElement>
+</ui:UXML>

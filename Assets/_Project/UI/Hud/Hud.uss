@@ -1,0 +1,50 @@
+/*
+ * HUD layout, UI pixels (UIUX section 2). Colours: ArtBible section 3. Everything ignores the pointer.
+ * TODO(art): block, DNA, lock, arrow and ability icons are PH_UI_* placeholders.
+ */
+.hud { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
+.hud-stats { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
+
+.hud-hearts { position: absolute; left: 8px; top: 8px; flex-direction: row; }
+.hud-block {
+    width: 12px; height: 12px; margin-right: 2px;
+    background-color: rgb(217, 67, 75);
+    transition-property: scale, opacity;
+    transition-duration: 0.2s;
+}
+/* Lost block: shrinks and dims (the break animation). */
+.hud-block.empty { scale: 0.4 0.4; opacity: 0.25; }
+.hud-block.pulse { scale: 1.2 1.2; }
+
+.hud-bio {
+    position: absolute; left: 8px; top: 24px; width: 60px; height: 4px;
+    background-color: rgb(31, 52, 71);
+    transition-property: background-color; transition-duration: 0.1s;
+}
+.hud-bio-fill { height: 100%; width: 0; background-color: rgb(143, 227, 255); }
+.hud-bio.flash { background-color: rgb(255, 255, 255); }
+.hud-bio.capped .hud-bio-fill { background-color: rgb(120, 130, 140); }
+.hud-lock { position: absolute; left: 62px; top: -2px; width: 8px; height: 8px; display: none; }
+
+.hud-dna { position: absolute; left: 8px; top: 32px; flex-direction: row; align-items: center; }
+.hud-dna-icon { width: 8px; height: 8px; margin-right: 2px; }
+.hud-dna-count {
+    font-size: 8px; color: rgb(245, 213, 71);
+    transition-property: scale, translate; transition-duration: 0.15s;
+}
+.hud-dna-count.bump { scale: 1.5 1.5; translate: 0 -2px; }
+
+.hud-ability {
+    position: absolute; right: 8px; bottom: 8px; width: 16px; height: 16px;
+    background-color: rgba(16, 30, 43, 0.6); display: none;
+}
+
+.hud-boss {
+    position: absolute; left: 50%; bottom: 8px; width: 240px; height: 6px; margin-left: -120px;
+    background-color: rgb(31, 52, 71); display: none;
+}
+.hud-boss-fill { height: 100%; width: 100%; background-color: rgb(217, 67, 75); }
+.hud-boss-ticks { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
+.hud-boss-tick { position: absolute; top: 0; bottom: 0; width: 1px; background-color: rgb(232, 240, 247); }
+
+.hud-arrow { position: absolute; width: 8px; height: 8px; display: none; }

@@ -1,0 +1,38 @@
+/* Settings screen. Rows are 8 px text on dark ground (min size, ArtBible/UIUX). Layout in 640x360 UI pixels. */
+
+.settings-rows {
+    width: 360px;
+    height: 200px;
+    margin-bottom: 8px;
+}
+
+.setting {
+    height: 16px;
+    margin: 1px 0;
+    padding: 0 8px;
+    border-radius: 0;
+    border-width: 1px;
+    border-color: rgba(143, 227, 255, 0);
+    background-color: rgb(31, 52, 71);
+    color: rgb(232, 240, 247);
+    font-size: 8px;
+    -unity-text-align: middle-left;
+    transition-property: scale, translate, background-color;
+    transition-duration: 0.1s;
+}
+
+/* 1 px interactable-colour focus ring, as every menu button (UIUX section 4). */
+.setting:focus {
+    border-color: rgb(143, 227, 255);
+    background-color: rgb(43, 72, 98);
+}
+
+.setting:hover {
+    background-color: rgb(43, 72, 98);
+}
+
+.setting:active,
+.setting.pressed {
+    scale: 0.98 0.98;
+    translate: 0 1px;
+}

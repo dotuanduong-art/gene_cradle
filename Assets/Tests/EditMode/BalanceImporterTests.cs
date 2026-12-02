@@ -5,6 +5,7 @@ using Gene.Editor;
 using Gene.Enemies;
 using Gene.Evolution;
 using Gene.Player;
+using Gene.World;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
@@ -42,6 +43,10 @@ namespace Gene.Tests.EditMode
             "Sinh khối cho +1 máu tối đa,30,biomass_per_heart\n" +
             "Sinh khối mỗi đòn trúng,1,biomass_per_hit\n" +
             "Hệ số di sản gen,0.25,legacy_factor\n" +
+            "DNA mỗi rương ẩn,1,dna_cache_amount\n" +
+            "Thời gian thảm sập,0.6,mat_collapse_delay\n" +
+            "Chu kỳ mất máu H2S,1.5,h2s_damage_period\n" +
+            "Tốc độ lở bùn,3,mudslide_speed\n" +
             "\"Sát thương môi trường (gai, bùn độc)\",1,env_damage\n";
 
         private const string EnemyCsv =
@@ -68,6 +73,8 @@ namespace Gene.Tests.EditMode
             "Isoxys shell,1,isoxys_shell_time\n" +
             "Wiwaxia armor,3,wiwaxia_scale_armor\n" +
             "Vauxia pull,2,vauxia_pull_speed\n" +
+            "Lure radius,5,ctenophore_lure_radius\n" +
+            "Lure keep,1.5,ctenophore_lure_keep\n" +
             "Charge factor,2.5,boss_charge_speed_factor\n" +
             "Grab hold,1.5,grab_hold_time\n" +
             "Grab presses,6,grab_escape_presses\n" +
@@ -168,6 +175,11 @@ namespace Gene.Tests.EditMode
             var rules = Load<CombatRules>("Combat/CombatRules.asset");
             Assert.AreEqual(1, rules.EnvDamage);
             Assert.AreEqual(3, rules.HitstopFrames);
+            var world = Load<WorldRules>("World/WorldRules.asset");
+            Assert.AreEqual(1, world.DnaCacheAmount);
+            Assert.AreEqual(0.6f, world.MatCollapseDelay);
+            Assert.AreEqual(1.5f, world.H2sDamagePeriod);
+            Assert.AreEqual(3f, world.MudslideSpeed);
             var dummy = Load<EnemyData>("Enemies/Enemy_Dummy.asset");
             Assert.AreEqual("dummy", dummy.Id);
             Assert.AreEqual(15, dummy.MaxHealth);
@@ -221,6 +233,8 @@ namespace Gene.Tests.EditMode
             Assert.AreEqual(1f, rules.IsoxysShellTime);
             Assert.AreEqual(3, rules.WiwaxiaScaleArmor);
             Assert.AreEqual(2f, rules.VauxiaPullSpeed);
+            Assert.AreEqual(5f, rules.CtenophoreLureRadius);
+            Assert.AreEqual(1.5f, rules.CtenophoreLureKeep);
 
             var flock = Load<FlockSettings>("Enemies/FlockSettings.asset");
             Assert.AreEqual(2f, flock.NeighborRadius);

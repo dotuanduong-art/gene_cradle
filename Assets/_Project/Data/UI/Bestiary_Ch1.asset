@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1d48026d2bff52947aa0c0e8d9773aec, type: 3}
+  m_Name: Bestiary_Ch1
+  m_EditorClassIdentifier: Gene.UI::Gene.UI.BestiaryCatalog
+  _entries:
+  - Id: amplectobelua
+    Sprite: {fileID: 21300000, guid: 7164ae8f21068114a87ea92dda30dc72, type: 3}
+  - Id: anomalocaris
+    Sprite: {fileID: 21300000, guid: abede80df91ff4a49a384aa602fe5974, type: 3}
+  - Id: ctenophore
+    Sprite: {fileID: 21300000, guid: 9c4a71a7d52ac3744b139ab4d104ffc8, type: 3}
+  - Id: haikouichthys_wild
+    Sprite: {fileID: 21300000, guid: 5d3b8630618795b4a92f2f1acc91a1dd, type: 3}
+  - Id: hallucigenia
+    Sprite: {fileID: 21300000, guid: 1f6dd7a01c55c3d45b5d68b4123896c1, type: 3}
+  - Id: hurdia
+    Sprite: {fileID: 21300000, guid: 074d56cec086e6d42bd3d1a7cffd59f8, type: 3}
+  - Id: isoxys
+    Sprite: {fileID: 21300000, guid: 6f15cb2edc86bcb4e9f0167207af2273, type: 3}
+  - Id: leanchoilia
+    Sprite: {fileID: 21300000, guid: b8a90755af97e0f45877a13c98803f0e, type: 3}
+  - Id: marrella
+    Sprite: {fileID: 21300000, guid: ada409d8ec348ca43ab23135c7493206, type: 3}
+  - Id: opabinia
+    Sprite: {fileID: 21300000, guid: bcaaa461131e63948acb3639332c603d, type: 3}
+  - Id: ottoia
+    Sprite: {fileID: 21300000, guid: c36420c4aa2a40345ad36e9581240815, type: 3}
+  - Id: trilobite
+    Sprite: {fileID: 21300000, guid: 7de71bf38a7a2014c858c2bf19457731, type: 3}
+  - Id: wiwaxia
+    Sprite: {fileID: 21300000, guid: 949cf166f367a2f4bacbc4a5e946862d, type: 3}
