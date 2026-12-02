@@ -38,7 +38,9 @@ namespace Gene.Editor
             var lit = AssetDatabase.FindAssets("Sprite-Lit-Default t:Material").Select(AssetDatabase.GUIDToAssetPath)
                 .Select(AssetDatabase.LoadAssetAtPath<Material>).FirstOrDefault(m => m);
             if (!lit) Debug.LogWarning("Sprite-Lit-Default material not found: sprites keep the default material.");
-            foreach (var region in Regions) BuildRegion(region.Id, region.Palette, region.Dark, lit);
+            foreach (var region in Regions)
+                if (region.Id != "v1") BuildRegion(region.Id, region.Palette, region.Dark, lit); // v1 uses the drawn layers (D59)
+            BackgroundV1Builder.Build(lit);
             AssetDatabase.SaveAssets();
             Debug.Log($"Built {Regions.Length} backgrounds under {PrefabDir}.");
         }

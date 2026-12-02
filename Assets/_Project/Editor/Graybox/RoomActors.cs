@@ -15,23 +15,27 @@ namespace Gene.Editor
         {
             var d = b.Def;
             var g = b.Grid;
-            Sprite cradleSprite = null;
             var cradles = RoomGrid.Cells(g, 'C');
             for (var i = 0; i < cradles.Count; i++)
             {
-                cradleSprite ??= MakePlaceholder("GeneCradle", 16, 24, true, Jade);
                 var go = b.Empty("GeneCradle_" + d.Cradles[i], "Props", Cell(cradles[i]));
-                go.AddComponent<SpriteRenderer>().sprite = cradleSprite;
+                var sr = go.AddComponent<SpriteRenderer>();
+                sr.sprite = Placeholder("PH_Deco_Cradle_0");
+                sr.sortingOrder = -5;
                 var box = go.AddComponent<BoxCollider2D>();
                 box.isTrigger = true;
                 box.size = new Vector2(1f, 1.5f);
                 Set(go.AddComponent<GeneCradle>(), ("_id", d.Cradles[i]));
+                // The jade grooves pulse over four frames (about one breath) and the pod lights the water around it.
+                AddClip(go.AddComponent<Gene.Visuals.SpriteFlipbook>(), "Pulse", 4f, true, Enumerable.Range(0, 4).Select(f => Placeholder($"PH_Deco_Cradle_{f}")).ToArray());
+                AddGlow(go.transform, Jade, 7f, 0.5f, 1.1f, 2.4f, 0f);
             }
             var caches = RoomGrid.Cells(g, 'D');
             for (var i = 0; i < caches.Count; i++)
             {
                 var go = b.Instance(WorldPrefab("DnaCache"), "Props", Cell(caches[i]));
                 go.name = "DnaCache_" + d.Caches[i];
+                AddGlow(go.transform, Interactable, 3.5f, 0.35f, 0.8f, 1.8f, 0.4f);
                 Set(go.GetComponent<DnaCache>(), ("_id", d.Caches[i]));
                 b.Refs[d.Caches[i]] = go;
             }

@@ -50,6 +50,36 @@ namespace Gene.Editor
             return AssetDatabase.LoadAssetAtPath<Sprite>(path);
         }
 
+        /// <summary>Gives a flipbook a single clip.</summary>
+        public static void AddClip(Gene.Visuals.SpriteFlipbook book, string name, float fps, bool loop, Sprite[] frames)
+        {
+            var so = new SerializedObject(book);
+            var clips = so.FindProperty("_clips");
+            clips.arraySize = 1;
+            var clip = clips.GetArrayElementAtIndex(0);
+            clip.FindPropertyRelative("Name").stringValue = name;
+            clip.FindPropertyRelative("Fps").floatValue = fps;
+            clip.FindPropertyRelative("Loop").boolValue = loop;
+            var list = clip.FindPropertyRelative("Frames");
+            list.arraySize = frames.Length;
+            for (var i = 0; i < frames.Length; i++) list.GetArrayElementAtIndex(i).objectReferenceValue = frames[i];
+            so.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        /// <summary>A soft point light that breathes between two intensities.</summary>
+        public static void AddGlow(Transform parent, Color colour, float radius, float min, float max, float period, float phase)
+        {
+            var go = new GameObject("Glow");
+            go.transform.SetParent(parent, false);
+            var light = go.AddComponent<UnityEngine.Rendering.Universal.Light2D>();
+            light.lightType = UnityEngine.Rendering.Universal.Light2D.LightType.Point;
+            light.color = colour;
+            light.pointLightOuterRadius = radius;
+            light.intensity = max;
+            light.falloffIntensity = 0.6f;
+            Set(go.AddComponent<Gene.World.GlowPulse>(), ("_min", min), ("_max", max), ("_period", period), ("_phase", phase));
+        }
+
         public static Color Hex(string hex) => ColorUtility.TryParseHtmlString(hex, out var c) ? c : throw new FormatException(hex);
 
         /// <summary>Sets serialized fields by name on a scene object: string, bool, float, Vector2, Color, Object, Object[] (null is skipped).</summary>

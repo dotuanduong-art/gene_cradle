@@ -82,7 +82,11 @@ namespace Gene.Editor
                 go.AddComponent<BoxCollider2D>().size = size;
 
                 if (s.Name == "Vauxia") Assign(go.AddComponent<Vauxia>(), ("_data", data), ("_rules", rules)); // not an Enemy: no body, no health
-                else AddEnemy(go, s, data, rules, flock, size, lit);
+                else
+                {
+                    AddEnemy(go, s, data, rules, flock, size, lit);
+                    AddFlipbook(go, s.Name);
+                }
                 Save(go, $"{SpeciesDir}/{s.Name}/{s.Name}.prefab");
             }
             finally { Object.DestroyImmediate(go); }
@@ -140,6 +144,28 @@ namespace Gene.Editor
                 light.lightType = Light2D.LightType.Point;
                 light.color = new Color32(0xA8, 0xE6, 0xCF, 0xFF);
                 light.pointLightOuterRadius = 2.5f;
+            }
+        }
+
+        // Drawn species (D59): four looping frames replace the colour block. The collider keeps its graybox size (D60: hitbox unchanged).
+        private static readonly (string Species, string Clip, string Prefix, float Fps)[] Drawn =
+        {
+            ("Marrella", "Swim", "PH_Marrella_Swim", 8f), ("Isoxys", "Swim", "PH_Isoxys_Swim", 7f), ("Trilobite", "Crawl", "PH_Trilobite_Crawl", 6f),
+        };
+
+        private static void AddFlipbook(GameObject go, string species)
+        {
+            foreach (var (name, clip, prefix, fps) in Drawn)
+            {
+                if (name != species) continue;
+                var frames = Enumerable.Range(0, 4).Select(i => AssetDatabase.LoadAssetAtPath<Sprite>($"{SpritesDir}/{prefix}_{i:00}.png")).ToArray();
+                go.GetComponent<SpriteRenderer>().sprite = frames[0];
+                go.GetComponent<SpriteRenderer>().sharedMaterial = Load<Material>("Assets/_Project/Combat/Feedback/SpriteFlash.mat"); // the bite's white flash needs it
+                var book = go.AddComponent<Gene.Visuals.SpriteFlipbook>();
+                GrayboxAssets.AddClip(book, clip, fps, true, frames);
+                GrayboxAssets.Set(book, ("_startOffsetMax", 0.5f)); // a school must not flap in lockstep
+                GrayboxAssets.Set(go.AddComponent<Gene.Visuals.EnemyAnimator>(), ("_book", book), ("_renderer", go.GetComponent<SpriteRenderer>()),
+                    ("_body", go.GetComponent<Rigidbody2D>()), ("_clip", clip), ("_flipSpeed", 0.1f));
             }
         }
 

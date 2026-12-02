@@ -23,7 +23,7 @@ namespace Gene.Tests.EditMode
             Assert.AreEqual(RigidbodyInterpolation2D.Interpolate, rb.interpolation);
             Assert.AreEqual(CollisionDetectionMode2D.Continuous, rb.collisionDetectionMode);
             Assert.IsNotNull(controller.GetComponent<CapsuleCollider2D>());
-            Assert.AreEqual("PH_Player", controller.GetComponent<SpriteRenderer>().sprite.name);
+            StringAssert.StartsWith("PH_Hero_", controller.GetComponent<SpriteRenderer>().sprite.name); // the drawn hero (D59) replaced the PH_Player block
             Assert.IsNotNull(controller.Profile, "BodyProfile not assigned");
         }
 

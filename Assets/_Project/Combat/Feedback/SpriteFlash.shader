@@ -1,17 +1,24 @@
-// Unlit sprite for the URP 2D renderer that can lerp to white (_FlashAmount, set per renderer by HitFeedback).
-// shortcut: unlit, so it ignores 2D lights; swap for a lit variant when the Art Bible lighting pass starts (M1).
+// Lit sprite for the URP 2D renderer that can lerp to white (_FlashAmount, set per renderer by HitFeedback).
+// It is URP's Sprite-Lit-Default with one extra step, so 2D lights, the global ambient and the player glow all still shade the sprite.
 Shader "Gene/SpriteFlash"
 {
     Properties
     {
         [PerRendererData] _MainTex ("Sprite", 2D) = "white" {}
+        _MaskTex ("Mask", 2D) = "white" {}
+        _NormalMap ("Normal Map", 2D) = "bump" {}
         _FlashAmount ("Flash", Range(0, 1)) = 0
+
+        [HideInInspector] _Color ("Tint", Color) = (1,1,1,1)
+        [HideInInspector] _RendererColor ("RendererColor", Color) = (1,1,1,1)
+        [HideInInspector] _AlphaTex ("External Alpha", 2D) = "white" {}
+        [HideInInspector] _EnableExternalAlpha ("Enable External Alpha", Float) = 0
     }
 
     SubShader
     {
         Tags { "Queue" = "Transparent" "RenderType" = "Transparent" "RenderPipeline" = "UniversalPipeline" }
-        Blend SrcAlpha OneMinusSrcAlpha
+        Blend SrcAlpha OneMinusSrcAlpha, One OneMinusSrcAlpha
         Cull Off
         ZWrite Off
 
@@ -20,44 +27,52 @@ Shader "Gene/SpriteFlash"
             Tags { "LightMode" = "Universal2D" }
 
             HLSLPROGRAM
-            #pragma vertex Vert
-            #pragma fragment Frag
-            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+            #include "Packages/com.unity.render-pipelines.universal/Shaders/2D/Include/Core2D.hlsl"
+
+            #pragma vertex LitVertex
+            #pragma fragment LitFragment
+
+            #include_with_pragmas "Packages/com.unity.render-pipelines.universal/Shaders/2D/Include/ShapeLightShared.hlsl"
+
+            #pragma multi_compile_instancing
+            #pragma multi_compile _ DEBUG_DISPLAY
+            #pragma multi_compile _ SKINNED_SPRITE
 
             struct Attributes
             {
-                float4 positionOS : POSITION;
-                float4 color : COLOR;
-                float2 uv : TEXCOORD0;
+                COMMON_2D_INPUTS
+                half4 color        : COLOR;
+                UNITY_SKINNED_VERTEX_INPUTS
             };
 
             struct Varyings
             {
-                float4 positionCS : SV_POSITION;
-                half4 color : COLOR;
-                float2 uv : TEXCOORD0;
+                COMMON_2D_LIT_OUTPUTS
+                half4 color        : COLOR;
             };
 
-            TEXTURE2D(_MainTex);
-            SAMPLER(sampler_MainTex);
+            #include "Packages/com.unity.render-pipelines.universal/Shaders/2D/Include/Lit2DCommon.hlsl"
 
             CBUFFER_START(UnityPerMaterial)
+                half4 _Color;
                 half _FlashAmount;
             CBUFFER_END
 
-            Varyings Vert(Attributes input)
+            Varyings LitVertex(Attributes input)
             {
-                Varyings output;
-                output.positionCS = TransformObjectToHClip(input.positionOS.xyz);
-                output.color = input.color;
-                output.uv = input.uv;
-                return output;
+                UNITY_SKINNED_VERTEX_COMPUTE(input);
+                SetUpSpriteInstanceProperties();
+                input.positionOS = UnityFlipSprite(input.positionOS, unity_SpriteProps.xy);
+
+                Varyings o = CommonLitVertex(input);
+                o.color = input.color * _Color * unity_SpriteColor;
+                return o;
             }
 
-            half4 Frag(Varyings input) : SV_Target
+            half4 LitFragment(Varyings input) : SV_Target
             {
-                half4 c = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, input.uv) * input.color;
-                c.rgb = lerp(c.rgb, half3(1, 1, 1), _FlashAmount);
+                half4 c = CommonLitFragment(input, input.color);
+                c.rgb = lerp(c.rgb, half3(1, 1, 1), _FlashAmount * c.a);
                 return c;
             }
             ENDHLSL
