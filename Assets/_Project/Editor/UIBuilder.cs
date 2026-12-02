@@ -113,7 +113,7 @@ namespace Gene.Editor
             var so = new SerializedObject(target);
             foreach (var (field, value) in values)
             {
-                var prop = so.FindProperty(field) ?? throw new MissingFieldException(target.GetType().Name, field);
+                var prop = so.FindProperty(field) ?? throw new System.MissingFieldException(target.GetType().Name, field);
                 if (value is string s) prop.stringValue = s;
                 else prop.objectReferenceValue = (Object)value;
             }

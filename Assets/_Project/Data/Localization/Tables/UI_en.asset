@@ -17,7 +17,131 @@ MonoBehaviour:
   m_SharedData: {fileID: 11400000, guid: f7286e99e47708b4f83467472268cebd, type: 2}
   m_Metadata:
     m_Items: []
-  m_TableData: []
+  m_TableData:
+  - m_Id: 144311323344896
+    m_Localized: Gene Cradle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 144311365287936
+    m_Localized: Continue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 144311365287937
+    m_Localized: New game
+    m_Metadata:
+      m_Items: []
+  - m_Id: 144311365287938
+    m_Localized: Settings
+    m_Metadata:
+      m_Items: []
+  - m_Id: 144311369482240
+    m_Localized: Quit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 144311369482241
+    m_Localized: Cambrian
+    m_Metadata:
+      m_Items: []
+  - m_Id: 144311369482242
+    m_Localized: Select a save slot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 144311369482243
+    m_Localized: Slot {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 144311369482244
+    m_Localized: Empty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 144311369482245
+    m_Localized: "{0} \xB7 {1} \xB7 {2}% complete"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 144311369482246
+    m_Localized: No traits yet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 144311369482247
+    m_Localized: Back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 144311369482248
+    m_Localized: This slot has a save. Overwrite it?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 144311369482249
+    m_Localized: Overwrite
+    m_Metadata:
+      m_Items: []
+  - m_Id: 144311369482250
+    m_Localized: Cancel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 144311369482251
+    m_Localized: Paused
+    m_Metadata:
+      m_Items: []
+  - m_Id: 144311369482252
+    m_Localized: Resume
+    m_Metadata:
+      m_Items: []
+  - m_Id: 144311369482253
+    m_Localized: Settings
+    m_Metadata:
+      m_Items: []
+  - m_Id: 144311369482254
+    m_Localized: Back to title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 144311369482255
+    m_Localized: Chapter complete
+    m_Metadata:
+      m_Items: []
+  - m_Id: 144311369482256
+    m_Localized: 'Play time: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 144311369482257
+    m_Localized: 'Deaths: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 144311369482258
+    m_Localized: 'Secrets found: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 144311369482259
+    m_Localized: 'Species seen: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 144311369482260
+    m_Localized: Continue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 144311369482261
+    m_Localized: Dorsal spines
+    m_Metadata:
+      m_Items: []
+  - m_Id: 144311369482262
+    m_Localized: Jaw teeth
+    m_Metadata:
+      m_Items: []
+  - m_Id: 144311369482263
+    m_Localized: Mineral shell
+    m_Metadata:
+      m_Items: []
+  - m_Id: 144311369482264
+    m_Localized: Soft body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 144311369482265
+    m_Localized: Lateral line
+    m_Metadata:
+      m_Items: []
+  - m_Id: 144311369482266
+    m_Localized: Bioluminescence
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

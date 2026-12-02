@@ -14,7 +14,131 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.SharedTableData
   m_TableCollectionName: UI
   m_TableCollectionNameGuidString: f7286e99e47708b4f83467472268cebd
-  m_Entries: []
+  m_Entries:
+  - m_Id: 144311323344896
+    m_Key: title.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 144311365287936
+    m_Key: title.continue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 144311365287937
+    m_Key: title.new
+    m_Metadata:
+      m_Items: []
+  - m_Id: 144311365287938
+    m_Key: title.settings
+    m_Metadata:
+      m_Items: []
+  - m_Id: 144311369482240
+    m_Key: title.quit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 144311369482241
+    m_Key: chapter.ch1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 144311369482242
+    m_Key: slot.heading
+    m_Metadata:
+      m_Items: []
+  - m_Id: 144311369482243
+    m_Key: slot.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 144311369482244
+    m_Key: slot.empty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 144311369482245
+    m_Key: slot.stats
+    m_Metadata:
+      m_Items: []
+  - m_Id: 144311369482246
+    m_Key: slot.noTraits
+    m_Metadata:
+      m_Items: []
+  - m_Id: 144311369482247
+    m_Key: slot.back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 144311369482248
+    m_Key: slot.confirm
+    m_Metadata:
+      m_Items: []
+  - m_Id: 144311369482249
+    m_Key: slot.confirm.yes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 144311369482250
+    m_Key: slot.confirm.no
+    m_Metadata:
+      m_Items: []
+  - m_Id: 144311369482251
+    m_Key: pause.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 144311369482252
+    m_Key: pause.resume
+    m_Metadata:
+      m_Items: []
+  - m_Id: 144311369482253
+    m_Key: pause.settings
+    m_Metadata:
+      m_Items: []
+  - m_Id: 144311369482254
+    m_Key: pause.title.back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 144311369482255
+    m_Key: end.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 144311369482256
+    m_Key: end.time
+    m_Metadata:
+      m_Items: []
+  - m_Id: 144311369482257
+    m_Key: end.deaths
+    m_Metadata:
+      m_Items: []
+  - m_Id: 144311369482258
+    m_Key: end.secrets
+    m_Metadata:
+      m_Items: []
+  - m_Id: 144311369482259
+    m_Key: end.species
+    m_Metadata:
+      m_Items: []
+  - m_Id: 144311369482260
+    m_Key: end.continue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 144311369482261
+    m_Key: trait.dorsal_spines.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 144311369482262
+    m_Key: trait.jaw_teeth.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 144311369482263
+    m_Key: trait.mineral_shell.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 144311369482264
+    m_Key: trait.soft_body.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 144311369482265
+    m_Key: trait.lateral_line.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 144311369482266
+    m_Key: trait.bioluminescence.name
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
