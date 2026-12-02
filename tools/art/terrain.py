@@ -32,7 +32,7 @@ def _world(m):
     return w
 
 
-def _round(w, m, r=5):
+def _round(w, m, r=7):
     """Round outer corners (both edges open) and notch inner corners (both edges present, diagonal missing) of the centre tile."""
     def cut(cx, cy, dx, dy, outer):
         for j in range(r):
@@ -47,14 +47,39 @@ def _round(w, m, r=5):
         elif a and b and not (m & corner): cut(0, 0, dx, dy, False)
 
 
+def _erode(w, m, r):
+    """Eats a random lumpy profile (0-3 px, zero at both tile borders so neighbours join) into the open left, right and bottom edges, so the rock
+    mass is not ruled straight. Open tops are handled by the sand bumps."""
+    def profile():
+        amp, p = r.uniform(0.8, 3.4), r.uniform(0.6, 1.6)
+        lobe = r.uniform(-0.25, 0.25)  # shifts the peak off-centre
+        return [int(amp * max(0.0, math.sin(math.pi * min(1.0, max(0.0, (i / (T - 1)) + lobe))) ** p) + r.random() * 0.7) for i in range(T)]
+    if m & S == 0:
+        pr = profile()
+        for x in range(2, T - 2):
+            for j in range(pr[x]):
+                if w[T + T - 1 - j][T + x] and w[T + T - 2 - j][T + x]: w[T + T - 1 - j][T + x] = False
+    if m & W == 0:
+        pr = profile()
+        for y in range(2, T - 2):
+            for j in range(pr[y]):
+                if w[T + y][T + j] and w[T + y][T + j + 1]: w[T + y][T + j] = False
+    if m & E == 0:
+        pr = profile()
+        for y in range(2, T - 2):
+            for j in range(pr[y]):
+                if w[T + y][T + T - 1 - j] and w[T + y][T + T - 2 - j]: w[T + y][T + T - 1 - j] = False
+
+
 def sand_tile(m, seed, pebbles=True):
     r = rng(seed)
     w = _world(m)
     _round(w, m)
+    _erode(w, m, r)
     if m & N == 0:
-        amp = r.choice((1, 1.6, 2.2))
+        amp = r.choice((1, 1.6, 2.2, 2.8))
         for x in range(1, T - 1):
-            for y in range(int(amp * math.sin(math.pi * x / (T - 1)) + r.random() * 0.6)):
+            for y in range(int(amp * math.sin(math.pi * x / (T - 1)) + r.random() * 0.8)):
                 if w[T + y][T + x] and w[T + y + 1][T + x]: w[T + y][T + x] = False
     img, _ = new(T, T)
     for y in range(T):
@@ -118,8 +143,64 @@ def blob(w, h, seed, c_top, c_mid, c_low, hole=None):
     return img
 
 
+def _shape_to_sprite(cols, c_body, c_rim, c_under, seed, speckle=True):
+    """cols: list of (top, bottom) pixel spans per column (inclusive, y down). Rim colour on exposed side pixels, dark underside."""
+    r = rng(seed)
+    w = len(cols)
+    h = max(b for _, b in cols if b >= 0) + 1
+    img, _ = new(w, h)
+    for x, (a, b) in enumerate(cols):
+        for y in range(a, b + 1):
+            c = c_body
+            if speckle and r.random() < 0.12: c = P[0] if c_body == P[1] else c_body
+            if y == b: c = c_under
+            elif x == 0 or x == w - 1 or (x > 0 and cols[x - 1][1] < y) or (x < w - 1 and cols[x + 1][1] < y): c = c_rim
+            put(img, x, y, c)
+    return img
+
+
+def lumps():
+    """Visual-only fringe that breaks the straight edges of the grid terrain: hanging stalactites (ceilings), sand mounds (floors), rock nubs (walls).
+    Drawn so they overlap the terrain by a couple of pixels; RoomDecor places them along exposed edges."""
+    out = {}
+    for k, (w, h, sharp) in enumerate(((11, 12, 1.8), (9, 16, 1.5), (13, 9, 2.2))):  # stalactites hang down: top row is the base
+        r = rng(40 + k)
+        cols = []
+        for x in range(w):
+            t = abs((x + 0.5) / w * 2 - 1)
+            ln = int(h * (1 - t ** sharp) ** 0.9 + r.random() * 1.2)
+            cols.append((0, max(1, ln)))
+        out[f"Stalactite_{k}"] = _shape_to_sprite(cols, P[1], P[2], P[0], 40 + k)
+    for k, (w, h) in enumerate(((22, 7), (16, 5), (28, 8))):  # sand mounds: bottom row is the base
+        r = rng(60 + k)
+        img, _ = new(w, h)
+        for x in range(w):
+            t = abs((x + 0.5) / w * 2 - 1)
+            top = h - int(h * (1 - t ** 1.7) ** 0.8 + r.random() * 0.8)
+            for y in range(max(0, min(h - 1, top)), h):
+                put(img, x, y, P[7] if y == max(0, min(h - 1, top)) else P[6] if y < h - 2 else hexc("#A8853F"))
+        out[f"Mound_{k}"] = img
+    for k, (w, h) in enumerate(((7, 14), (9, 10), (6, 9))):  # wall nubs, protruding to the right (flipped for the other wall)
+        r = rng(80 + k)
+        cols = []
+        for x in range(w):
+            pass
+        img, _ = new(w, h)
+        for y in range(h):
+            t = abs((y + 0.5) / h * 2 - 1)
+            ln = int(w * (1 - t ** 1.6) ** 0.7 + r.random() * 0.8)
+            for x in range(min(ln, w)):
+                c = P[1] if r.random() > 0.12 else P[0]
+                if x == min(ln, w) - 1: c = P[3] if y < h // 2 else P[0]
+                if y == 0 or y == h - 1: c = P[3] if y == 0 else P[0]
+                put(img, x, y, c)
+        out[f"Nub_{k}"] = img
+    return out
+
+
 def deco():
     out = {}
+    out.update(lumps())
     out["Pebble_0"] = blob(7, 5, 1, P[4], P[3], P[2])
     out["Pebble_1"] = blob(10, 6, 2, P[4], P[3], P[2])
     out["Pebble_2"] = blob(5, 4, 3, P[5], P[4], P[3])
@@ -194,6 +275,8 @@ def build():
         t = sand_tile(m, m)
         save(t, f"PH_Tile_Sand_{m:03d}")
         frames.append(t)
+        for v in (1, 2):  # look-alikes so the same edge does not repeat in a row (the Rule Tile picks one at random)
+            save(sand_tile(m, m + 1000 * v), f"PH_Tile_Sand_{m:03d}_v{v}")
     flat = [sand_tile(E | W | S | SE | SW, s) for s in (11, 23, 37)]  # three variants of the flat top (Art Bible §5)
     for i, t in enumerate(flat): save(t, f"PH_Tile_Sand_Flat_{i}")
     mats = [mat_tile(s) for s in (1, 2, 3)]

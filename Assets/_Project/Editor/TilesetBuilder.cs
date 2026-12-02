@@ -7,7 +7,7 @@ using UnityEngine;
 namespace Gene.Editor
 {
     /// <summary>
-    /// Gene/Build Tilesets: Rule Tiles for the V1 sand-over-rock terrain (47 blob masks + 3 flat-top variants) and the bacterial mat, from the
+    /// Gene/Build Tilesets: Rule Tiles for the V1 sand-over-rock terrain (47 blob masks with 3 look-alikes each, plus 3 flat-top variants) and the bacterial mat, from the
     /// PH_Tile_* sprites that tools/art/terrain.py writes. The mask bits and sprite names must match terrain.py. Run again to overwrite.
     /// </summary>
     public static class TilesetBuilder
@@ -56,7 +56,7 @@ namespace Gene.Editor
             const int flat = E | W | S | SE | SW;
             tile.m_TilingRules.Add(Rule(flat, Sprite("PH_Tile_Sand_Flat_0"), Sprite("PH_Tile_Sand_Flat_1"), Sprite("PH_Tile_Sand_Flat_2")));
             foreach (var mask in Enumerable.Range(0, 256).Select(Reduce).Distinct().OrderBy(m => m))
-                tile.m_TilingRules.Add(Rule(mask, Sprite($"PH_Tile_Sand_{mask:000}")));
+                tile.m_TilingRules.Add(Rule(mask, Sprite($"PH_Tile_Sand_{mask:000}"), Sprite($"PH_Tile_Sand_{mask:000}_v1"), Sprite($"PH_Tile_Sand_{mask:000}_v2")));
             return tile;
         }
 

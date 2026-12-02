@@ -32,13 +32,14 @@ namespace Gene.Editor
             var def = b.Def;
             PlaceLayers(background.transform, def.Height);
             SunRays(b);
+            Fringe(b);
             Scatter(b);
         }
 
-        // Mid and Near rest on the floor (a little below it), whatever the room height; Far and Foreground stay centred.
+        // Mid, Near and the Foreground spires rest on the floor (a little below it), whatever the room height; Far stays centred.
         private static void PlaceLayers(Transform background, int height)
         {
-            foreach (var (name, below) in new[] { ("Mid", 3f), ("Near", 2f) })
+            foreach (var (name, below) in new[] { ("Mid", 3f), ("Near", 2f), ("Foreground", 3f) }) // the foreground spires stand on the floor too
             {
                 var layer = background.Find(name);
                 var h = layer.GetComponent<SpriteRenderer>().size.y;
@@ -107,6 +108,42 @@ namespace Gene.Editor
                     sr.sortingOrder = -8;
                     break;
                 }
+            }
+        }
+
+        // Visual-only lumps along every exposed rock edge, so the grid's straight lines read as natural rock: stalactites under ceilings, sand mounds on
+        // floors, nubs on walls. They overlap the terrain by two pixels and never collide. A used cell blocks its next neighbour so they do not bunch up.
+        private static void Fringe(RoomBuild b)
+        {
+            var rng = new System.Random(b.Def.Id.GetHashCode() ^ 0x5EED);
+            var group = b.Group("Fringe");
+            var grid = b.Grid;
+            var h = grid.Length;
+            bool Open(int x, int y) => x >= 0 && x < grid[0].Length && y >= 0 && y < h && (grid[h - 1 - y][x] == '.' || grid[h - 1 - y][x] == ' ');
+            var used = new System.Collections.Generic.HashSet<(int, int, int)>();
+            const float px = 1f / 16f;
+
+            void Put(string[] names, float x, float y, float chance, int side, int cx, int cy, Func<Sprite, Vector3> anchor, bool flip)
+            {
+                if (rng.NextDouble() >= chance || used.Contains((cx - 1, cy, side)) || used.Contains((cx, cy - 1, side))) return;
+                used.Add((cx, cy, side));
+                var sprite = Load<Sprite>($"{Art}/PH_Deco_{names[rng.Next(names.Length)]}.png");
+                var go = new GameObject(sprite.name);
+                go.transform.SetParent(group, false);
+                go.transform.position = new Vector3(x, y, 0f) + anchor(sprite);
+                var sr = go.AddComponent<SpriteRenderer>();
+                sr.sprite = sprite;
+                sr.flipX = flip;
+                sr.sortingOrder = -9;
+            }
+
+            foreach (var (x, y) in RoomGrid.Cells(grid, '#'))
+            {
+                var jitter = (float)(rng.NextDouble() - 0.5) * 0.4f;
+                if (Open(x, y + 1)) Put(new[] { "Mound_0", "Mound_1", "Mound_2" }, x + 0.5f + jitter, y + 1f, 0.22f, 0, x, y, s => new Vector3(0f, s.bounds.size.y / 2f - 2f * px, 0f), rng.Next(2) == 0);
+                if (Open(x, y - 1)) Put(new[] { "Stalactite_0", "Stalactite_1", "Stalactite_2" }, x + 0.5f + jitter, y, 0.3f, 1, x, y, s => new Vector3(0f, -s.bounds.size.y / 2f + 2f * px, 0f), rng.Next(2) == 0);
+                if (Open(x + 1, y)) Put(new[] { "Nub_0", "Nub_1", "Nub_2" }, x + 1f, y + 0.5f + jitter, 0.18f, 2, x, y, s => new Vector3(s.bounds.size.x / 2f - 2f * px, 0f, 0f), false);
+                if (Open(x - 1, y)) Put(new[] { "Nub_0", "Nub_1", "Nub_2" }, x, y + 0.5f + jitter, 0.18f, 3, x, y, s => new Vector3(-s.bounds.size.x / 2f + 2f * px, 0f, 0f), true);
             }
         }
 

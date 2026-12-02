@@ -138,51 +138,80 @@ def ray(w=72, h=400):
 
 
 def anomalocaris(w=1024, h=320):
-    """Big dark silhouette facing right: spindle body with lateral flaps, a three-plume tail fan, stalked eyes, two spiny frontal appendages
-    and a ring mouth. Water-tinted (the darkest palette tone with a slightly lighter rim) so it reads as a shape in the deep, not a sprite."""
-    img, d = new(w, h)
-    body, rim = P[0], P[1]
-    cy = 138
-    pts = []
-    for x in range(150, 600):
-        t = (x - 150) / 450
-        half = 5 + 38 * math.sin(math.pi * min(1.0, t * 1.08)) ** 0.7
-        pts.append((x, cy - half * 0.82, cy + half))
-    d.polygon([(x, a) for x, a, b in pts] + [(x, b) for x, a, b in reversed(pts)], fill=body)
-    for k in range(11):  # lateral flaps hang along the belly and rise along the back, each overlapping the next
-        x0 = 210 + k * 33
-        for side in (1, -1):
-            yb = cy + side * (30 + 8 * math.sin(math.pi * k / 10)) * (1 if side == 1 else 0.8)
-            flap = [(x0, yb - side * 10), (x0 + 14, yb + side * 26), (x0 + 38, yb + side * 30), (x0 + 46, yb - side * 6), (x0 + 24, yb - side * 14)]
-            d.polygon([(round(a), round(b)) for a, b in flap], fill=body)
-    for k, (ang, ln) in enumerate(((-0.55, 150), (0.0, 175), (0.55, 150))):  # tail fan: three plumes with a feathered edge
-        for s in range(0, ln, 2):
-            ex = 160 - s * math.cos(ang)
-            ey = cy - s * math.sin(ang)
-            half = 4 + 12 * math.sin(math.pi * s / ln)
-            for y in range(int(ey - half), int(ey + half)):
-                put(img, ex, y, body)
-            if s % 8 == 0:
-                d.line([(ex, ey - half - 5), (ex + 6, ey - half)], fill=body)
-                d.line([(ex, ey + half + 5), (ex + 6, ey + half)], fill=body)
-    for ex, ey, ln in ((572, cy - 40, 30), (548, cy - 46, 24)):  # stalked compound eyes
-        d.line([(ex, cy - 30), (ex + ln * 0.5, ey - 10)], fill=body, width=6)
-        d.ellipse([ex + ln * 0.5 - 13, ey - 26, ex + ln * 0.5 + 13, ey], fill=body)
-    for off, thick in ((0, 11), (-26, 8)):  # the pair of spiny grasping appendages, hooked downward in front of the head
-        path = [(590 + off * 0.3, cy + 20 + off), (660 + off, cy + 12 + off), (726 + off * 0.4, cy + 40 + off * 0.5), (748, cy + 94 + off * 0.5)]
+    """A big creature seen against the surface light, facing right: spindle body with rounded overlapping lateral lobes, a three-lobe tail fan,
+    stalked eyes, two spiny grasping appendages and a ring mouth. It is a shadow, not a sprite: a dark core with a wide dithered edge so it melts
+    into the water instead of cutting it out (the renderer adds more transparency on top)."""
+    from PIL import ImageDraw, ImageFilter
+    body = Image.new("L", (w, h), 0)
+    d = ImageDraw.Draw(body)
+    cy = 150
+    hard = Image.new("L", (w, h), 0)  # thin parts stay solid (a dither fade would erase them)
+    hd = ImageDraw.Draw(hard)
+
+    def half(x):  # body half-height along the spindle
+        t = (x - 170) / 440
+        return 6 + 40 * math.sin(math.pi * max(0.0, min(1.0, t * 1.05))) ** 0.75
+
+    d.polygon([(x, cy - half(x) * 0.85) for x in range(170, 611, 4)] + [(x, cy + half(x)) for x in range(610, 169, -4)], fill=255)
+    for k in range(9):  # rounded lobes along the belly (big) and the back (small), each overlapping the next
+        x = 235 + k * 44
+        size = 1.0 - 0.45 * abs(k - 4) / 4
+        d.ellipse([x - 30, cy + half(x) - 14, x + 30, cy + half(x) + 34 * size + 10], fill=255)
+        d.ellipse([x - 24, cy - half(x) * 0.85 - 20 * size - 6, x + 24, cy - half(x) * 0.85 + 10], fill=255)
+    for ang, ln, wid in ((-0.5, 150, 17), (0.0, 175, 20), (0.5, 150, 17)):  # tail fan: three leaf-shaped lobes
+        ex, ey = 175 - ln * math.cos(ang), cy - ln * math.sin(ang)
+        pts = []
+        for s in range(0, 21):
+            t = s / 20
+            pts.append((175 - ln * t * math.cos(ang), cy - ln * t * math.sin(ang) - wid * math.sin(math.pi * t) ** 0.8))
+        for s in range(20, -1, -1):
+            t = s / 20
+            pts.append((175 - ln * t * math.cos(ang), cy - ln * t * math.sin(ang) + wid * math.sin(math.pi * t) ** 0.8))
+        d.polygon(pts, fill=255)
+    for ex, ey, ln in ((590, cy - 36, 34), (556, cy - 44, 26)):  # stalked compound eyes
+        hd.line([(ex, cy - 26), (ex + ln * 0.5, ey - 6)], fill=255, width=8)
+        hd.ellipse([ex + ln * 0.5 - 15, ey - 26, ex + ln * 0.5 + 15, ey + 4], fill=255)
+    for off, thick in ((0, 18), (-26, 14)):  # the two spiny grasping appendages, curled down in front of the head
+        path = [(600 + off * 0.3, cy + 16 + off), (668 + off, cy + 8 + off), (730 + off * 0.4, cy + 36 + off * 0.5), (756, cy + 92 + off * 0.5)]
         for (x0, y0), (x1, y1) in zip(path, path[1:]):
-            d.line([(x0, y0), (x1, y1)], fill=body, width=thick)
-            for s in range(1, 6):
-                sx, sy = x0 + (x1 - x0) * s / 6, y0 + (y1 - y0) * s / 6
-                d.line([(sx, sy), (sx - 4, sy + 16)], fill=body, width=3)
-    d.ellipse([570, cy + 28, 622, cy + 76], fill=body)  # ring mouth plate under the head
-    for a in range(0, 360, 24):
-        d.line([(596 + 22 * math.cos(math.radians(a)), cy + 52 + 22 * math.sin(math.radians(a))),
-                (596 + 31 * math.cos(math.radians(a)), cy + 52 + 31 * math.sin(math.radians(a)))], fill=body, width=2)
-    outline(img, lambda lit: rim, mask(img))
-    for (x, y) in list(mask(img)):  # a faint rim only on the upper edge (light from the surface)
-        if not solid(img, x, y - 1): img.putpixel((x, y), rim)
+            hd.line([(x0, y0), (x1, y1)], fill=255, width=thick)
+            hd.ellipse([x1 - thick / 2, y1 - thick / 2, x1 + thick / 2, y1 + thick / 2], fill=255)
+            for s in range(1, 5):
+                sx, sy = x0 + (x1 - x0) * s / 5, y0 + (y1 - y0) * s / 5
+                hd.line([(sx, sy), (sx - 5, sy + 18)], fill=255, width=4)
+    d.ellipse([574, cy + 26, 626, cy + 76], fill=255)  # ring mouth plate under the head
+
+    # Edge band: erosion rings decide how dense the dither is, so the rim is a soft ordered-dither fade.
+    rings, cur = [], body
+    for _ in range(7):
+        nxt = cur.filter(ImageFilter.MinFilter(3))
+        rings.append((cur, nxt))
+        cur = nxt
+    depth = Image.new("L", (w, h), 0)  # 0 = outside, k = k-th pixel in from the edge, 8 = deep inside
+    px = depth.load()
+    for k, (a, b) in enumerate(rings, start=1):
+        ap, bp = a.load(), b.load()
+        for y in range(h):
+            for x in range(w):
+                if ap[x, y] and not bp[x, y]: px[x, y] = k
+    for y in range(h):
+        for x in range(w):
+            if body.getpixel((x, y)) and px[x, y] == 0: px[x, y] = 8
+    img, _ = new(w, h)
+    tops = [next((y for y in range(h) if body.getpixel((x, y))), 0) for x in range(w)]
+    for y in range(h):
+        for x in range(w):
+            k = px[x, y]
+            if k == 0: continue
+            if not dither(x, y, min(1.0, (k - 0.4) / 6.5)): continue
+            below_top = y - tops[x]  # a lighter back catches the surface light, fading out over 34 px
+            back = k >= 8 and below_top < 34 and dither(x, y, 0.5 * (1 - below_top / 34))
+            img.putpixel((x, y), P[1] if back else P[0])
+    for y in range(h):
+        for x in range(w):
+            if hard.getpixel((x, y)): img.putpixel((x, y), P[0])
     return img
+
 
 
 def build():
