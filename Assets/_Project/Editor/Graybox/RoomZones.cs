@@ -44,9 +44,9 @@ namespace Gene.Editor
             go.GetComponent<BoxCollider2D>().size = new Vector2(box.W, box.H);
             var shadow = go.transform.Find("Shadow");
             var sprite = shadow.GetComponent<SpriteRenderer>();
-            sprite.sprite = Placeholder("PH_Boss_Anomalocaris");
-            sprite.color = new Color(0f, 0f, 0f, 0.6f);
-            shadow.localScale = Vector3.one * 2f;
+            sprite.sprite = Placeholder("PH_Anomalocaris_Shadow"); // 64 x 20 units, already water-dark; wider than the 40-unit screen
+            sprite.color = new Color(1f, 1f, 1f, 0.9f);
+            shadow.localScale = Vector3.one * 1.3f;
             b.Pass = go;
         }
 

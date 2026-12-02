@@ -14,7 +14,7 @@ namespace Gene.Editor
         // Region -> rock tint, mat tint, ambient (spec region table). V4 has no mat; it reuses the V1 mat colour if a room ever draws one.
         private static (string rock, string mat, string ambient) Palette(string region) => region switch
         {
-            "v1" => ("#2F9A9A", "#D9B36C", "#FFFFFF"),
+            "v1" => ("#2F9A9A", "#D9B36C", "#6E94BD"), // cool blue ambient: the player glow and the sun rays carry the light (D59)
             "v2" => ("#1D6B7D", "#D9B36C", "#D6F0EC"),
             "v3" => ("#5CC7B8", "#D9B36C", "#F2E6B1"),
             "v4" => ("#12445A", "#D9B36C", "#9FB8C8"),
@@ -39,8 +39,10 @@ namespace Gene.Editor
 
             var grid = new GameObject("Grid");
             grid.AddComponent<Grid>();
-            Layer(b, grid, "Terrain", '#', b.Rock, -10, false);
-            Layer(b, grid, "Mat", '~', b.Mat, -9, true);
+            var drawn = def.Region == "v1"; // V1 has the drawn Rule Tiles; the other regions keep the graybox tile until their pass
+            Layer(b, grid, "Terrain", '#', drawn ? Color.white : b.Rock, -10, false, drawn ? Load<TileBase>(TilesetBuilder.SandPath) : null);
+            Layer(b, grid, "Mat", '~', drawn ? Color.white : b.Mat, -9, true, drawn ? Load<TileBase>(TilesetBuilder.MatPath) : null);
+            if (drawn) RoomDecor.V1(b, background);
             Doors(b);
             RoomZones.Build(b);
             RoomActors.Build(b);
@@ -50,7 +52,7 @@ namespace Gene.Editor
         }
 
         // Rock or mat tiles on a Tilemap with a merged collider; the tint is the Tilemap colour so the shared PH_Tile stays white.
-        private static void Layer(RoomBuild b, GameObject grid, string name, char c, Color tint, int order, bool diggable)
+        private static void Layer(RoomBuild b, GameObject grid, string name, char c, Color tint, int order, bool diggable, TileBase drawnTile)
         {
             var cells = RoomGrid.Cells(b.Grid, c);
             if (cells.Count == 0) return;
@@ -59,7 +61,7 @@ namespace Gene.Editor
             var map = go.AddComponent<Tilemap>();
             map.color = tint;
             go.AddComponent<TilemapRenderer>().sortingOrder = order;
-            var tile = TileAsset();
+            var tile = drawnTile ? drawnTile : TileAsset();
             map.SetTiles(cells.Select(p => new Vector3Int(p.x, p.y, 0)).ToArray(), cells.Select(_ => tile).ToArray());
             go.AddComponent<Rigidbody2D>().bodyType = RigidbodyType2D.Static;
             var tiles = go.AddComponent<TilemapCollider2D>();

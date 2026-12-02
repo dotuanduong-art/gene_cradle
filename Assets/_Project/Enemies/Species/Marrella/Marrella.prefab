@@ -16,6 +16,8 @@ GameObject:
   - component: {fileID: 481597391498634845}
   - component: {fileID: 5432659644409211378}
   - component: {fileID: 3715970164336814604}
+  - component: {fileID: 8100534156721746159}
+  - component: {fileID: 526849912249316190}
   m_Layer: 11
   m_Name: Marrella
   m_TagString: Untagged
@@ -64,7 +66,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: 2b8df73b6c0ef494dbf3f769659b4f61, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -87,7 +89,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: ada409d8ec348ca43ab23135c7493206, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 0c5283d7ec3332244adf3265b052cd4e, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -136,7 +138,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 0.5, y: 0.375}
+    oldSize: {x: 1.5, y: 0.875}
     newSize: {x: 0.5, y: 0.375}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -224,3 +226,42 @@ MonoBehaviour:
   m_EditorClassIdentifier: Gene.Enemies::Gene.Enemies.FlockAgent
   _settings: {fileID: 11400000, guid: 2cd83a0ad55e38d4dad329dc43805dd7, type: 2}
   _fleesPlayer: 1
+--- !u!114 &8100534156721746159
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5715743728808065912}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb5289b5e244b7045beb812c772d7e4c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Gene.Visuals::Gene.Visuals.SpriteFlipbook
+  _clips:
+  - Name: Swim
+    Frames:
+    - {fileID: 21300000, guid: 0c5283d7ec3332244adf3265b052cd4e, type: 3}
+    - {fileID: 21300000, guid: 0eaf98fb11c58a145b55c8f087c88dba, type: 3}
+    - {fileID: 21300000, guid: a46fcc579d0ae4e409c055628b254dc0, type: 3}
+    - {fileID: 21300000, guid: 3e03c0ccb11baa54582128674461fcb6, type: 3}
+    Fps: 8
+    Loop: 1
+  _startOffsetMax: 0.5
+--- !u!114 &526849912249316190
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5715743728808065912}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0367adc1d15520f43b96326cbb54fa75, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Gene.Visuals::Gene.Visuals.EnemyAnimator
+  _book: {fileID: 8100534156721746159}
+  _renderer: {fileID: 8475442070540872408}
+  _body: {fileID: 2771072098359891672}
+  _clip: Swim
+  _flipSpeed: 0.1

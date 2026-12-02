@@ -1,7 +1,7 @@
 {
     "name": "Gene.Editor",
     "rootNamespace": "",
-    "references": ["Gene.Core", "Gene.Combat", "Gene.Enemies", "Gene.Player", "Gene.Evolution", "Gene.World", "Gene.UI", "Unity.InputSystem", "Unity.Localization", "Unity.Localization.Editor", "Unity.RenderPipelines.Universal.2D.Runtime"],
+    "references": ["Gene.Core", "Gene.Combat", "Gene.Enemies", "Gene.Player", "Gene.Evolution", "Gene.World", "Gene.UI", "Gene.Audio", "Gene.Visuals", "Unity.InputSystem", "Unity.Cinemachine", "Unity.2D.Tilemap.Extras", "Unity.Localization", "Unity.Localization.Editor", "Unity.RenderPipelines.Universal.2D.Runtime", "Unity.RenderPipelines.Universal.Runtime", "Unity.RenderPipelines.Core.Runtime"],
     "includePlatforms": ["Editor"],
     "excludePlatforms": [],
     "allowUnsafeCode": false,

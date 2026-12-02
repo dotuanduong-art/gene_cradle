@@ -1,4 +1,5 @@
 using System.Collections;
+using Gene.Core;
 using Gene.Player;
 using UnityEngine;
 
@@ -23,6 +24,7 @@ namespace Gene.World
             var rb = other.attachedRigidbody;
             if (_played || !rb || !rb.TryGetComponent<PlayerController>(out _)) return;
             _played = true;
+            Services.Get<EventBus>().Raise(new ShadowPassed());
             StartCoroutine(Glide());
         }
 

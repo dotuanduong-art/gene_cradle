@@ -91,4 +91,10 @@ Creature reference sheet, 2D pixel art, strict side view, flat dark background #
 ## Sau cửa 1
 
 - Bỏ batch 2 (không đủ credit). Không gen thêm ảnh.
-- Phiên art/beauty-ch1 (checkout `D:\Gene Cradle`): giai đoạn 1 phòng mẫu V1_01–V1_03, sprite v2 bằng `tools/art/*.py` (D61). Tiến độ và credit âm thanh ghi ở `Docs/Refs/PROGRESS_BEAUTY.md`.
+- Phiên art/beauty-ch1 (checkout `D:\Gene Cradle`): giai đoạn 1 phòng mẫu V1_01–V1_03, sprite v2 bằng `tools/art/*.py` (D61). Tiến độ và credit âm thanh ghi ngay bên dưới.
+
+### Giai đoạn 1 (art/beauty-ch1) — âm thanh và việc cần vẽ tay
+
+- **Credit âm thanh:** ước tính trước khi chạy 493 credit (10 node, mỗi node 1 bản, chạy đúng 1 lần, không retry), trần giai đoạn 1 là 1.200. `account_get_usage` chỉ trả số ký tự (35.309/40.000), không trả số dư credit, nên chưa đối chiếu được số tiêu thật. Flow `7xsMmj0ZljzlMKcNs0zC`. 10 file nằm ở `Assets/_Project/Audio/Clips/`: swim, dash, bite_hit, bite_miss, creep_die, dna_pickup, player_hurt, shadow_pass (5 s), ambience_v1 (10 s, loop), music_v1 (12 s, instrumental).
+- **Mixer:** `GeneMixer.mixer` có Master, Music, SFX, Ambience, UI. Chưa có snapshot (Underwater, LowOxygen, Pause, BossIntro), chưa có ducking, chưa lộ tham số âm lượng cho Settings (xem `SettingsData`, TODO(audio)).
+- **Sprite cần vẽ lại bằng tay trong Aseprite (theo thứ tự ưu tiên):** (1) Mẫu Lỗi 48×24, 23 frame (`PH_Hero_*`), vì đây là thứ người chơi nhìn nhiều nhất; (2) Marrella, Isoxys, Trilobite (`PH_Marrella_Swim_*`, `PH_Isoxys_Swim_*`, `PH_Trilobite_Crawl_*`); (3) tileset cát/đá 47 mask (`PH_Tile_Sand_*`) và 4 lớp nền V1 (`PH_Bg_v1_*`); (4) bóng Anomalocaris (`PH_Anomalocaris_Shadow`); (5) props `PH_Deco_*`, ổ gen `PH_Deco_Cradle_*`; (6) VFX `PH_Fx_*`.
