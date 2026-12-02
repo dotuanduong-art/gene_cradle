@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using Gene.Editor;
 using Gene.Evolution;
 using Gene.World;
 using NUnit.Framework;
@@ -103,19 +104,47 @@ namespace Gene.Tests.EditMode
                 links.Add((room, d.Id, d.TargetRoom, d.TargetDoor));
             }
 
-            // Items belong to the area of their nearest door, so "shrine behind its own gate" shows up in every room.
-            string ItemNode(Component c) => Node(room, Key(Nearest(doors, c.transform.position)));
+            // Items belong to the area of the door(s) their cell reaches through water (rock, mats, and F/X/L/G blockers are walls);
+            // with several, the door with the fewest guards. Cells come from the RoomDef grid, in the order of its Cradles/Shrines lists.
+            var def = Chapter1Rooms.All.Single(r => r.Scene == room);
+            var grid = RoomGrid.Carved(def);
+            string Reach((int x, int y) from, string what)
+            {
+                var seen = new HashSet<(int, int)> { from };
+                var queue = new Queue<(int x, int y)>();
+                queue.Enqueue(from);
+                while (queue.Count > 0)
+                {
+                    var (x, y) = queue.Dequeue();
+                    foreach (var n in new[] { (x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1) })
+                        if (n.Item1 >= 0 && n.Item2 >= 0 && n.Item1 < def.Width && n.Item2 < def.Height && !seen.Contains(n)
+                            && RoomGrid.Solid.IndexOf(grid[def.Height - 1 - n.Item2][n.Item1]) < 0)
+                        {
+                            seen.Add(n);
+                            queue.Enqueue(n);
+                        }
+                }
+                var reached = doors.Where(d =>
+                {
+                    var o = RoomGrid.Opening(def, def.Doors.Single(x => x.Id == d.Id), 1);
+                    return Enumerable.Range(o.X, o.W).Any(x => Enumerable.Range(o.Y, o.H).Any(y => seen.Contains((x, y))));
+                }).OrderBy(d => tokens[d.Id].Count).ToList();
+                Assert.IsNotEmpty(reached, $"{room}: {what} at {from} reaches no door");
+                return Node(room, Key(reached[0]));
+            }
             foreach (var c in All<GeneCradle>())
             {
-                _cradles.Add((c.Id, ItemNode(c)));
-                _g.AddCradle(ItemNode(c));
+                var node = Reach(RoomGrid.Cells(grid, 'C')[def.Cradles.IndexOf(c.Id)], "cradle " + c.Id);
+                _cradles.Add((c.Id, node));
+                _g.AddCradle(node);
             }
-            var plateAreas = All<LightPlate>().Select(ItemNode).Distinct().ToArray();
+            var plateAreas = RoomGrid.Cells(grid, 'P').Select(p => Reach(p, "light plate")).Distinct().ToArray();
             if (plateAreas.Length > 0) _g.AddEvent("light:" + room, plateAreas, "light:" + room);
             foreach (var s in All<AbilityShrine>())
             {
                 var id = ((AbilityData)Prop(s, "_ability").objectReferenceValue).Id;
-                _g.AddEvent($"shrine:{room}:{id}", new[] { ItemNode(s) }, "ab:" + id);
+                var i = def.Shrines.FindIndex(n => n.Replace("_", "").Equals(id.Replace("_", ""), System.StringComparison.OrdinalIgnoreCase));
+                _g.AddEvent($"shrine:{room}:{id}", new[] { Reach(RoomGrid.Cells(grid, 'S')[i], "shrine " + id) }, "ab:" + id);
             }
             if (!arena) return;
             var reward = (AbilityData)Prop(arena, "_reward").objectReferenceValue;
