@@ -1,0 +1,14 @@
+{
+    "name": "Gene.Visuals",
+    "rootNamespace": "",
+    "references": ["Gene.Core", "Gene.Combat", "Gene.Enemies", "Gene.Player", "Unity.Cinemachine"],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

@@ -1,4 +1,5 @@
 using Gene.Combat;
+using Gene.Core;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -49,6 +50,11 @@ namespace Gene.Player
             var center = _body.offset + direction * (halfBody.magnitude + p.BiteRange * 0.5f);
             var down = direction == Vector2.down;
             var touched = _hitbox.Strike(center, Vector2.one * p.BiteRange, new DamageInfo(down ? p.PogoDamage : BiteDamage(p), direction));
+
+            var hit = false;
+            foreach (var c in touched)
+                if (c.TryGetComponent<Hurtbox>(out _)) hit = true;
+            Services.Get<EventBus>().Raise(new PlayerBit(transform.TransformPoint(center), direction, hit));
 
             if (down)
                 foreach (var c in touched)

@@ -1,3 +1,4 @@
+using Gene.Core;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -31,6 +32,7 @@ namespace Gene.Player
             ctx.LocomotionPausedUntil = until;
             ctx.Health.GrantInvulnerability(Data.Duration + ctx.DashInvulnBonus);
             _readyAt = Time.time + Data.Cooldown;
+            Services.Get<EventBus>().Raise(new PlayerDashed(transform.position, direction));
             return true;
         }
     }

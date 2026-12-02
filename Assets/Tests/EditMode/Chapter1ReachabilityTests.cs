@@ -221,7 +221,7 @@ namespace Gene.Tests.EditMode
             CollectionAssert.AllItemsAreUnique(_lightDoors.Select(l => l.id), "LightDoor ids");
 
             var known = new[] { "CollapsingMat", "Mudslide", "WaterCurrent", "LightDoor", "LightPlate", "AbilityGate", "AbilityShrine", "BackgroundPass", "BossArena",
-                "DarkZone", "DnaCache", "GeneCradle", "GeneShell", "HypoxicZone", "MicrobialMat", "ParallaxLayer", "Room", "RoomTransition", "ShortcutDoor", "ToxicZone" };
+                "DarkZone", "DnaCache", "GeneCradle", "GeneShell", "HypoxicZone", "MicrobialMat", "ParallaxLayer", "GlowPulse", "RaySway", "Room", "RoomTransition", "ShortcutDoor", "ToxicZone" };
             CollectionAssert.IsSubsetOf(_worldTypes, known, "a new World component is in the room scenes: decide whether it can trap the player and add it to this test");
             foreach (var room in _currentRooms)
                 Assert.IsTrue(_gates.Any(g => g.room == room && g.ability == "myomere_dash"), $"{room}: WaterCurrent without a MyomereDash gate");
