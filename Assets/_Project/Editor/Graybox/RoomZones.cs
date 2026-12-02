@@ -87,7 +87,7 @@ namespace Gene.Editor
 
             var plates = RoomGrid.Cells(g, 'P').Select(p => b.Instance(WorldPrefab("LightPlate"), "Blockers", new Vector3(p.x + 0.5f, p.y + 0.125f, 0f)).GetComponent<LightPlate>()).ToArray();
             foreach (var r in RoomGrid.Rects(g, 'L'))
-                Set(b.Stretched(WorldPrefab("LightDoor"), "Blockers", r).GetComponent<LightDoor>(), ("_plates", (Object[])plates));
+                Set(b.Stretched(WorldPrefab("LightDoor"), "Blockers", r).GetComponent<LightDoor>(), ("_plates", (Object[])plates), ("_id", "light_" + b.Def.Id));
         }
 
         private static GridRect Bounds(System.Collections.Generic.List<(int x, int y)> cells)
