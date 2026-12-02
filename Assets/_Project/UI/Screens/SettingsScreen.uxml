@@ -1,0 +1,11 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/_Project/UI/Styles/UI.uss" />
+    <Style src="project://database/Assets/_Project/UI/Styles/Settings.uss" />
+    <ui:VisualElement class="screen">
+        <ui:Label name="lbl-title" text="#settings.title" class="heading" />
+        <ui:Label name="lbl-group" class="text" />
+        <ui:ScrollView name="rows" class="settings-rows" />
+        <ui:Label text="#settings.hint" class="text-small" />
+        <ui:Button name="btn-back" text="#settings.back" class="btn" />
+    </ui:VisualElement>
+</ui:UXML>

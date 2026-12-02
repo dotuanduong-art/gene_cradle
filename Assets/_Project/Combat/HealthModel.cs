@@ -23,6 +23,9 @@ namespace Gene.Combat
         public float InvulnerableUntil { get; private set; } = float.NegativeInfinity;
         public bool IsDead => Current <= 0;
 
+        /// <summary>Damage after an assist multiplier: rounded up, never below 1 (a hit always hurts).</summary>
+        public static int Scale(int amount, float scale) => Mathf.Max(1, Mathf.CeilToInt(amount * scale));
+
         public bool IsInvulnerable(float now) => now < InvulnerableUntil;
 
         /// <summary>A heart cell was gained: the new cell comes filled. A dead model stays dead.</summary>

@@ -22,6 +22,8 @@ namespace Gene.World
 
         public OxygenModel Model => _model;
         /// <summary>The HUD ring shows only then (UIUX §2).</summary>
+        /// <summary>Assist: the oxygen clock never runs (the cold has no clock yet).</summary>
+        public bool TimerOff { get; set; }
         public bool InHypoxia => _step - _hypoxicStep <= 1;
 
         /// <summary>Called by HypoxicZone every physics step it touches the player; lapses one step after leaving or unloading.</summary>
@@ -51,6 +53,7 @@ namespace Gene.World
         {
             if (!_body.simulated) return; // room change: hold the breath and the zone flag through the doorway
             _step++;
+            if (TimerOff) { _model.Refill(); return; }
             if (_health.Model == null || _health.IsDead) return;
             var gills = _evolution.HasAbility(_gills.Id) ? _gills.Power : 1f;
             var lost = _model.Tick(Time.fixedDeltaTime, InHypoxia, _rules.OxygenCapacity, _rules.OxygenDrainPeriod, _rules.OxygenRefillTime, gills);
