@@ -53,6 +53,7 @@ namespace Gene.Editor
             BuildChapterEnd(root.transform, panel);
             // UI-2 (HUD), UI-3 (Map, Evolution), UI-4 (Settings): add BuildXxx(root.transform, panel) here.
             BuildHud(root.transform, panel);
+            BuildMapMenus(root.transform, panel);
 
             EditorSceneManager.MarkSceneDirty(scene);
             EditorSceneManager.SaveScene(scene);
@@ -93,6 +94,12 @@ namespace Gene.Editor
             foreach (var r in scene.GetRootGameObjects())
                 if (r.GetComponentInChildren<T>(true) is { } found) return found;
             throw new System.InvalidOperationException($"No {typeof(T).Name} in {scene.name}");
+        private static void BuildMapMenus(Transform root, PanelSettings panel)
+        {
+            AddScreen<MapScreen>(root, panel, "MapScreen", OrderMenu);
+            AddScreen<EvolutionScreen>(root, panel, "EvolutionScreen", OrderMenu);
+            var bestiary = AddScreen<BestiaryScreen>(root, panel, "BestiaryScreen", OrderMenu + 1);
+            Set(bestiary, ("_catalog", BestiaryCatalogBuilder.Ensure()));
         }
 
         /// <summary>One child GameObject with a UIDocument (shared panel, Screens/&lt;name&gt;.uxml) and the controller T.</summary>

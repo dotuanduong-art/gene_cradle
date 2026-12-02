@@ -1,0 +1,11 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/_Project/UI/Styles/UI.uss" />
+    <Style src="project://database/Assets/_Project/UI/Styles/MapMenus.uss" />
+    <ui:VisualElement class="screen overlay">
+        <ui:Label text="#map.title" class="heading" style="margin-bottom: 4px;" />
+        <ui:Label name="region-name" class="text" />
+        <ui:VisualElement name="map-area" class="map-area" />
+        <ui:Label name="pin-info" class="text" />
+        <ui:Label text="#map.hint" class="text-small" />
+    </ui:VisualElement>
+</ui:UXML>

@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using Gene.Combat;
@@ -35,6 +36,9 @@ namespace Gene.World
         public SaveData Data => _evolution.Data;
         public int Slot { get; private set; } = -1;
         public bool IsPlaying => Slot >= 0;
+        /// <summary>The traits of every chapter, for the evolution menu.</summary>
+        public IReadOnlyList<TraitData> Traits => _traits;
+        public PlayerController Player => _player;
         /// <summary>Between death (or loading) and waking at the cradle.</summary>
         public bool IsRespawning => _respawning;
         /// <summary>Folder of the save slots; tests point it elsewhere before starting.</summary>
@@ -191,6 +195,7 @@ namespace Gene.World
         private void OnEnemyKilled(EnemyKilled e)
         {
             if (!IsPlaying) return;
+            SpeciesLog.RecordKill(Data, e.Data.Id);
             _evolution.AddBiomass(e.Data.BiomassDrop, _region);
             _evolution.AddDna(e.Data.DnaDrop);
         }
