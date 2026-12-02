@@ -60,10 +60,18 @@ PR: task 4 #21, task 5 #22.
 - Cần chơi thử: toàn bộ menu bằng bàn phím và tay cầm, viền tiêu điểm; Về tiêu đề rồi Chơi tiếp; HUD mờ sau 4 s; vòng oxy V4_05/V5; thanh máu boss và vạch pha; mũi tên vỏ gen; mở menu tiến hóa ở ổ gen (F), giữ Enter 1 s để mua; ghim bản đồ; đổi ngôn ngữ; game chậm 70%; giảm sát thương.
 - Còn thiếu: font pixel đủ dấu tiếng Việt; âm thanh UI (chưa có AudioService); số hỗ trợ chưa vào Balance; 15/42 đoạn mô tả bách khoa và 4 dòng sinh học đặc điểm là `TODO(science)`; đổi phím tay cầm; hoạt cảnh biến hình.
 
+## Giai đoạn 6
+- [x] 6a — test không kẹt (EditMode `Chapter1ReachabilityTests`, mô hình `ProgressionGraph` có test riêng): đọc 26 scene đã dựng; mọi phòng, ổ gen C1–C9, đấu trường Anomalocaris tới được từ V1_01 không năng lực; cổng năng lực có chìa trước cổng; thứ tự năng lực theo LDD; cửa hai phòng hai chiều; không có cơ chế một chiều lạ; phòng có dòng chảy có cổng Dash. Test chạy nhanh PlayMode `Chapter1RunThroughPlayTests`: đi qua mọi cửa từng vùng, kiểm tra không kẹt trong tường, nghỉ ở mọi ổ gen. Làm: implementer (sonnet); review: opus 2 vòng.
+- [x] 6b — sửa lỗi màn chơi do review opus tìm ra: câu đố ánh sáng V4_03 không giải được (sứa lược không theo người chơi; bàn sáng là một vệt mỏng) và cửa ánh sáng đóng lại sau khi nạp. Sứa lược bị dụ trong 5 ô, cửa ánh sáng lưu trong save, bàn phủ cả hố (D58). Test PlayMode dắt sứa thật qua V4_03. TestKeys giữ bàn phím ảo khi Editor không ở cửa sổ trước (trước đó 9 test PlayMode hỏng nếu người dùng đang làm cửa sổ khác). Test: EditMode 180/180, PlayMode 107/107.
+- Cần chơi thử: dắt sứa xuống hố V4_03 (sứa có hay mắc vào tường không); sứa lược ở Rạn Tối V2 giờ trôi theo người chơi; đi lại V4_03 sau khi mở cửa.
+
 ## Task tiếp theo
-- Giai đoạn 4 — graybox V1–V5: nền parallax 5 lớp, thành phần sự kiện (rương DNA, đền năng lực, lối tắt, thảm sập, H2S, lở bùn, bóng Anomalocaris, câu đố ánh sáng), rồi dựng phòng bằng Editor script.
+- Chương 1 đã chơi được từ đầu tới Anomalocaris (graybox + placeholder). Chờ người chơi thử và duyệt các quyết định [AI-chốt].
 
 ## Quyết định [AI-chốt, cần xem lại]
+- D58: sứa lược bị dụ (5 ô, giữ 1,5 ô), cửa ánh sáng lưu, bàn sáng phủ cả hình P, giả định của test không kẹt.
+- D57: UI chương 1 (phím, khung menu, HUD mờ, bản đồ, bách khoa, menu tiến hóa, hỗ trợ).
+- D56: graybox 26 phòng chương 1.
 - D55: sự kiện màn chơi (rương DNA 1, thảm sập 0,6 s, H2S 1,5 s, lở bùn 3 unit/s).
 - D49: Amplectobelua đôi, Anomalocaris 3 pha (vùng tối chỉ ở pha 2; đuổi thiếu oxy thôi sau 8 s không theo xuống), kết thúc chapter bằng sự kiện.
 - D48: khung boss, Hurdia, Năm Mắt; 9 dòng AI quái mới (húc ×2,5, tóm 1,5 s, bấm 6 lần, 3 sỏi tốc độ 7 quạt ±25°, áp sát tối đa 3 s, Amplectobelua ×1,3, Anomalocaris chịu thiếu oxy 8 s).
