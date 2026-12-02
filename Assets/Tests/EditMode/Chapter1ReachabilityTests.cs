@@ -1,0 +1,207 @@
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using Gene.Evolution;
+using Gene.World;
+using NUnit.Framework;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+namespace Gene.Tests.EditMode
+{
+    // Phase 6: reads the BUILT chapter 1 room scenes (not the RoomDefs) into a ProgressionGraph and searches it from cradle C1 with no abilities.
+    // Model simplifications (see each comment): a room is split into areas by the doors' guards; light puzzles are assumed solvable; the player wins every boss.
+    public class Chapter1ReachabilityTests
+    {
+        private const string Folder = "Assets/_Project/Scenes/Chapter1";
+        private static readonly string[] KeyOrder = { "myomere_dash", "compound_eye", "burrow", "extended_gills" }; // LDD_Ch1 section 4 (order received)
+
+        private readonly ProgressionGraph _g = new();
+        private readonly List<string> _rooms = new();
+        private readonly Dictionary<string, string> _roomOf = new();                       // node -> room
+        private readonly List<(string id, string node)> _cradles = new();
+        private readonly List<(string room, string ability)> _gates = new();
+        private readonly List<(string room, string boss, bool gatesOk, bool bossesOk)> _arenas = new();
+        private readonly List<(string room, string boss)> _shortcuts = new();
+        private string _endEvent;
+
+        private static string Node(string room, string key) => $"{room}[{key}]";
+
+        private static Vector3 Where(Component c)
+        {
+            var col = c.GetComponentInChildren<Collider2D>(true);
+            return col && col.enabled && col.gameObject.activeInHierarchy ? col.bounds.center : c.transform.position;
+        }
+
+        private static RoomTransition Nearest(RoomTransition[] doors, Vector3 p) =>
+            doors.OrderBy(d => ((Vector2)d.transform.position - (Vector2)p).sqrMagnitude).First();
+
+        private static SerializedProperty Prop(Object o, string name) => new SerializedObject(o).FindProperty(name);
+
+        private static string[] Needs(HashSet<string> a, HashSet<string> b) =>
+            a.Except(b).Concat(b.Except(a)).Where(t => t != "light").ToArray(); // light doors: assumed solvable (plates are in the same room)
+
+        [OneTimeSetUp]
+        public void BuildGraph()
+        {
+            var doorNode = new Dictionary<(string, string), string>();
+            var links = new List<(string room, string door, string toRoom, string toDoor)>();
+            foreach (var path in Directory.GetFiles(Folder, "Room_*.unity").Select(p => p.Replace('\\', '/')).OrderBy(p => p))
+            {
+                var open = EditorSceneManager.GetSceneByPath(path);
+                var scene = open.isLoaded ? open : EditorSceneManager.OpenScene(path, OpenSceneMode.Additive);
+                try { Read(scene, doorNode, links); }
+                finally { if (!open.isLoaded) EditorSceneManager.CloseScene(scene, true); }
+            }
+            foreach (var l in links)
+            {
+                Assert.IsTrue(doorNode.TryGetValue((l.toRoom, l.toDoor), out var to), $"{l.room}/{l.door} leads to missing door {l.toRoom}/{l.toDoor}");
+                _g.AddEdge(doorNode[(l.room, l.door)], to, true);
+            }
+            _g.Start = _cradles.Single(c => c.id == "C1").node;
+        }
+
+        private void Read(Scene scene, Dictionary<(string, string), string> doorNode, List<(string, string, string, string)> links)
+        {
+            T[] All<T>() where T : Component => scene.GetRootGameObjects().SelectMany(g => g.GetComponentsInChildren<T>(true)).ToArray();
+
+            var room = scene.name;
+            _rooms.Add(room);
+            var doors = All<RoomTransition>();
+            var arena = All<BossArena>().FirstOrDefault();
+            var tokens = doors.ToDictionary(d => d.Id, _ => new HashSet<string>());
+            foreach (var gate in All<AbilityGate>())
+            {
+                _gates.Add((room, gate.Required.Id));
+                foreach (var d in doors.Where(d => gate.Guards(d.gameObject))) tokens[d.Id].Add("ab:" + gate.Required.Id);
+            }
+            // A blocker is assumed to close the door nearest to it (the graybox builder puts X and L in a door corridor).
+            foreach (var s in All<ShortcutDoor>())
+            {
+                _shortcuts.Add((room, s.BossId));
+                tokens[Nearest(doors, Where(s)).Id].Add("boss:" + s.BossId);
+            }
+            foreach (var l in All<LightDoor>()) tokens[Nearest(doors, Where(l)).Id].Add("light");
+
+            // Areas: doors with the same guards share one. In an arena room every door is its own area, and crossing needs the boss beaten
+            // (the arena trigger covers the way between the doors and closes the gates).
+            string Key(RoomTransition d) => string.Join(",", tokens[d.Id].OrderBy(t => t)) + (arena ? "@" + d.Id : "");
+            var areas = doors.GroupBy(Key).ToDictionary(g => g.Key, g => tokens[g.First().Id]);
+            if (!arena && !areas.ContainsKey("")) areas[""] = new HashSet<string>(); // items sit in the unguarded part of an ordinary room
+            var bossId = arena ? Prop(arena, "_bossId").stringValue : null;
+            foreach (var a in areas)
+            {
+                _roomOf[Node(room, a.Key)] = room;
+                foreach (var b in areas.Where(b => string.CompareOrdinal(b.Key, a.Key) > 0))
+                    _g.AddEdge(Node(room, a.Key), Node(room, b.Key), true, Needs(a.Value, b.Value).Concat(arena ? new[] { "boss:" + bossId } : new string[0]).ToArray());
+            }
+            foreach (var d in doors)
+            {
+                doorNode[(room, d.Id)] = Node(room, Key(d));
+                links.Add((room, d.Id, d.TargetRoom, d.TargetDoor));
+            }
+
+            string ItemNode(Component c) => Node(room, arena ? Key(Nearest(doors, c.transform.position)) : "");
+            foreach (var c in All<GeneCradle>())
+            {
+                _cradles.Add((c.Id, ItemNode(c)));
+                _g.AddCradle(ItemNode(c));
+            }
+            foreach (var s in All<AbilityShrine>())
+            {
+                var id = ((AbilityData)Prop(s, "_ability").objectReferenceValue).Id;
+                _g.AddEvent($"shrine:{room}:{id}", new[] { ItemNode(s) }, "ab:" + id);
+            }
+            if (!arena) return;
+            var reward = (AbilityData)Prop(arena, "_reward").objectReferenceValue;
+            var gatesProp = Prop(arena, "_gates");
+            var bossesProp = Prop(arena, "_bosses");
+            _arenas.Add((room, bossId, gatesProp.arraySize > 0 && Enumerable.Range(0, gatesProp.arraySize).All(i => gatesProp.GetArrayElementAtIndex(i).objectReferenceValue),
+                bossesProp.arraySize > 0 && Enumerable.Range(0, bossesProp.arraySize).All(i => bossesProp.GetArrayElementAtIndex(i).objectReferenceValue)));
+            var name = "arena:" + bossId;
+            _g.AddEvent(name, areas.Keys.Select(k => Node(room, k)), reward ? new[] { "boss:" + bossId, "ab:" + reward.Id } : new[] { "boss:" + bossId });
+            if (Prop(arena, "_endsChapter").boolValue) _endEvent = name;
+        }
+
+        [Test]
+        public void EveryRoomAndDoorArea_IsReachable_FromCradleC1()
+        {
+            var r = _g.Solve();
+            var missing = _roomOf.Keys.Where(n => !r.Reached.Contains(n)).ToList();
+            CollectionAssert.IsEmpty(missing, "unreachable room areas (room[guards]): " + string.Join(", ", missing));
+            CollectionAssert.IsEmpty(_rooms.Where(room => !r.Reached.Any(n => _roomOf[n] == room)), "unreachable rooms");
+            Assert.GreaterOrEqual(_rooms.Count, 26, "scenes found in " + Folder);
+        }
+
+        [Test]
+        public void EveryGeneCradle_C1ToC9_IsReachable()
+        {
+            var r = _g.Solve();
+            CollectionAssert.AreEquivalent(Enumerable.Range(1, 9).Select(i => "C" + i), _cradles.Select(c => c.id), "cradles present in the room scenes");
+            var missing = _cradles.Where(c => !r.Reached.Contains(c.node)).Select(c => $"{c.id} at {c.node}").ToList();
+            CollectionAssert.IsEmpty(missing, "unreachable cradles: " + string.Join(", ", missing));
+        }
+
+        [Test]
+        public void AnomalocarisArena_IsReachable_SoTheChapterCanEnd()
+        {
+            Assert.IsNotNull(_endEvent, "no BossArena with _endsChapter in the room scenes");
+            CollectionAssert.Contains(_g.Solve().Performed, _endEvent);
+        }
+
+        [Test]
+        public void NoSoftlock_EveryReachableSpotKeepsAWayBackToACradle_InEveryProgressState()
+        {
+            var r = _g.Solve();
+            var i = 0;
+            foreach (var state in r.States)
+            {
+                var stuck = _g.Softlocks(state);
+                CollectionAssert.IsEmpty(stuck, $"after {(i == 0 ? "start" : r.Performed[i - 1])} [{string.Join(" ", state)}]: no way back to a cradle from {string.Join(", ", stuck)}");
+                i++;
+            }
+        }
+
+        [Test]
+        public void BossArenas_HaveGatesAndBosses_AndEveryShortcutNamesAnExistingBoss()
+        {
+            // BossArena.OnDied opens the gates again (SetGates(false)) on every win; here we check the scene wiring that makes that true.
+            foreach (var a in _arenas)
+            {
+                Assert.IsTrue(a.gatesOk, $"{a.room}: arena '{a.boss}' has a missing or empty _gates list");
+                Assert.IsTrue(a.bossesOk, $"{a.room}: arena '{a.boss}' has a missing or empty _bosses list");
+            }
+            CollectionAssert.AllItemsAreUnique(_arenas.Select(a => a.boss), "boss ids");
+            foreach (var s in _shortcuts) CollectionAssert.Contains(_arenas.Select(a => a.boss), s.boss, $"{s.room}: ShortcutDoor waits for unknown boss '{s.boss}'");
+        }
+
+        [Test]
+        public void EveryAbilityGate_HasItsAbilityObtainableBeforeTheGate()
+        {
+            Assert.IsNotEmpty(_gates);
+            foreach (var gate in _gates.Distinct())
+            {
+                // Without ever receiving the ability, some event must still hand it out: its source is not behind the gate.
+                var r = _g.Solve(dropped: new[] { "ab:" + gate.ability });
+                var sources = _g.Events.Where(e => e.Grants.Contains("ab:" + gate.ability)).Select(e => e.Name).ToList();
+                Assert.IsNotEmpty(sources, $"{gate.room}: gate for '{gate.ability}' but nothing grants it");
+                Assert.IsTrue(sources.Any(r.Performed.Contains), $"{gate.room}: gate for '{gate.ability}' sits before its own source ({string.Join(", ", sources)})");
+            }
+        }
+
+        [Test]
+        public void KeyAbilities_ComeInLddOrder_DashCompoundEyeBurrowExtendedGills()
+        {
+            var final = _g.Solve().Have;
+            foreach (var id in KeyOrder) CollectionAssert.Contains(final, "ab:" + id, "ability never obtainable");
+            for (var k = 1; k < KeyOrder.Length; k++)
+            {
+                var earlier = _g.Events.Where(e => e.Grants.Contains("ab:" + KeyOrder[k - 1])).Select(e => e.Name).ToList();
+                var r = _g.Solve(blocked: earlier);
+                CollectionAssert.DoesNotContain(r.Have, "ab:" + KeyOrder[k], $"'{KeyOrder[k]}' can be obtained without first doing {string.Join("/", earlier)} ('{KeyOrder[k - 1]}')");
+            }
+        }
+    }
+}
