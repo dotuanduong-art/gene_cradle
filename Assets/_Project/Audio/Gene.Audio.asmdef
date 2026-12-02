@@ -1,0 +1,14 @@
+{
+    "name": "Gene.Audio",
+    "rootNamespace": "",
+    "references": ["Gene.Core", "Gene.Combat", "Gene.Enemies", "Gene.Player", "Gene.World"],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

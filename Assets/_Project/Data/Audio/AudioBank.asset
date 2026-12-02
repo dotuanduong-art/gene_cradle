@@ -1,0 +1,65 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1d27aa846258f8840a69050c7e7a942a, type: 3}
+  m_Name: AudioBank
+  m_EditorClassIdentifier: Gene.Audio::Gene.Audio.AudioBank
+  _sfx: {fileID: 6216732017722411562, guid: 49cd240951eb9384eaca4f08a0ce127d, type: 2}
+  _ambience: {fileID: -3199699798031964596, guid: 49cd240951eb9384eaca4f08a0ce127d, type: 2}
+  _music: {fileID: -3026439791128254279, guid: 49cd240951eb9384eaca4f08a0ce127d, type: 2}
+  _entries:
+  - Id: swim
+    Clips:
+    - {fileID: 8300000, guid: af5172158c90d5d42b76101eeecd0552, type: 3}
+    Volume: 0.35
+    PitchJitter: 0.05
+  - Id: dash
+    Clips:
+    - {fileID: 8300000, guid: 2582cf76870f14c469d20758b5734e4c, type: 3}
+    Volume: 0.7
+    PitchJitter: 0.05
+  - Id: bite_hit
+    Clips:
+    - {fileID: 8300000, guid: 5a609d8021c08534a995d042888be81e, type: 3}
+    Volume: 0.85
+    PitchJitter: 0.05
+  - Id: bite_miss
+    Clips:
+    - {fileID: 8300000, guid: 1d39679fdc4237d45b892caf01715ce8, type: 3}
+    Volume: 0.6
+    PitchJitter: 0.05
+  - Id: creep_die
+    Clips:
+    - {fileID: 8300000, guid: 195e376f7b47e9e4faadd7f1b54232b1, type: 3}
+    Volume: 0.8
+    PitchJitter: 0.05
+  - Id: dna_pickup
+    Clips:
+    - {fileID: 8300000, guid: 8e8a23984a83bac4aae70c5b63b96797, type: 3}
+    Volume: 0.7
+    PitchJitter: 0.05
+  - Id: player_hurt
+    Clips:
+    - {fileID: 8300000, guid: 1bdc0c8a64f895047bfae746ee55f6f9, type: 3}
+    Volume: 0.9
+    PitchJitter: 0.05
+  - Id: shadow_pass
+    Clips:
+    - {fileID: 8300000, guid: 1e520da235468ac41927510e920fcfbf, type: 3}
+    Volume: 0.9
+    PitchJitter: 0.05
+  _ambienceLoop: {fileID: 8300000, guid: f0775a4a088bcd44c94cd22ac7381282, type: 3}
+  _musicLoop: {fileID: 8300000, guid: c63318660f48e434e86f858255ce112c, type: 3}
+  _ambienceVolume: 0.5
+  _musicVolume: 0.35
+  _swimMinSpeed: 1.5
+  _swimInterval: 0.45
+  _fadeInTime: 3
