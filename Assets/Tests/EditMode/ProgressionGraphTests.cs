@@ -41,6 +41,32 @@ namespace Gene.Tests.EditMode
             CollectionAssert.DoesNotContain(g.Solve(blocked: new[] { "shrine" }).Reached, "C");
         }
 
+        // Light door A - B needs token "light:r"; the plates (the event) are in <plateAt>.
+        private static ProgressionGraph LightDoor(string plateAt)
+        {
+            var g = new ProgressionGraph { Start = "A" };
+            g.AddCradle("A");
+            g.AddEdge("A", "B", true, "light:r");
+            g.AddEvent("light:r", new[] { plateAt }, "light:r");
+            return g;
+        }
+
+        [Test]
+        public void LightDoor_PlatesOnTheNearSide_OpensAndStaysOpen()
+        {
+            var r = LightDoor("A").Solve();
+            CollectionAssert.AreEquivalent(new[] { "A", "B" }, r.Reached);
+            CollectionAssert.IsEmpty(LightDoor("A").Softlocks(r.Have));
+        }
+
+        [Test]
+        public void LightDoor_PlatesOnlyOnTheFarSide_IsDetected()
+        {
+            var r = LightDoor("B").Solve();
+            CollectionAssert.DoesNotContain(r.Reached, "B", "the far side can never be entered, so the plates there are unreachable");
+            CollectionAssert.IsEmpty(r.Performed);
+        }
+
         [Test]
         public void OneWayDropIntoAPocket_IsASoftlock()
         {

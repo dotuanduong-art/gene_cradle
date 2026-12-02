@@ -12,7 +12,7 @@ using UnityEngine.SceneManagement;
 namespace Gene.Tests.EditMode
 {
     // Phase 6: reads the BUILT chapter 1 room scenes (not the RoomDefs) into a ProgressionGraph and searches it from cradle C1 with no abilities.
-    // Model simplifications (see each comment): a room is split into areas by the doors' guards; light puzzles are assumed solvable; the player wins every boss.
+    // Model simplifications (see each comment): a room is split into areas by the doors' guards; a light puzzle is a one-way event in the area of its plates; the player wins every boss.
     public class Chapter1ReachabilityTests
     {
         private const string Folder = "Assets/_Project/Scenes/Chapter1";
@@ -41,7 +41,7 @@ namespace Gene.Tests.EditMode
         private static SerializedProperty Prop(Object o, string name) => new SerializedObject(o).FindProperty(name);
 
         private static string[] Needs(HashSet<string> a, HashSet<string> b) =>
-            a.Except(b).Concat(b.Except(a)).Where(t => t != "light").ToArray(); // light doors: assumed solvable (plates are in the same room)
+            a.Except(b).Concat(b.Except(a)).ToArray();
 
         [OneTimeSetUp]
         public void BuildGraph()
@@ -83,13 +83,13 @@ namespace Gene.Tests.EditMode
                 _shortcuts.Add((room, s.BossId));
                 tokens[Nearest(doors, Where(s)).Id].Add("boss:" + s.BossId);
             }
-            foreach (var l in All<LightDoor>()) tokens[Nearest(doors, Where(l)).Id].Add("light");
+            // The light door needs token "light:<room>", granted by the event of the same name (LightDoor saves its state, so it stays open: tokens never go away).
+            foreach (var l in All<LightDoor>()) tokens[Nearest(doors, Where(l)).Id].Add("light:" + room);
 
             // Areas: doors with the same guards share one. In an arena room every door is its own area, and crossing needs the boss beaten
             // (the arena trigger covers the way between the doors and closes the gates).
             string Key(RoomTransition d) => string.Join(",", tokens[d.Id].OrderBy(t => t)) + (arena ? "@" + d.Id : "");
             var areas = doors.GroupBy(Key).ToDictionary(g => g.Key, g => tokens[g.First().Id]);
-            if (!arena && !areas.ContainsKey("")) areas[""] = new HashSet<string>(); // items sit in the unguarded part of an ordinary room
             var bossId = arena ? Prop(arena, "_bossId").stringValue : null;
             foreach (var a in areas)
             {
@@ -103,12 +103,15 @@ namespace Gene.Tests.EditMode
                 links.Add((room, d.Id, d.TargetRoom, d.TargetDoor));
             }
 
-            string ItemNode(Component c) => Node(room, arena ? Key(Nearest(doors, c.transform.position)) : "");
+            // Items belong to the area of their nearest door, so "shrine behind its own gate" shows up in every room.
+            string ItemNode(Component c) => Node(room, Key(Nearest(doors, c.transform.position)));
             foreach (var c in All<GeneCradle>())
             {
                 _cradles.Add((c.Id, ItemNode(c)));
                 _g.AddCradle(ItemNode(c));
             }
+            var plateAreas = All<LightPlate>().Select(ItemNode).Distinct().ToArray();
+            if (plateAreas.Length > 0) _g.AddEvent("light:" + room, plateAreas, "light:" + room);
             foreach (var s in All<AbilityShrine>())
             {
                 var id = ((AbilityData)Prop(s, "_ability").objectReferenceValue).Id;
@@ -155,13 +158,19 @@ namespace Gene.Tests.EditMode
         [Test]
         public void NoSoftlock_EveryReachableSpotKeepsAWayBackToACradle_InEveryProgressState()
         {
-            var r = _g.Solve();
-            var i = 0;
-            foreach (var state in r.States)
+            // Tokens only grow, so one Solve is a single chain of states. A player may also skip an event (not found yet), so every
+            // chain "all events except X" is checked too: together that covers every area reachable in any of those states.
+            var runs = new List<ProgressionGraph.Result> { _g.Solve() };
+            runs.AddRange(_g.Events.Select(e => _g.Solve(blocked: new[] { e.Name })));
+            foreach (var r in runs)
             {
-                var stuck = _g.Softlocks(state);
-                CollectionAssert.IsEmpty(stuck, $"after {(i == 0 ? "start" : r.Performed[i - 1])} [{string.Join(" ", state)}]: no way back to a cradle from {string.Join(", ", stuck)}");
-                i++;
+                var i = 0;
+                foreach (var state in r.States)
+                {
+                    var stuck = _g.Softlocks(state);
+                    CollectionAssert.IsEmpty(stuck, $"after {(i == 0 ? "start" : r.Performed[i - 1])} [{string.Join(" ", state)}]: no way back to a cradle from {string.Join(", ", stuck)}");
+                    i++;
+                }
             }
         }
 

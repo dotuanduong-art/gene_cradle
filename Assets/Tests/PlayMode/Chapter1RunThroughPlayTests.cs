@@ -10,6 +10,7 @@ using Gene.World;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.Tilemaps;
 using UnityEngine.TestTools;
 
 namespace Gene.Tests.PlayMode
@@ -67,6 +68,20 @@ namespace Gene.Tests.PlayMode
                 hits.Clear();
                 Physics2D.OverlapBox(c.bounds.center, c.bounds.size - new Vector3(0.1f, 0.1f, 0f), 0f, filter, hits);
                 if (hits.Any(h => h.attachedRigidbody != _body)) return true;
+            }
+            return InsideRockCell();
+        }
+
+        // The tilemap composite uses Outlines geometry, so a body dropped fully inside rock overlaps no edge: look at the cells instead.
+        private bool InsideRockCell()
+        {
+            var maps = _rooms.Current.gameObject.scene.GetRootGameObjects().SelectMany(g => g.GetComponentsInChildren<Tilemap>())
+                .Where(m => m.name == "Terrain" || m.name == "Mat").ToList(); // names from RoomBuilder.Layer
+            foreach (var c in _player.GetComponentsInChildren<Collider2D>().Where(c => !c.isTrigger && c.attachedRigidbody == _body))
+            {
+                var b = c.bounds;
+                var points = new[] { b.center, new Vector3(b.min.x, b.min.y), new Vector3(b.min.x, b.max.y), new Vector3(b.max.x, b.min.y), new Vector3(b.max.x, b.max.y) };
+                if (maps.Any(m => points.Any(p => m.HasTile(m.WorldToCell(p))))) return true;
             }
             return false;
         }
