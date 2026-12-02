@@ -152,5 +152,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cbcbf5a62eb3ee3438bcb36fcb502be9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Gene.World::Gene.World.LightDoor
+  _id: 
   _plates: []
   _blocker: {fileID: 4050380897117501257}

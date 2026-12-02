@@ -19,3 +19,5 @@ MonoBehaviour:
   _isoxysShellTime: 1
   _wiwaxiaScaleArmor: 3
   _vauxiaPullSpeed: 2
+  _ctenophoreLureRadius: 5
+  _ctenophoreLureKeep: 1.5
