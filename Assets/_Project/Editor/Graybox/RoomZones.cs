@@ -85,7 +85,16 @@ namespace Gene.Editor
             foreach (var r in RoomGrid.Rects(g, 'X'))
                 Set(b.Stretched(WorldPrefab("ShortcutDoor"), "Blockers", r).GetComponent<ShortcutDoor>(), ("_bossId", b.Def.ShortcutBoss));
 
-            var plates = RoomGrid.Cells(g, 'P').Select(p => b.Instance(WorldPrefab("LightPlate"), "Blockers", new Vector3(p.x + 0.5f, p.y + 0.125f, 0f)).GetComponent<LightPlate>()).ToArray();
+            // Geometry: a plate trigger covers its whole P rectangle (the pit), not just the 1x0.25 sprite at the bottom: the lured jelly only
+            // stops 1.5 tiles from the player and cannot be steered onto a sliver. The visual stays the small sprite at the bottom centre.
+            var plates = RoomGrid.Rects(g, 'P').Select(r =>
+            {
+                var plate = b.Instance(WorldPrefab("LightPlate"), "Blockers", new Vector3(r.X + r.W / 2f, r.Y + 0.125f, 0f));
+                var box = plate.GetComponent<BoxCollider2D>();
+                box.size = new Vector2(r.W, r.H);
+                box.offset = new Vector2(0f, r.H / 2f - 0.125f);
+                return plate.GetComponent<LightPlate>();
+            }).ToArray();
             foreach (var r in RoomGrid.Rects(g, 'L'))
                 Set(b.Stretched(WorldPrefab("LightDoor"), "Blockers", r).GetComponent<LightDoor>(), ("_plates", (Object[])plates), ("_id", "light_" + b.Def.Id));
         }

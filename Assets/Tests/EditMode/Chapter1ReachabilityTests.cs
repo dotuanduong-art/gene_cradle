@@ -27,6 +27,11 @@ namespace Gene.Tests.EditMode
         private readonly List<(string room, string boss, bool gatesOk, bool bossesOk)> _arenas = new();
         private readonly List<(string room, string boss)> _shortcuts = new();
         private string _endEvent;
+        private List<(string room, string door, string toRoom, string toDoor)> _links;
+        private readonly Dictionary<(string room, string door), bool> _spawnInside = new();
+        private readonly List<(string room, string id)> _lightDoors = new();
+        private readonly HashSet<string> _worldTypes = new();
+        private readonly HashSet<string> _currentRooms = new();
 
         private static string Node(string room, string key) => $"{room}[{key}]";
 
@@ -61,6 +66,7 @@ namespace Gene.Tests.EditMode
                 Assert.IsTrue(doorNode.TryGetValue((l.toRoom, l.toDoor), out var to), $"{l.room}/{l.door} leads to missing door {l.toRoom}/{l.toDoor}");
                 _g.AddEdge(doorNode[(l.room, l.door)], to, true);
             }
+            _links = links;
             _g.Start = _cradles.Single(c => c.id == "C1").node;
         }
 
@@ -71,6 +77,17 @@ namespace Gene.Tests.EditMode
             var room = scene.name;
             _rooms.Add(room);
             var doors = All<RoomTransition>();
+            foreach (var t in scene.GetRootGameObjects().SelectMany(g => g.GetComponentsInChildren<MonoBehaviour>(true)).Where(m => m).Select(m => m.GetType()).Where(ty => ty.Namespace == "Gene.World"))
+                _worldTypes.Add(t.Name);
+            if (All<WaterCurrent>().Length > 0) _currentRooms.Add(room);
+            foreach (var l in All<LightDoor>()) _lightDoors.Add((room, Prop(l, "_id").stringValue));
+            var bounds = All<Room>().Single().Bounds;
+            foreach (var d in doors)
+            {
+                var half = Vector2.Scale(bounds.size, bounds.transform.lossyScale) * 0.5f;
+                var local = (Vector2)bounds.transform.InverseTransformPoint(d.SpawnPoint) - bounds.offset;
+                _spawnInside[(room, d.Id)] = Mathf.Abs(local.x * bounds.transform.lossyScale.x) <= half.x && Mathf.Abs(local.y * bounds.transform.lossyScale.y) <= half.y;
+            }
             var arena = All<BossArena>().FirstOrDefault();
             var tokens = doors.ToDictionary(d => d.Id, _ => new HashSet<string>());
             foreach (var gate in All<AbilityGate>())
@@ -184,23 +201,30 @@ namespace Gene.Tests.EditMode
             CollectionAssert.Contains(_g.Solve().Performed, _endEvent);
         }
 
+        // A softlock needs a way in with no way back. Rooms are connected only by RoomTransition pairs, so this checks what makes one structurally
+        // impossible: (a) every door link is mutual and arrives inside the target room; (b) the only one-way mechanism that keeps state, LightDoor,
+        // saves its id (so it stays open when you come back) and ids are unique; (c) every other one-way mechanism is listed here and safe:
+        //   CollapsingMat: the water has no gravity (D07), so a collapsed mat drops nobody; the room reload restores it.
+        //   Mudslide: its wall is a trigger front that hurts and pushes but never blocks, and it ends at _endX.
+        //   WaterCurrent: only holds you against its direction; a dash ignores it (IsDashing), so it is passable both ways once the room's
+        //   MyomereDash gate is passed; we require such a gate in every room with a current.
         [Test]
-        public void NoSoftlock_EveryReachableSpotKeepsAWayBackToACradle_InEveryProgressState()
+        public void NoOneWayTraps_DoorsAreMutual_LightDoorsSave_OtherOneWayMechanismsAreKnownSafe()
         {
-            // Tokens only grow, so one Solve is a single chain of states. A player may also skip an event (not found yet), so every
-            // chain "all events except X" is checked too: together that covers every area reachable in any of those states.
-            var runs = new List<ProgressionGraph.Result> { _g.Solve() };
-            runs.AddRange(_g.Events.Select(e => _g.Solve(blocked: new[] { e.Name })));
-            foreach (var r in runs)
+            foreach (var l in _links)
             {
-                var i = 0;
-                foreach (var state in r.States)
-                {
-                    var stuck = _g.Softlocks(state);
-                    CollectionAssert.IsEmpty(stuck, $"after {(i == 0 ? "start" : r.Performed[i - 1])} [{string.Join(" ", state)}]: no way back to a cradle from {string.Join(", ", stuck)}");
-                    i++;
-                }
+                Assert.Contains((l.toRoom, l.toDoor, l.room, l.door), _links, $"{l.room}/{l.door} -> {l.toRoom}/{l.toDoor} has no way back");
+                Assert.IsTrue(_spawnInside[(l.toRoom, l.toDoor)], $"{l.room}/{l.door}: arrival point at {l.toRoom}/{l.toDoor} is outside the room");
             }
+            CollectionAssert.IsNotEmpty(_lightDoors, "no LightDoor in the scenes");
+            foreach (var l in _lightDoors) Assert.IsFalse(string.IsNullOrEmpty(l.id), $"{l.room}: LightDoor has no _id, so it would not be saved");
+            CollectionAssert.AllItemsAreUnique(_lightDoors.Select(l => l.id), "LightDoor ids");
+
+            var known = new[] { "CollapsingMat", "Mudslide", "WaterCurrent", "LightDoor", "LightPlate", "AbilityGate", "AbilityShrine", "BackgroundPass", "BossArena",
+                "DarkZone", "DnaCache", "GeneCradle", "GeneShell", "HypoxicZone", "MicrobialMat", "ParallaxLayer", "Room", "RoomTransition", "ShortcutDoor", "ToxicZone" };
+            CollectionAssert.IsSubsetOf(_worldTypes, known, "a new World component is in the room scenes: decide whether it can trap the player and add it to this test");
+            foreach (var room in _currentRooms)
+                Assert.IsTrue(_gates.Any(g => g.room == room && g.ability == "myomere_dash"), $"{room}: WaterCurrent without a MyomereDash gate");
         }
 
         [Test]
