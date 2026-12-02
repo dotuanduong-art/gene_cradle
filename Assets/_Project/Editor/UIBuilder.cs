@@ -1,5 +1,7 @@
 using System.IO;
+using Gene.Combat;
 using Gene.UI;
+using Gene.World;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -50,6 +52,7 @@ namespace Gene.Editor
             BuildPause(root.transform, panel);
             BuildChapterEnd(root.transform, panel);
             // UI-2 (HUD), UI-3 (Map, Evolution), UI-4 (Settings): add BuildXxx(root.transform, panel) here.
+            BuildHud(root.transform, panel);
 
             EditorSceneManager.MarkSceneDirty(scene);
             EditorSceneManager.SaveScene(scene);
@@ -67,6 +70,30 @@ namespace Gene.Editor
         private static void BuildPause(Transform root, PanelSettings panel) => AddScreen<PauseScreen>(root, panel, "PauseScreen", OrderPause);
 
         private static void BuildChapterEnd(Transform root, PanelSettings panel) => AddScreen<ChapterEndScreen>(root, panel, "ChapterEndScreen", OrderMenu);
+
+        // The HUD is not a router screen: a UIDocument plus HudController, wired to the player and camera already in Boot.
+        private static void BuildHud(Transform root, PanelSettings panel)
+        {
+            var uxml = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>($"{UiDir}/Hud/Hud.uxml") ?? throw new FileNotFoundException($"{UiDir}/Hud/Hud.uxml");
+            var go = new GameObject("Hud");
+            go.transform.SetParent(root, false);
+            var doc = go.AddComponent<UIDocument>();
+            doc.panelSettings = panel;
+            doc.visualTreeAsset = uxml;
+            doc.sortingOrder = OrderHud;
+            var scene = root.gameObject.scene;
+            var icons = HudIcons.Ensure();
+            Set(go.AddComponent<HudController>(),
+                ("_camera", FindIn<Camera>(scene)), ("_oxygen", FindIn<PlayerOxygen>(scene)), ("_playerHealth", FindIn<PlayerOxygen>(scene).GetComponent<Health>()),
+                ("_heartIcon", icons[0]), ("_dnaIcon", icons[1]), ("_lockIcon", icons[2]), ("_arrowIcon", icons[3]), ("_abilityIcon", icons[4]));
+        }
+
+        private static T FindIn<T>(Scene scene) where T : Component
+        {
+            foreach (var r in scene.GetRootGameObjects())
+                if (r.GetComponentInChildren<T>(true) is { } found) return found;
+            throw new System.InvalidOperationException($"No {typeof(T).Name} in {scene.name}");
+        }
 
         /// <summary>One child GameObject with a UIDocument (shared panel, Screens/&lt;name&gt;.uxml) and the controller T.</summary>
         public static T AddScreen<T>(Transform root, PanelSettings panel, string name, int sortingOrder) where T : UIScreen
