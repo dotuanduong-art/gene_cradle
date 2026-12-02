@@ -26,6 +26,7 @@ namespace Gene.UI
         private static void Reset()
         {
             _changed = null;
+            if (_hooked) LocalizationSettings.SelectedLocaleChanged -= OnLocaleChanged; // domain reload is off: drop last session's hook
             _hooked = false;
         }
 
@@ -33,8 +34,10 @@ namespace Gene.UI
         {
             if (_hooked) return;
             _hooked = true;
-            LocalizationSettings.SelectedLocaleChanged += _ => _changed?.Invoke();
+            LocalizationSettings.SelectedLocaleChanged += OnLocaleChanged;
         }
+
+        private static void OnLocaleChanged(UnityEngine.Localization.Locale _) => _changed?.Invoke();
 
         /// <summary>The text for <paramref name="key"/> in the selected locale; the key itself when missing, so gaps are visible.</summary>
         public static string Get(string key)

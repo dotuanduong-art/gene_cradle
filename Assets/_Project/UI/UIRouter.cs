@@ -76,20 +76,27 @@ namespace Gene.UI
         public void OpenRoot(ScreenId id) => _stack.OpenRoot(id);
 
         /// <summary>Saves, leaves the slot, unloads the room, then shows the title.</summary>
-        public void ReturnToTitle() => StartCoroutine(ReturnToTitleRoutine());
+        private bool _leaving; // menus ignore input while the room unloads (no Resume, no second Back to title)
+
+        public void ReturnToTitle()
+        {
+            if (!_leaving) StartCoroutine(ReturnToTitleRoutine());
+        }
 
         private IEnumerator ReturnToTitleRoutine()
         {
+            _leaving = true;
             _session.EndSession();
             yield return _rooms.Leave();
+            _leaving = false;
             OpenRoot(ScreenId.Title);
         }
 
         // Also the test seam: the same calls the UI actions make.
-        public void Navigate(Vector2Int step) => Top?.Navigate(step);
-        public void Submit() => Top?.Submit();
-        public void Cancel() => Top?.Cancel();
-        public void Tab(int direction) => Top?.Tab(direction);
+        public void Navigate(Vector2Int step) => (_leaving ? null : Top)?.Navigate(step);
+        public void Submit() => (_leaving ? null : Top)?.Submit();
+        public void Cancel() => (_leaving ? null : Top)?.Cancel();
+        public void Tab(int direction) => (_leaving ? null : Top)?.Tab(direction);
 
         private void OnPauseChanged()
         {
