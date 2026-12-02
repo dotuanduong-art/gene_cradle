@@ -27,7 +27,19 @@ namespace Gene.Editor
         public static Object WorldRulesAsset() => Load<Object>($"{Root}/Data/World/WorldRules.asset");
         public static Sprite Placeholder(string file) => Load<Sprite>($"{Root}/Art/_Placeholder/{file}.png");
         public static TileBase TileAsset() => Load<TileBase>($"{Root}/Art/_Placeholder/PH_Tile.asset");
-        public static Sprite TileSprite() => ((Tile)TileAsset()).sprite;
+        public static Sprite TileSprite()
+        {
+            var sprite = ((Tile)TileAsset()).sprite;
+            // Tiled SpriteRenderers need a Full Rect mesh, or Unity warns and may tile wrongly.
+            var importer = (TextureImporter)AssetImporter.GetAtPath(AssetDatabase.GetAssetPath(sprite));
+            var settings = new TextureImporterSettings();
+            importer.ReadTextureSettings(settings);
+            if (settings.spriteMeshType == SpriteMeshType.FullRect) return sprite;
+            settings.spriteMeshType = SpriteMeshType.FullRect;
+            importer.SetTextureSettings(settings);
+            importer.SaveAndReimport();
+            return ((Tile)TileAsset()).sprite;
+        }
 
         /// <summary>Writes a geometric placeholder PNG (Art/_Placeholder/PH_Graybox_*) and returns its sprite.</summary>
         public static Sprite MakePlaceholder(string name, int w, int h, bool ellipse, Color32 color)
