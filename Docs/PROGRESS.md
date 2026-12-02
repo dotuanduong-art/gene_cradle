@@ -54,10 +54,11 @@ PR: task 4 #21, task 5 #22.
 - [x] 4b — thành phần sự kiện: rương DNA, đền năng lực, cửa tắt, thảm sập, bùn H2S, lở bùn, bóng Anomalocaris, bàn/cửa ánh sáng; 4 dòng balance; `Gene/Build World Prefabs`. Làm: implementer (sonnet); phiên chính sửa fixture importer. Review sonnet: đạt. Test: EditMode 101/101, PlayMode 81/81. PR #30.
 - [x] 4c — graybox chương 1: 26 phòng, 0 cửa hỏng, Boot dùng Map_Ch1. Làm: 3 implementer (sonnet) song song (khung+V1, V2+V3, V4+V5). Review sonnet: đạt. Test: EditMode 107/107, PlayMode 81/81. Cần chơi thử: sứa lược V4_03 có dẫn xuống bàn được không; dash qua dòng chảy V2_01; cổng G sát mép đấu trường; bầy Haikouichthys V2_03 có kẹt trong đá; lở bùn V3_03 60–90 s. Còn thiếu: PH xác trôi V5_01, biến thể ngũ giác V4_02.
 
-## Giai đoạn 5 (đang làm)
-- Nhánh `feature/ui-foundation` (đã push): package Localization 1.5.14 (kéo theo Addressables), locale vi/en, bảng chuỗi "UI" rỗng; EditorBuildSettings thêm 2 config object của Localization/Addressables.
-- Nhánh `feature/ui-core` (đã push, CHƯA biên dịch): UI-1 dở dang — GamePause, hitstop tôn trọng pause, action map UI, peek/end session, đếm số lần chết. Còn: Loc + importer CSV, UIRouter, UIBuilder, màn Tiêu đề/Chọn khe/Tạm dừng/Kết thúc chapter, test. Sau đó UI-2 HUD, UI-3 Bản đồ/Bách khoa/Menu tiến hóa, UI-4 Cài đặt chạy song song.
-- AI-chốt cần ghi DECISIONS (D57): phím Tương tác = F / tay cầm B (GDD 4.1 không có); font tạm là font mặc định UI Toolkit, cần chọn font pixel có đủ dấu tiếng Việt.
+## Giai đoạn 5
+- [x] 5a — nền UI (PR #32): package Localization 1.5.14 (kéo theo Addressables), locale vi/en, chuỗi trong `Docs/Localization/UI.csv` (`Gene/Import UI Strings`), assembly Gene.UI (router, GamePause, scaler nguyên lần 640×360), màn Tiêu đề, Chọn khe, Tạm dừng, Kết thúc chapter (`Gene/Build UI`). Làm: implementer (sonnet). Review sonnet: đạt, đã sửa 2 ghi chú. Test: EditMode 133/133, PlayMode 87/87.
+- [x] 5b — HUD, Bản đồ + ghim, Bách khoa, Menu tiến hóa, Cài đặt (5 nhóm, đổi phím, hỗ trợ). Làm: 3 implementer (sonnet) song song; phiên chính sửa 4 lỗi biên dịch sau khi gộp. Review sonnet: đạt. Test: EditMode 167/167, PlayMode 100/100 (2 lần liên tiếp; lần đầu ngay sau khi dựng UI có 7 test lỗi, chạy lại không tái hiện).
+- Cần chơi thử: toàn bộ menu bằng bàn phím và tay cầm, viền tiêu điểm; Về tiêu đề rồi Chơi tiếp; HUD mờ sau 4 s; vòng oxy V4_05/V5; thanh máu boss và vạch pha; mũi tên vỏ gen; mở menu tiến hóa ở ổ gen (F), giữ Enter 1 s để mua; ghim bản đồ; đổi ngôn ngữ; game chậm 70%; giảm sát thương.
+- Còn thiếu: font pixel đủ dấu tiếng Việt; âm thanh UI (chưa có AudioService); số hỗ trợ chưa vào Balance; 15/42 đoạn mô tả bách khoa và 4 dòng sinh học đặc điểm là `TODO(science)`; đổi phím tay cầm; hoạt cảnh biến hình.
 
 ## Task tiếp theo
 - Giai đoạn 4 — graybox V1–V5: nền parallax 5 lớp, thành phần sự kiện (rương DNA, đền năng lực, lối tắt, thảm sập, H2S, lở bùn, bóng Anomalocaris, câu đố ánh sáng), rồi dựng phòng bằng Editor script.

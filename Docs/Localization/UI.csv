@@ -30,3 +30,178 @@ trait.mineral_shell.name,Vỏ khoáng,Mineral shell
 trait.soft_body.name,Thân mềm,Soft body
 trait.lateral_line.name,Đường bên,Lateral line
 trait.bioluminescence.name,Đốm phát sáng,Bioluminescence
+map.title,Bản đồ,Map
+map.hint,Di chuyển con trỏ giữa các phòng · xác nhận để đổi ghim · chuyển tab để đổi vùng,Move the cursor between rooms · confirm to change the pin · switch tab to change region
+map.region.v1,Thềm Nông,Shallow Shelf
+map.region.v2,Rạn Archaeocyath,Archaeocyath Reef
+map.region.v3,Đồng Bằng Thảm Vi Khuẩn,Microbial Mat Plain
+map.region.v4,Phế Tích Ngũ Giác,Pentagon Ruins
+map.region.v5,Vực Thiếu Oxy,Low-Oxygen Abyss
+map.pin.none,Không có ghim,No pin
+map.pin.secret,Ô bí mật,Secret
+map.pin.enemy,Quái khó,Hard enemy
+map.pin.dna,DNA,DNA
+map.pin.note,Ghi chú,Note
+map.pin.door,Cửa bị chặn,Blocked door
+map.pin.ability,Năng lực,Ability
+map.info,{0} · Ghim {1}/{2},{0} · Pins {1}/{2}
+map.pins.full,Đã đạt số ghim tối đa của chapter,Pin limit for this chapter reached
+bestiary.title,Bách khoa,Bestiary
+bestiary.tab.creatures,Sinh vật,Creatures
+bestiary.tab.reliefs,Phù điêu,Reliefs
+bestiary.tab.memories,Ký ức,Memories
+bestiary.empty,Chưa có,Nothing yet
+bestiary.hint,Chuyển tab để đổi mục · bản đồ để đóng,Switch tab to change section · map button to close
+bestiary.unknown,Chưa đủ dữ liệu,Not enough data yet
+bestiary.kills,Đã hạ: {0},Defeated: {0}
+bestiary.haikouichthys_wild.name,Haikouichthys,Haikouichthys
+bestiary.haikouichthys_wild.period,Kỷ Cambri · khoảng 520 triệu năm trước,Cambrian · about 520 million years ago
+bestiary.haikouichthys_wild.desc1,Một trong những sinh vật giống cá sớm nhất.,One of the earliest fish-like animals.
+bestiary.haikouichthys_wild.desc2,"Dài khoảng 2,5 cm.",About 2.5 cm long.
+bestiary.haikouichthys_wild.desc3,Có hộp sọ rõ ràng.,It had a clear skull.
+bestiary.marrella.name,Marrella,Marrella
+bestiary.marrella.period,Kỷ Cambri,Cambrian
+bestiary.marrella.desc1,Chân khớp nhỏ.,A small arthropod.
+bestiary.marrella.desc2,Rất phổ biến ở Burgess Shale.,Very common in the Burgess Shale.
+bestiary.marrella.desc3,TODO(science),TODO(science)
+bestiary.trilobite.name,Trilobita,Trilobita
+bestiary.trilobite.period,Kỷ Cambri,Cambrian
+bestiary.trilobite.desc1,Bọ ba thùy có vỏ khoáng cứng.,Trilobites had a hard mineral shell.
+bestiary.trilobite.desc2,Có thể khó bị Anomalocaris cắn vỡ.,It may have been hard for Anomalocaris to bite through.
+bestiary.trilobite.desc3,TODO(science),TODO(science)
+bestiary.ottoia.name,Ottoia,Ottoia
+bestiary.ottoia.period,Kỷ Cambri,Cambrian
+bestiary.ottoia.desc1,Giun priapulid đào hang trong bùn.,A priapulid worm that burrowed in mud.
+bestiary.ottoia.desc2,TODO(science),TODO(science)
+bestiary.ottoia.desc3,TODO(science),TODO(science)
+bestiary.hallucigenia.name,Hallucigenia,Hallucigenia
+bestiary.hallucigenia.period,Kỷ Cambri,Cambrian
+bestiary.hallucigenia.desc1,Thân dài với hai hàng gai trên lưng.,A long body with two rows of spines on its back.
+bestiary.hallucigenia.desc2,Họ hàng với giun nhung ngày nay.,A relative of today's velvet worms.
+bestiary.hallucigenia.desc3,Từng bị phục dựng lộn ngược.,It was once reconstructed upside down.
+bestiary.wiwaxia.name,Wiwaxia,Wiwaxia
+bestiary.wiwaxia.period,Kỷ Cambri,Cambrian
+bestiary.wiwaxia.desc1,Thân hình bầu dục.,An oval body.
+bestiary.wiwaxia.desc2,Lưng phủ vảy và có hai hàng gai.,Its back was covered in scales and two rows of spines.
+bestiary.wiwaxia.desc3,TODO(science),TODO(science)
+bestiary.opabinia.name,Opabinia,Opabinia
+bestiary.opabinia.period,Kỷ Cambri,Cambrian
+bestiary.opabinia.desc1,Có năm mắt.,It had five eyes.
+bestiary.opabinia.desc2,Có một vòi dài như vòi voi.,It had a long trunk-like proboscis.
+bestiary.opabinia.desc3,TODO(science),TODO(science)
+bestiary.hurdia.name,Hurdia,Hurdia
+bestiary.hurdia.period,Kỷ Cambri,Cambrian
+bestiary.hurdia.desc1,Một radiodont săn mồi.,A predatory radiodont.
+bestiary.hurdia.desc2,Vỏ đầu ba mảnh nhô ra phía trước.,A three-part head shield that projected forward.
+bestiary.hurdia.desc3,TODO(science),TODO(science)
+bestiary.amplectobelua.name,Amplectobelua,Amplectobelua
+bestiary.amplectobelua.period,Kỷ Cambri · Chengjiang,Cambrian · Chengjiang
+bestiary.amplectobelua.desc1,Họ hàng của Anomalocaris ở Chengjiang.,A relative of Anomalocaris from Chengjiang.
+bestiary.amplectobelua.desc2,Nhỏ hơn Anomalocaris nhưng vẫn là kẻ săn mồi.,Smaller than Anomalocaris but still a predator.
+bestiary.amplectobelua.desc3,TODO(science),TODO(science)
+bestiary.anomalocaris.name,Anomalocaris,Anomalocaris
+bestiary.anomalocaris.period,Kỷ Cambri,Cambrian
+bestiary.anomalocaris.desc1,Dài tới khoảng 1 m.,Up to about 1 m long.
+bestiary.anomalocaris.desc2,Mắt kép có hơn 16.000 thấu kính.,Its compound eyes had over 16 000 lenses.
+bestiary.anomalocaris.desc3,Nhìn được gần 360 độ.,It could see almost all the way around.
+bestiary.ctenophore.name,Ctenophora,Ctenophora
+bestiary.ctenophore.period,Kỷ Cambri,Cambrian
+bestiary.ctenophore.desc1,Tên thường gọi là sứa lược.,Commonly called comb jellies.
+bestiary.ctenophore.desc2,TODO(science),TODO(science)
+bestiary.ctenophore.desc3,TODO(science),TODO(science)
+bestiary.isoxys.name,Isoxys,Isoxys
+bestiary.isoxys.period,Kỷ Cambri,Cambrian
+bestiary.isoxys.desc1,Chân khớp có vỏ hai mảnh.,An arthropod with a two-part shell.
+bestiary.isoxys.desc2,TODO(science),TODO(science)
+bestiary.isoxys.desc3,TODO(science),TODO(science)
+bestiary.leanchoilia.name,Leanchoilia,Leanchoilia
+bestiary.leanchoilia.period,Kỷ Cambri,Cambrian
+bestiary.leanchoilia.desc1,Chân khớp có phần phụ dài ở phía trước.,An arthropod with long appendages at the front.
+bestiary.leanchoilia.desc2,TODO(science),TODO(science)
+bestiary.leanchoilia.desc3,TODO(science),TODO(science)
+bestiary.vauxia.name,Vauxia,Vauxia
+bestiary.vauxia.period,Kỷ Cambri,Cambrian
+bestiary.vauxia.desc1,Bọt biển của Burgess Shale.,A sponge from the Burgess Shale.
+bestiary.vauxia.desc2,TODO(science),TODO(science)
+bestiary.vauxia.desc3,TODO(science),TODO(science)
+evo.title,Tiến hóa,Evolve
+evo.hint,Giữ nút xác nhận để tiến hóa,Hold confirm to evolve
+evo.dna,DNA: {0},DNA: {0}
+evo.row.equipped,{0} · đang dùng,{0} · equipped
+evo.row.owned,{0} · đã sở hữu,{0} · owned
+evo.row.cost,{0} · {1} DNA,{0} · {1} DNA
+evo.slot,{0}: {1},{0}: {1}
+evo.slot.Weapon,Vũ khí,Weapon
+evo.slot.Defense,Phòng thủ,Defense
+evo.slot.Sense,Giác quan,Sense
+evo.slot.empty,Trống,Empty
+evo.abilities,Năng lực: {0},Abilities: {0}
+evo.abilities.none,chưa có,none yet
+evo.stat.none,Không đổi chỉ số,No change to stats
+evo.stat.swim,Tốc độ bơi: ×{0} → ×{1},Swim speed: ×{0} → ×{1}
+evo.stat.armor,Giáp: {0} → {1},Armor: {0} → {1}
+evo.stat.bite,Sát thương cắn: {0} → {1},Bite damage: {0} → {1}
+evo.stat.dash,Bất tử khi lao: +{0} → +{1} giây,Dash invulnerability: +{0} → +{1} s
+evo.stat.light,Bán kính sáng: {0} → {1} ô,Light radius: {0} → {1} cells
+evo.stat.leech,Hút sinh khối: {0} → {1},Biomass leech: {0} → {1}
+evo.stat.spine,Sát thương gai: {0} → {1},Spine damage: {0} → {1}
+evo.action.equipped,Đang trang bị,Equipped
+evo.action.equip,Giữ để trang bị,Hold to equip
+evo.action.buy,Giữ để mua và trang bị ({0} DNA),Hold to buy and equip ({0} DNA)
+evo.action.needdna,Thiếu {0} DNA,Missing {0} DNA
+evo.trait.dorsal_spines.bio,Hallucigenia có hai hàng gai trên lưng.,Hallucigenia had two rows of spines on its back.
+evo.trait.jaw_teeth.bio,TODO(science),TODO(science)
+evo.trait.mineral_shell.bio,Bọ ba thùy có vỏ khoáng cứng.,Trilobites had a hard mineral shell.
+evo.trait.soft_body.bio,TODO(science),TODO(science)
+evo.trait.lateral_line.bio,TODO(science),TODO(science)
+evo.trait.bioluminescence.bio,TODO(science),TODO(science)
+ability.myomere_dash.name,Bứt cơ,Myomere dash
+ability.compound_eye.name,Mắt kép,Compound eye
+ability.burrow.name,Đào bùn,Mud burrow
+ability.extended_gills.name,Mang mở rộng,Extended gills
+settings.title,Cài đặt,Settings
+settings.hint,Trái/phải: đổi giá trị. Q/E: đổi nhóm.,Left/right: change value. Q/E: switch group.
+settings.back,Quay lại,Back
+settings.group.audio,Âm thanh,Audio
+settings.group.video,Hình ảnh,Video
+settings.group.controls,Điều khiển,Controls
+settings.group.language,Ngôn ngữ,Language
+settings.group.assist,Hỗ trợ,Assist
+settings.on,Bật,On
+settings.off,Tắt,Off
+settings.unlimited,Không giới hạn,Unlimited
+settings.press.key,Nhấn phím...,Press a key...
+settings.master,Âm lượng chung,Master volume
+settings.music,Nhạc,Music
+settings.sfx,Hiệu ứng,Effects
+settings.ambient,Âm nền,Ambient
+settings.subtitles,Phụ đề âm thanh,Sound subtitles
+settings.fullscreen,Toàn màn hình,Fullscreen
+settings.resolution,Độ phân giải,Resolution
+settings.vsync,VSync,VSync
+settings.fps,Giới hạn FPS,FPS cap
+settings.shake,Rung màn,Screen shake
+settings.flash,Nháy sáng,Flashes
+settings.rumble,Rung tay cầm,Controller rumble
+settings.holddash,Giữ để dash,Hold to dash
+settings.resetkeys,Đặt lại phím,Reset keys
+settings.key.Move.Up,Di chuyển lên,Move up
+settings.key.Move.Down,Di chuyển xuống,Move down
+settings.key.Move.Left,Di chuyển trái,Move left
+settings.key.Move.Right,Di chuyển phải,Move right
+settings.key.Bite,Cắn,Bite
+settings.key.Dash,Dash,Dash
+settings.key.Pause,Tạm dừng,Pause
+settings.key.Map,Bản đồ,Map
+settings.key.Interact,Tương tác,Interact
+settings.language,Ngôn ngữ,Language
+settings.lang.vi,Tiếng Việt,Tiếng Việt
+settings.lang.en,English,English
+settings.halfdamage,Nhận một nửa sát thương,Take half damage
+settings.oxygenoff,Tắt đồng hồ oxy và cái lạnh,No oxygen or cold timer
+settings.slow,Làm chậm game (70%),Slow game (70%)
+settings.colorblind,Chế độ màu,Colour mode
+settings.cb.0,Tắt,Off
+settings.cb.1,Mù màu đỏ,Protanopia
+settings.cb.2,Mù màu lục,Deuteranopia
+settings.cb.3,Mù màu lam,Tritanopia

@@ -37,6 +37,8 @@ namespace Gene.UI
         public bool HasOpenScreen => _stack.Count > 0;
         public bool IsRegistered(ScreenId id) => _stack.IsRegistered(id);
         public bool IsOpen(ScreenId id) => _stack.IsOpen(id);
+        /// <summary>The UI map's Submit key or button is down right now (hold-to-confirm reads it).</summary>
+        public bool SubmitHeld => _ui.FindAction("Submit", true).IsPressed();
 
         private void Awake()
         {

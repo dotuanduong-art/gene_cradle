@@ -10,5 +10,6 @@ namespace Gene.UI
         Settings,
         Map,
         Evolution,
+        Bestiary,
     }
 }

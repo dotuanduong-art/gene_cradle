@@ -125,6 +125,14 @@ namespace Gene.Evolution
         /// </summary>
         public TraitStats Stats => _stats ??= TraitStats.From(StatSources());
 
+        /// <summary>The stats the player would have with <paramref name="trait"/> equipped in its slot (menu preview; changes nothing).</summary>
+        public TraitStats StatsIf(TraitData trait)
+        {
+            if (!CanEquip(trait)) return Stats;
+            var kept = StatSources().Where(s => !CanEquip(s.Item1) || s.Item1.Slot != trait.Slot);
+            return TraitStats.From(kept.Append((trait, 1f)));
+        }
+
         private IEnumerable<(TraitData, float)> StatSources()
         {
             foreach (var id in Data.EquippedTraits)

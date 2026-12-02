@@ -142,6 +142,706 @@ MonoBehaviour:
     m_Localized: Bioluminescence
     m_Metadata:
       m_Items: []
+  - m_Id: 149087368921088
+    m_Localized: Map
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475520
+    m_Localized: "Move the cursor between rooms \xB7 confirm to change the pin \xB7 switch tab to change region"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475521
+    m_Localized: Shallow Shelf
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475522
+    m_Localized: Archaeocyath Reef
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475523
+    m_Localized: Microbial Mat Plain
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475524
+    m_Localized: Pentagon Ruins
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475525
+    m_Localized: Low-Oxygen Abyss
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475526
+    m_Localized: No pin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475527
+    m_Localized: Secret
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475528
+    m_Localized: Hard enemy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475529
+    m_Localized: DNA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475530
+    m_Localized: Note
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475531
+    m_Localized: Blocked door
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475532
+    m_Localized: Ability
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475533
+    m_Localized: "{0} \xB7 Pins {1}/{2}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475534
+    m_Localized: Pin limit for this chapter reached
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475535
+    m_Localized: Bestiary
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475536
+    m_Localized: Creatures
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475537
+    m_Localized: Reliefs
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475538
+    m_Localized: Memories
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475539
+    m_Localized: Nothing yet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475540
+    m_Localized: "Switch tab to change section \xB7 map button to close"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475541
+    m_Localized: Not enough data yet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475542
+    m_Localized: 'Defeated: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475543
+    m_Localized: Haikouichthys
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475544
+    m_Localized: "Cambrian \xB7 about 520 million years ago"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475545
+    m_Localized: One of the earliest fish-like animals.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475546
+    m_Localized: About 2.5 cm long.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475547
+    m_Localized: It had a clear skull.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475548
+    m_Localized: Marrella
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475549
+    m_Localized: Cambrian
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475550
+    m_Localized: A small arthropod.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475551
+    m_Localized: Very common in the Burgess Shale.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475552
+    m_Localized: TODO(science)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475553
+    m_Localized: Trilobita
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475554
+    m_Localized: Cambrian
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475555
+    m_Localized: Trilobites had a hard mineral shell.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475556
+    m_Localized: It may have been hard for Anomalocaris to bite through.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475557
+    m_Localized: TODO(science)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475558
+    m_Localized: Ottoia
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475559
+    m_Localized: Cambrian
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475560
+    m_Localized: A priapulid worm that burrowed in mud.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475561
+    m_Localized: TODO(science)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475562
+    m_Localized: TODO(science)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475563
+    m_Localized: Hallucigenia
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475564
+    m_Localized: Cambrian
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475565
+    m_Localized: A long body with two rows of spines on its back.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475566
+    m_Localized: A relative of today's velvet worms.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475567
+    m_Localized: It was once reconstructed upside down.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475568
+    m_Localized: Wiwaxia
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475569
+    m_Localized: Cambrian
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475570
+    m_Localized: An oval body.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475571
+    m_Localized: Its back was covered in scales and two rows of spines.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475572
+    m_Localized: TODO(science)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475573
+    m_Localized: Opabinia
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475574
+    m_Localized: Cambrian
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475575
+    m_Localized: It had five eyes.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475576
+    m_Localized: It had a long trunk-like proboscis.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475577
+    m_Localized: TODO(science)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475578
+    m_Localized: Hurdia
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475579
+    m_Localized: Cambrian
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475580
+    m_Localized: A predatory radiodont.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475581
+    m_Localized: A three-part head shield that projected forward.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475582
+    m_Localized: TODO(science)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475583
+    m_Localized: Amplectobelua
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475584
+    m_Localized: "Cambrian \xB7 Chengjiang"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475585
+    m_Localized: A relative of Anomalocaris from Chengjiang.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475586
+    m_Localized: Smaller than Anomalocaris but still a predator.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475587
+    m_Localized: TODO(science)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475588
+    m_Localized: Anomalocaris
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475589
+    m_Localized: Cambrian
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475590
+    m_Localized: Up to about 1 m long.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475591
+    m_Localized: Its compound eyes had over 16 000 lenses.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475592
+    m_Localized: It could see almost all the way around.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475593
+    m_Localized: Ctenophora
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475594
+    m_Localized: Cambrian
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475595
+    m_Localized: Commonly called comb jellies.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475596
+    m_Localized: TODO(science)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475597
+    m_Localized: TODO(science)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475598
+    m_Localized: Isoxys
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475599
+    m_Localized: Cambrian
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475600
+    m_Localized: An arthropod with a two-part shell.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475601
+    m_Localized: TODO(science)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475602
+    m_Localized: TODO(science)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475603
+    m_Localized: Leanchoilia
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475604
+    m_Localized: Cambrian
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475605
+    m_Localized: An arthropod with long appendages at the front.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475606
+    m_Localized: TODO(science)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475607
+    m_Localized: TODO(science)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475608
+    m_Localized: Vauxia
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475609
+    m_Localized: Cambrian
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475610
+    m_Localized: A sponge from the Burgess Shale.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475611
+    m_Localized: TODO(science)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475612
+    m_Localized: TODO(science)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475613
+    m_Localized: Evolve
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475614
+    m_Localized: Hold confirm to evolve
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475615
+    m_Localized: 'DNA: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475616
+    m_Localized: "{0} \xB7 equipped"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475617
+    m_Localized: "{0} \xB7 owned"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475618
+    m_Localized: "{0} \xB7 {1} DNA"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475619
+    m_Localized: '{0}: {1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475620
+    m_Localized: Weapon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475621
+    m_Localized: Defense
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475622
+    m_Localized: Sense
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475623
+    m_Localized: Empty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475624
+    m_Localized: 'Abilities: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475625
+    m_Localized: none yet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475626
+    m_Localized: No change to stats
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475627
+    m_Localized: "Swim speed: \xD7{0} \u2192 \xD7{1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475628
+    m_Localized: "Armor: {0} \u2192 {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475629
+    m_Localized: "Bite damage: {0} \u2192 {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475630
+    m_Localized: "Dash invulnerability: +{0} \u2192 +{1} s"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475631
+    m_Localized: "Light radius: {0} \u2192 {1} cells"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475632
+    m_Localized: "Biomass leech: {0} \u2192 {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475633
+    m_Localized: "Spine damage: {0} \u2192 {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475634
+    m_Localized: Equipped
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475635
+    m_Localized: Hold to equip
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475636
+    m_Localized: Hold to buy and equip ({0} DNA)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475637
+    m_Localized: Missing {0} DNA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475638
+    m_Localized: Hallucigenia had two rows of spines on its back.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475639
+    m_Localized: TODO(science)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475640
+    m_Localized: Trilobites had a hard mineral shell.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475641
+    m_Localized: TODO(science)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475642
+    m_Localized: TODO(science)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475643
+    m_Localized: TODO(science)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475644
+    m_Localized: Myomere dash
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475645
+    m_Localized: Compound eye
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475646
+    m_Localized: Mud burrow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475647
+    m_Localized: Extended gills
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475648
+    m_Localized: Settings
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475649
+    m_Localized: 'Left/right: change value. Q/E: switch group.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475650
+    m_Localized: Back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475651
+    m_Localized: Audio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475652
+    m_Localized: Video
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475653
+    m_Localized: Controls
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475654
+    m_Localized: Language
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475655
+    m_Localized: Assist
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475656
+    m_Localized: On
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475657
+    m_Localized: Off
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475658
+    m_Localized: Unlimited
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475659
+    m_Localized: Press a key...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475660
+    m_Localized: Master volume
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475661
+    m_Localized: Music
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475662
+    m_Localized: Effects
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475663
+    m_Localized: Ambient
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475664
+    m_Localized: Sound subtitles
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475665
+    m_Localized: Fullscreen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475666
+    m_Localized: Resolution
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475667
+    m_Localized: VSync
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475668
+    m_Localized: FPS cap
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475669
+    m_Localized: Screen shake
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475670
+    m_Localized: Flashes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475671
+    m_Localized: Controller rumble
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475672
+    m_Localized: Hold to dash
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475673
+    m_Localized: Reset keys
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475674
+    m_Localized: Move up
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475675
+    m_Localized: Move down
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475676
+    m_Localized: Move left
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475677
+    m_Localized: Move right
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475678
+    m_Localized: Bite
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475679
+    m_Localized: Dash
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475680
+    m_Localized: Pause
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475681
+    m_Localized: Map
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475682
+    m_Localized: Interact
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475683
+    m_Localized: Language
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475684
+    m_Localized: "Ti\u1EBFng Vi\u1EC7t"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475685
+    m_Localized: English
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475686
+    m_Localized: Take half damage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475687
+    m_Localized: No oxygen or cold timer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475688
+    m_Localized: Slow game (70%)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475689
+    m_Localized: Colour mode
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475690
+    m_Localized: Off
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475691
+    m_Localized: Protanopia
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475692
+    m_Localized: Deuteranopia
+    m_Metadata:
+      m_Items: []
+  - m_Id: 149087402475693
+    m_Localized: Tritanopia
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

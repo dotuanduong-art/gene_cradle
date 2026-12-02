@@ -15,6 +15,8 @@ namespace Gene.Combat
         public bool IsDead => Model.IsDead;
         /// <summary>When set and it returns true for a hit, the hit is stopped completely: no damage, no push, no Damaged (Blocked is raised).</summary>
         public System.Func<DamageInfo, bool> Blocks { get; set; }
+        /// <summary>Multiplier on incoming damage; 1 = off (identity). The assist option sets it on the player only.</summary>
+        public float DamageScale { get; set; } = 1f;
 
         public void Init(int max, float invulnTime, float knockbackSpeed)
         {
@@ -35,7 +37,7 @@ namespace Gene.Combat
                 return;
             }
 
-            var result = Model.TakeDamage(info.Amount, Time.time);
+            var result = Model.TakeDamage(DamageScale < 1f ? HealthModel.Scale(info.Amount, DamageScale) : info.Amount, Time.time);
             if (result == HitResult.Ignored) return;
 
             if (_body && _knockbackSpeed > 0f && info.Direction != Vector2.zero && _body.bodyType == RigidbodyType2D.Dynamic) // no direction (suffocation): no push

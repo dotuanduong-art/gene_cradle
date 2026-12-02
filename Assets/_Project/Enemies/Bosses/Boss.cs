@@ -36,6 +36,8 @@ namespace Gene.Enemies
         public Hurtbox Target { get; private set; }
         public int Phase { get; private set; } = 1;
         public bool IsEngaged => _running != null;
+        /// <summary>For the HUD boss bar.</summary>
+        public Health Vitals => Health;
         public bool IsStunned => Time.time < _stunnedUntil;
         protected Rigidbody2D Body { get; private set; }
         protected Health Health { get; private set; }
@@ -73,8 +75,13 @@ namespace Gene.Enemies
         public void Engage(Hurtbox target)
         {
             Target = target;
-            _running ??= StartCoroutine(Run());
+            if (_running != null) return;
+            _running = StartCoroutine(Run());
+            _bus.Raise(new BossEngaged(this));
         }
+
+        /// <summary>Health fractions where a later phase starts (event-started phases, negative, are left out); the HUD draws a tick at each.</summary>
+        public float[] PhaseThresholds() => _attacks.Where(a => a.FromHealth > 0f && a.FromHealth < 1f).Select(a => a.FromHealth).Distinct().ToArray();
 
         private IEnumerator Run()
         {
