@@ -8,10 +8,15 @@ namespace Gene.Tests.PlayMode
     {
         private readonly Keyboard _keyboard = InputSystem.AddDevice<Keyboard>();
         private readonly InputSettings.EditorInputBehaviorInPlayMode _editorBehavior = InputSystem.settings.editorInputBehaviorInPlayMode;
+        private readonly InputSettings.BackgroundBehavior _background = InputSystem.settings.backgroundBehavior;
 
-        // By default keyboards only reach Play Mode while the Game view has focus; a test run usually has none (headless, or another window in front).
-        public TestKeys() =>
+        // By default keyboards only reach Play Mode while the Game view has focus, and are disabled while the Editor is not the
+        // foreground app; a test run usually has neither (headless, or another window in front).
+        public TestKeys()
+        {
             InputSystem.settings.editorInputBehaviorInPlayMode = InputSettings.EditorInputBehaviorInPlayMode.AllDeviceInputAlwaysGoesToGameView;
+            InputSystem.settings.backgroundBehavior = InputSettings.BackgroundBehavior.IgnoreFocus;
+        }
 
         public void Hold(params Key[] keys)
         {
@@ -26,6 +31,7 @@ namespace Gene.Tests.PlayMode
         {
             InputSystem.RemoveDevice(_keyboard);
             InputSystem.settings.editorInputBehaviorInPlayMode = _editorBehavior;
+            InputSystem.settings.backgroundBehavior = _background;
         }
     }
 }
