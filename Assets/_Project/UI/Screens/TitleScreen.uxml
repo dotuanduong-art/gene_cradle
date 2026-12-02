@@ -1,0 +1,10 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/_Project/UI/Styles/UI.uss" />
+    <ui:VisualElement class="screen">
+        <ui:Label text="#title.name" class="heading" />
+        <ui:Button name="btn-continue" text="#title.continue" class="btn" />
+        <ui:Button name="btn-new" text="#title.new" class="btn" />
+        <ui:Button name="btn-settings" text="#title.settings" class="btn" />
+        <ui:Button name="btn-quit" text="#title.quit" class="btn" />
+    </ui:VisualElement>
+</ui:UXML>

@@ -38,7 +38,17 @@ namespace Gene.World
         /// <summary>Between death (or loading) and waking at the cradle.</summary>
         public bool IsRespawning => _respawning;
         /// <summary>Folder of the save slots; tests point it elsewhere before starting.</summary>
-        public string SaveDirectory { get; set; }
+        public string SaveDirectory
+        {
+            get => _saveDirectory;
+            set
+            {
+                _saveDirectory = value;
+                _store = null; // the next read opens the new folder (the title may have peeked at the old one)
+            }
+        }
+
+        private string _saveDirectory;
 
         private void Awake()
         {

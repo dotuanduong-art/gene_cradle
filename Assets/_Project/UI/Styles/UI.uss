@@ -1,0 +1,120 @@
+/*
+ * Shared menu styles. Layout is drawn for 640x360 UI pixels; UIScaler scales the panel by a whole number.
+ * Colours: ArtBible section 3 (interactable #8FE3FF, danger #D9434B, collectible #F5D547) on a dark ground.
+ * Text sizes are multiples of 8.
+ * TODO(art): the default UI Toolkit font is used (it covers Vietnamese). A pixel font is a later art decision.
+ */
+
+.screen {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    align-items: center;
+    justify-content: center;
+    background-color: rgb(16, 30, 43);
+    color: rgb(232, 240, 247);
+    font-size: 16px;
+}
+
+.overlay {
+    background-color: rgba(16, 30, 43, 0.85);
+}
+
+.heading {
+    font-size: 32px;
+    margin-bottom: 16px;
+    color: rgb(143, 227, 255);
+    -unity-text-align: middle-center;
+}
+
+.text {
+    font-size: 16px;
+    margin: 2px 0;
+    -unity-text-align: middle-center;
+}
+
+.text-small {
+    font-size: 8px;
+    color: rgb(168, 184, 198);
+}
+
+.column {
+    align-items: center;
+}
+
+/* Every press: 0.1 s scale/translate (UIUX section 4). Keyboard and pad presses add .pressed from code. */
+.btn {
+    width: 200px;
+    height: 24px;
+    margin: 4px 0;
+    padding: 0;
+    border-radius: 0;
+    border-width: 1px;
+    border-color: rgba(143, 227, 255, 0);
+    background-color: rgb(31, 52, 71);
+    color: rgb(232, 240, 247);
+    font-size: 16px;
+    -unity-text-align: middle-center;
+    transition-property: scale, translate, background-color;
+    transition-duration: 0.1s;
+}
+
+/* Focus ring: 1 px interactable colour, always visible (UIUX section 4). */
+.btn:focus {
+    border-color: rgb(143, 227, 255);
+    background-color: rgb(43, 72, 98);
+}
+
+.btn:hover {
+    background-color: rgb(43, 72, 98);
+}
+
+.btn:active,
+.btn.pressed {
+    scale: 0.95 0.95;
+    translate: 0 1px;
+}
+
+.btn:disabled {
+    opacity: 0.4;
+}
+
+.btn.danger {
+    color: rgb(217, 67, 75);
+}
+
+.slot {
+    width: 360px;
+    height: 56px;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 0 8px;
+}
+
+.slot-title {
+    font-size: 16px;
+    color: rgb(143, 227, 255);
+}
+
+.slot-info {
+    font-size: 8px;
+    color: rgb(168, 184, 198);
+}
+
+.row {
+    flex-direction: row;
+}
+
+.row .btn {
+    width: 96px;
+    margin: 4px;
+}
+
+.stat {
+    font-size: 16px;
+    margin: 4px 0;
+    color: rgb(245, 213, 71);
+}
