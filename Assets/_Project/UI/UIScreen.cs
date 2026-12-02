@@ -147,10 +147,10 @@ namespace Gene.UI
             Root.RegisterCallback<NavigationSubmitEvent>(e => { if (!_synthetic) Swallow(e); }, TrickleDown.TrickleDown);
         }
 
-        private static void Swallow(EventBase e)
+        private void Swallow(EventBase e)
         {
             e.StopPropagation();
-            e.PreventDefault();
+            Root.focusController?.IgnoreEvent(e); // stops the built-in focus move
         }
     }
 }
