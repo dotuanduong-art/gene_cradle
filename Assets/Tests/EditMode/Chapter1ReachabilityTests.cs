@@ -121,7 +121,8 @@ namespace Gene.Tests.EditMode
             _arenas.Add((room, bossId, gatesProp.arraySize > 0 && Enumerable.Range(0, gatesProp.arraySize).All(i => gatesProp.GetArrayElementAtIndex(i).objectReferenceValue),
                 bossesProp.arraySize > 0 && Enumerable.Range(0, bossesProp.arraySize).All(i => bossesProp.GetArrayElementAtIndex(i).objectReferenceValue)));
             var name = "arena:" + bossId;
-            _g.AddEvent(name, areas.Keys.Select(k => Node(room, k)), reward ? new[] { "boss:" + bossId, "ab:" + reward.Id } : new[] { "boss:" + bossId });
+            // The fight starts only from a door the player can walk in through: a guarded door (shortcut blocker) is a pocket outside the arena.
+            _g.AddEvent(name, areas.Where(a => a.Value.Count == 0).Select(a => Node(room, a.Key)), reward ? new[] { "boss:" + bossId, "ab:" + reward.Id } : new[] { "boss:" + bossId });
             if (Prop(arena, "_endsChapter").boolValue) _endEvent = name;
         }
 
