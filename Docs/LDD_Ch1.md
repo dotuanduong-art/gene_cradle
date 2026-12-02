@@ -72,7 +72,7 @@ Chapter 1 có 14 loại kẻ địch: 5 creep để farm, 5 quái thường, 3 e
 
 Năng lực chia làm hai lớp. **Bốn năng lực chìa khóa** là bắt buộc và dùng để chặn đường đi (gating). **Các đặc điểm nhánh** do người chơi chọn, tạo ra lối chơi khác nhau nhưng không bao giờ chặn đường chính.
 
-**Dạng khởi đầu (Ấu thể):** sinh vật dây sống dài 2–3 cm, lấy hình mẫu Haikouichthys. Bơi 8 hướng, cắn (đòn cận chiến), lao ngắn. Máu khởi đầu: 5 đơn vị.
+**Dạng khởi đầu (Mẫu Lỗi):** theo D54, một mẫu gen lỗi mang gen Elder Thing, nhỏ cỡ 2–3 cm (sprite ~48×24 px, D60), không bắt buộc giống một loài cổ đại cụ thể (thiết kế theo `Docs/Refs/locked/01_hero_A.png`). Bơi 8 hướng, cắn (đòn cận chiến), lao ngắn. Máu khởi đầu: 5 đơn vị.
 
 **Năng lực chìa khóa (theo thứ tự nhận)**
 

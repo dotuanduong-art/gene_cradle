@@ -159,7 +159,7 @@ Game render ở độ phân giải nội bộ 640×360, với ô tile 16×16 px.
 
 | Loại | Kích thước (px) | Ghi chú |
 | --- | --- | --- |
-| Nhân vật | Theo Art Bible mục 4: mở đầu 12×12, Cambri 24×12, Devon 40×16, Phấn trắng 24×16, Băng hà 24×40 | Art Bible là chuẩn. Chapter 1 nhỏ cố ý để thấy mình yếu |
+| Nhân vật | Theo Art Bible mục 4: mở đầu 12×12, Cambri 48×24 (D60), Devon 40×16, Phấn trắng 24×16, Băng hà 24×40 | Art Bible là chuẩn. Chapter 1 nhỏ cố ý để thấy mình yếu |
 | Creep | 8×8 đến 16×16 | Đọc được ngay từ bóng đen |
 | Quái thường | 16×16 đến 48×32 |  |
 | Elite / mini-boss | 48×48 đến 96×96 |  |
