@@ -1,0 +1,14 @@
+{
+    "name": "Gene.UI",
+    "rootNamespace": "",
+    "references": ["Gene.Core", "Gene.Combat", "Gene.Evolution", "Gene.Enemies", "Gene.Player", "Gene.World", "Unity.InputSystem", "Unity.Localization"],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

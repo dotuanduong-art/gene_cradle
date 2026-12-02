@@ -48,6 +48,23 @@ namespace Gene.World
         /// <summary>Arrive where <paramref name="arrival"/> says once the room is loaded; reload resets the room even if it is the current one (respawn).</summary>
         public Coroutine Enter(string roomId, Func<Room, Vector2> arrival, bool reload) => StartCoroutine(Load(roomId, arrival, reload));
 
+        /// <summary>Unloads the current room and parks the player (back to the title).</summary>
+        public Coroutine Leave() => StartCoroutine(Unload());
+
+        private IEnumerator Unload()
+        {
+            IsLoading = true;
+            _player.GetComponent<Rigidbody2D>().simulated = false;
+            if (Current)
+            {
+                var scene = Current.gameObject.scene;
+                Current = null;
+                SceneManager.SetActiveScene(gameObject.scene); // a scene cannot be unloaded while it is the active one
+                yield return SceneManager.UnloadSceneAsync(scene);
+            }
+            IsLoading = false;
+        }
+
         private static RoomTransition FindDoor(Room room, string doorId) =>
             room.FindAll<RoomTransition>().FirstOrDefault(d => d.Id == doorId) ?? throw new InvalidOperationException($"{room.Id}: no door '{doorId}'.");
 

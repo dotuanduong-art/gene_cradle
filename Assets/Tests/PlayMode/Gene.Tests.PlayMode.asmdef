@@ -1,7 +1,7 @@
 {
     "name": "Gene.Tests.PlayMode",
     "rootNamespace": "",
-    "references": ["Gene.World", "Gene.Evolution", "Unity.InputSystem", "UnityEngine.TestRunner", "UnityEditor.TestRunner", "Gene.Core", "Gene.Player", "Gene.Combat", "Gene.Enemies", "Unity.Cinemachine", "Unity.RenderPipelines.Universal.2D.Runtime"],
+    "references": ["Gene.World", "Gene.Evolution", "Unity.InputSystem", "UnityEngine.TestRunner", "UnityEditor.TestRunner", "Gene.Core", "Gene.Player", "Gene.Combat", "Gene.Enemies", "Gene.UI", "Unity.Cinemachine", "Unity.RenderPipelines.Universal.2D.Runtime"],
     "includePlatforms": [],
     "excludePlatforms": [],
     "allowUnsafeCode": false,

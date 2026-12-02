@@ -6,6 +6,10 @@ namespace Gene.Core
     [DefaultExecutionOrder(-1000)] // before anything that reads Services in Awake
     public sealed class Bootstrapper : MonoBehaviour
     {
-        private void Awake() => Services.Register(new EventBus());
+        private void Awake()
+        {
+            Services.Register(new EventBus());
+            Services.Register(new GamePause());
+        }
     }
 }

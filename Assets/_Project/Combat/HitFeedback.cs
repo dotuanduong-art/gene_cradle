@@ -19,6 +19,7 @@ namespace Gene.Combat
         private MaterialPropertyBlock _block;
         private CinemachineImpulseSource _impulse;
         private EventBus _bus;
+        private GamePause _pause;
 
         public FeedbackSettings Settings => _settings;
 
@@ -31,6 +32,7 @@ namespace Gene.Combat
         private void Start() // after Bootstrapper.Awake registered the bus
         {
             _bus = Services.Get<EventBus>();
+            _pause = Services.Get<GamePause>();
             _bus.Subscribe<Damaged>(OnDamaged);
             CinemachineImpulseManager.Instance.IgnoreTimeScale = true; // shake plays during the freeze, not after it
         }
@@ -38,7 +40,7 @@ namespace Gene.Combat
         private void OnDestroy()
         {
             _bus?.Unsubscribe<Damaged>(OnDamaged);
-            if (_hitstop.TryEnd(float.PositiveInfinity, out var scale)) Time.timeScale = scale; // never leave time frozen
+            if (_hitstop.TryEnd(float.PositiveInfinity, out var scale)) Time.timeScale = _pause.Resolve(scale); // never leave time frozen
         }
 
         private void OnDamaged(Damaged e)
@@ -46,7 +48,7 @@ namespace Gene.Combat
             var now = Time.unscaledTime;
             var duration = Hitstop.FramesToSeconds(_rules.HitstopFrames);
 
-            if (_settings.HitstopEnabled) Time.timeScale = _hitstop.Begin(now, duration, Time.timeScale);
+            if (_settings.HitstopEnabled && !_pause.IsPaused) Time.timeScale = _hitstop.Begin(now, duration, Time.timeScale);
             if (_settings.ShakeEnabled && _settings.ShakeStrength > 0f) _impulse.GenerateImpulseWithForce(_settings.ShakeStrength);
             if (_settings.FlashEnabled && e.Target.TryGetComponent(out SpriteRenderer sr)) Flash(sr, now + duration);
         }
@@ -54,7 +56,7 @@ namespace Gene.Combat
         private void Update()
         {
             var now = Time.unscaledTime;
-            if (_hitstop.TryEnd(now, out var scale)) Time.timeScale = scale;
+            if (_hitstop.TryEnd(now, out var scale)) Time.timeScale = _pause.Resolve(scale); // a pause that began mid-hitstop stays 0
 
             for (var i = _flashes.Count - 1; i >= 0; i--)
             {

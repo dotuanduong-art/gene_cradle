@@ -1,0 +1,123 @@
+using System.IO;
+using Gene.UI;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
+using UnityEngine.UIElements;
+using Object = UnityEngine.Object;
+
+namespace Gene.Editor
+{
+    /// <summary>
+    /// Gene/Build UI: creates the shared PanelSettings (and its theme) if missing, then replaces the "UI" root in Boot.unity with the router,
+    /// the scaler and one GameObject per screen (UIDocument + controller). Safe to run again: the root is rebuilt from scratch.
+    /// A new screen = one BuildXxx method (a call to AddScreen) and one line in Build().
+    /// </summary>
+    public static class UIBuilder
+    {
+        private const string UiDir = "Assets/_Project/UI";
+        private const string BootPath = "Assets/_Project/Scenes/Boot.unity";
+        private const string PanelPath = UiDir + "/PanelSettings_Game.asset";
+        private const string ThemePath = UiDir + "/GameTheme.tss";
+        private const string ControlsPath = "Assets/_Project/Player/GameControls.inputactions";
+        private const string RootName = "UI";
+
+        // Sorting order of the UIDocuments sharing the panel (higher draws on top).
+        public const int OrderHud = 0, OrderMenu = 10, OrderPause = 20, OrderSettings = 30, OrderTitle = 40;
+
+        // Geometry for a new game; the room scene name and its gene cradle Id.
+        private const string StartRoom = "Room_V1_01";
+        private const string StartCradle = "C1";
+
+        [MenuItem("Gene/Build UI")]
+        public static void Build()
+        {
+            var panel = EnsurePanelSettings();
+            var wasOpen = SceneManager.GetSceneByPath(BootPath).isLoaded;
+            var scene = wasOpen ? SceneManager.GetSceneByPath(BootPath) : EditorSceneManager.OpenScene(BootPath, OpenSceneMode.Additive);
+
+            foreach (var old in scene.GetRootGameObjects())
+                if (old.name == RootName) Object.DestroyImmediate(old);
+
+            var root = new GameObject(RootName);
+            SceneManager.MoveGameObjectToScene(root, scene);
+            Set(root.AddComponent<UIRouter>(), ("_controls", AssetDatabase.LoadAssetAtPath<InputActionAsset>(ControlsPath)));
+            Set(root.AddComponent<UIScaler>(), ("_panelSettings", panel));
+
+            BuildTitleFlow(root.transform, panel);
+            BuildPause(root.transform, panel);
+            BuildChapterEnd(root.transform, panel);
+            // UI-2 (HUD), UI-3 (Map, Evolution), UI-4 (Settings): add BuildXxx(root.transform, panel) here.
+
+            EditorSceneManager.MarkSceneDirty(scene);
+            EditorSceneManager.SaveScene(scene);
+            if (!wasOpen) EditorSceneManager.CloseScene(scene, true);
+            Debug.Log("UI built in Boot.unity.");
+        }
+
+        private static void BuildTitleFlow(Transform root, PanelSettings panel)
+        {
+            AddScreen<TitleScreen>(root, panel, "TitleScreen", OrderTitle);
+            var slots = AddScreen<SlotSelectScreen>(root, panel, "SlotSelectScreen", OrderTitle);
+            Set(slots, ("_startRoom", StartRoom), ("_startCradle", StartCradle));
+        }
+
+        private static void BuildPause(Transform root, PanelSettings panel) => AddScreen<PauseScreen>(root, panel, "PauseScreen", OrderPause);
+
+        private static void BuildChapterEnd(Transform root, PanelSettings panel) => AddScreen<ChapterEndScreen>(root, panel, "ChapterEndScreen", OrderMenu);
+
+        /// <summary>One child GameObject with a UIDocument (shared panel, Screens/&lt;name&gt;.uxml) and the controller T.</summary>
+        public static T AddScreen<T>(Transform root, PanelSettings panel, string name, int sortingOrder) where T : UIScreen
+        {
+            var uxml = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>($"{UiDir}/Screens/{name}.uxml")
+                ?? throw new FileNotFoundException($"{UiDir}/Screens/{name}.uxml");
+            var go = new GameObject(name);
+            go.transform.SetParent(root, false);
+            var doc = go.AddComponent<UIDocument>();
+            doc.panelSettings = panel;
+            doc.visualTreeAsset = uxml;
+            doc.sortingOrder = sortingOrder;
+            return go.AddComponent<T>();
+        }
+
+        private static PanelSettings EnsurePanelSettings()
+        {
+            var panel = AssetDatabase.LoadAssetAtPath<PanelSettings>(PanelPath);
+            if (!panel)
+            {
+                panel = ScriptableObject.CreateInstance<PanelSettings>();
+                AssetDatabase.CreateAsset(panel, PanelPath);
+            }
+            // Whole-number scale chosen at runtime by UIScaler so UI pixels match game pixels.
+            panel.scaleMode = PanelScaleMode.ConstantPixelSize;
+            panel.scale = 1f;
+            panel.referenceResolution = new Vector2Int(UIScaler.ReferenceWidth, UIScaler.ReferenceHeight);
+            if (!panel.themeStyleSheet) panel.themeStyleSheet = EnsureTheme();
+            EditorUtility.SetDirty(panel);
+            AssetDatabase.SaveAssets();
+            return panel;
+        }
+
+        private static ThemeStyleSheet EnsureTheme()
+        {
+            if (!File.Exists(ThemePath)) File.WriteAllText(ThemePath, "@import url(\"unity-theme://default\");\n");
+            AssetDatabase.ImportAsset(ThemePath);
+            return AssetDatabase.LoadAssetAtPath<ThemeStyleSheet>(ThemePath);
+        }
+
+        /// <summary>Sets serialized fields by name: strings and object references.</summary>
+        public static void Set(Object target, params (string field, object value)[] values)
+        {
+            var so = new SerializedObject(target);
+            foreach (var (field, value) in values)
+            {
+                var prop = so.FindProperty(field) ?? throw new System.MissingFieldException(target.GetType().Name, field);
+                if (value is string s) prop.stringValue = s;
+                else prop.objectReferenceValue = (Object)value;
+            }
+            so.ApplyModifiedPropertiesWithoutUndo();
+        }
+    }
+}

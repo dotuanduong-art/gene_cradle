@@ -1,0 +1,32 @@
+Key,vi,en
+title.name,Gene Cradle,Gene Cradle
+title.continue,Chơi tiếp,Continue
+title.new,Chơi mới,New game
+title.settings,Cài đặt,Settings
+title.quit,Thoát,Quit
+chapter.ch1,Kỷ Cambri,Cambrian
+slot.heading,Chọn khe lưu,Select a save slot
+slot.title,Khe {0},Slot {0}
+slot.empty,Trống,Empty
+slot.stats,{0} · {1} · {2}% hoàn thành,{0} · {1} · {2}% complete
+slot.noTraits,Chưa có đặc điểm,No traits yet
+slot.back,Quay lại,Back
+slot.confirm,Khe này đã có dữ liệu. Ghi đè?,This slot has a save. Overwrite it?
+slot.confirm.yes,Ghi đè,Overwrite
+slot.confirm.no,Hủy,Cancel
+pause.title,Tạm dừng,Paused
+pause.resume,Tiếp tục,Resume
+pause.settings,Cài đặt,Settings
+pause.title.back,Về tiêu đề,Back to title
+end.title,Kết thúc chapter,Chapter complete
+end.time,Thời gian chơi: {0},Play time: {0}
+end.deaths,Số lần chết: {0},Deaths: {0}
+end.secrets,Bí mật đã tìm: {0},Secrets found: {0}
+end.species,Loài đã gặp: {0},Species seen: {0}
+end.continue,Tiếp tục,Continue
+trait.dorsal_spines.name,Gai lưng,Dorsal spines
+trait.jaw_teeth.name,Hàm răng,Jaw teeth
+trait.mineral_shell.name,Vỏ khoáng,Mineral shell
+trait.soft_body.name,Thân mềm,Soft body
+trait.lateral_line.name,Đường bên,Lateral line
+trait.bioluminescence.name,Đốm phát sáng,Bioluminescence

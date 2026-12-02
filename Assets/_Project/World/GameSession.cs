@@ -38,7 +38,17 @@ namespace Gene.World
         /// <summary>Between death (or loading) and waking at the cradle.</summary>
         public bool IsRespawning => _respawning;
         /// <summary>Folder of the save slots; tests point it elsewhere before starting.</summary>
-        public string SaveDirectory { get; set; }
+        public string SaveDirectory
+        {
+            get => _saveDirectory;
+            set
+            {
+                _saveDirectory = value;
+                _store = null; // the next read opens the new folder (the title may have peeked at the old one)
+            }
+        }
+
+        private string _saveDirectory;
 
         private void Awake()
         {
@@ -72,6 +82,12 @@ namespace Gene.World
 
         public bool SlotExists(int slot) => Store.Exists(slot);
 
+        /// <summary>Reads a slot (or its backup) without starting it; for the slot list.</summary>
+        public bool TryPeek(int slot, out SaveData data) => Store.TryLoad(slot, out data);
+
+        /// <summary>The slot saved last, or -1 when there is none.</summary>
+        public int MostRecentSlot() => Store.MostRecentSlot();
+
         /// <summary>New game in <paramref name="slot"/>, waking at a cradle; overwrites the slot.</summary>
         public Coroutine StartNew(int slot, string cradleRoom, string cradleId) =>
             Begin(slot, new SaveData { ChapterId = ChapterId, CradleRoom = cradleRoom, CradleId = cradleId, MaxHealth = _player.Profile.BaseHealth });
@@ -90,6 +106,13 @@ namespace Gene.World
         public void Save()
         {
             if (IsPlaying) Store.Save(Slot, Data);
+        }
+
+        /// <summary>Saves and leaves the slot (back to the title); the room is unloaded by RoomService.Leave.</summary>
+        public void EndSession()
+        {
+            Save();
+            Slot = -1;
         }
 
         public void RestAt(GeneCradle cradle)
@@ -112,6 +135,7 @@ namespace Gene.World
         private void OnDied(Died e)
         {
             if (!IsPlaying || _respawning || e.Target.gameObject != _player.gameObject) return;
+            Data.Deaths++;
             // Unfilled biomass and unspent DNA stay behind; an older shell is lost (GDD 4.5).
             Data.HasShell = Data.Biomass > 0 || Data.Dna > 0;
             Data.Shell = new GeneShellData

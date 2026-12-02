@@ -1,0 +1,147 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: UI_vi
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: vi
+  m_SharedData: {fileID: 11400000, guid: f7286e99e47708b4f83467472268cebd, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 144311323344896
+    m_Localized: Gene Cradle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 144311365287936
+    m_Localized: "Ch\u01A1i ti\u1EBFp"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 144311365287937
+    m_Localized: "Ch\u01A1i m\u1EDBi"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 144311365287938
+    m_Localized: "C\xE0i \u0111\u1EB7t"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 144311369482240
+    m_Localized: "Tho\xE1t"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 144311369482241
+    m_Localized: "K\u1EF7 Cambri"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 144311369482242
+    m_Localized: "Ch\u1ECDn khe l\u01B0u"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 144311369482243
+    m_Localized: Khe {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 144311369482244
+    m_Localized: "Tr\u1ED1ng"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 144311369482245
+    m_Localized: "{0} \xB7 {1} \xB7 {2}% ho\xE0n th\xE0nh"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 144311369482246
+    m_Localized: "Ch\u01B0a c\xF3 \u0111\u1EB7c \u0111i\u1EC3m"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 144311369482247
+    m_Localized: "Quay l\u1EA1i"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 144311369482248
+    m_Localized: "Khe n\xE0y \u0111\xE3 c\xF3 d\u1EEF li\u1EC7u. Ghi \u0111\xE8?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 144311369482249
+    m_Localized: "Ghi \u0111\xE8"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 144311369482250
+    m_Localized: "H\u1EE7y"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 144311369482251
+    m_Localized: "T\u1EA1m d\u1EEBng"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 144311369482252
+    m_Localized: "Ti\u1EBFp t\u1EE5c"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 144311369482253
+    m_Localized: "C\xE0i \u0111\u1EB7t"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 144311369482254
+    m_Localized: "V\u1EC1 ti\xEAu \u0111\u1EC1"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 144311369482255
+    m_Localized: "K\u1EBFt th\xFAc chapter"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 144311369482256
+    m_Localized: "Th\u1EDDi gian ch\u01A1i: {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 144311369482257
+    m_Localized: "S\u1ED1 l\u1EA7n ch\u1EBFt: {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 144311369482258
+    m_Localized: "B\xED m\u1EADt \u0111\xE3 t\xECm: {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 144311369482259
+    m_Localized: "Lo\xE0i \u0111\xE3 g\u1EB7p: {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 144311369482260
+    m_Localized: "Ti\u1EBFp t\u1EE5c"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 144311369482261
+    m_Localized: "Gai l\u01B0ng"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 144311369482262
+    m_Localized: "H\xE0m r\u0103ng"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 144311369482263
+    m_Localized: "V\u1ECF kho\xE1ng"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 144311369482264
+    m_Localized: "Th\xE2n m\u1EC1m"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 144311369482265
+    m_Localized: "\u0110\u01B0\u1EDDng b\xEAn"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 144311369482266
+    m_Localized: "\u0110\u1ED1m ph\xE1t s\xE1ng"
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []
