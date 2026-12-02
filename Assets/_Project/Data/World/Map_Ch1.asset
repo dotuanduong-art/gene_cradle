@@ -1,0 +1,487 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8c3317ac68fb2e54b91ae51c196ba6bd, type: 3}
+  m_Name: Map_Ch1
+  m_EditorClassIdentifier: Gene.World::Gene.World.MapData
+  _rooms:
+  - Id: Room_V1_01
+    Region: v1
+    ScenePath: Assets/_Project/Scenes/Chapter1/Room_V1_01.unity
+    MapRect:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 40
+      height: 23
+    Doors:
+    - Id: E1
+      TargetRoom: Room_V1_02
+      TargetDoor: W1
+      Requires: []
+    - Id: S1
+      TargetRoom: Room_V2_06
+      TargetDoor: N1
+      Requires: []
+  - Id: Room_V1_02
+    Region: v1
+    ScenePath: Assets/_Project/Scenes/Chapter1/Room_V1_02.unity
+    MapRect:
+      serializedVersion: 2
+      x: 40
+      y: 0
+      width: 60
+      height: 23
+    Doors:
+    - Id: W1
+      TargetRoom: Room_V1_01
+      TargetDoor: E1
+      Requires: []
+    - Id: E1
+      TargetRoom: Room_V1_03
+      TargetDoor: W1
+      Requires: []
+  - Id: Room_V1_03
+    Region: v1
+    ScenePath: Assets/_Project/Scenes/Chapter1/Room_V1_03.unity
+    MapRect:
+      serializedVersion: 2
+      x: 100
+      y: -7
+      width: 60
+      height: 30
+    Doors:
+    - Id: W1
+      TargetRoom: Room_V1_02
+      TargetDoor: E1
+      Requires: []
+    - Id: E1
+      TargetRoom: Room_V1_04
+      TargetDoor: W1
+      Requires: []
+  - Id: Room_V1_04
+    Region: v1
+    ScenePath: Assets/_Project/Scenes/Chapter1/Room_V1_04.unity
+    MapRect:
+      serializedVersion: 2
+      x: 160
+      y: 0
+      width: 40
+      height: 23
+    Doors:
+    - Id: W1
+      TargetRoom: Room_V1_03
+      TargetDoor: E1
+      Requires: []
+    - Id: E1
+      TargetRoom: Room_V1_05
+      TargetDoor: W1
+      Requires: []
+  - Id: Room_V1_05
+    Region: v1
+    ScenePath: Assets/_Project/Scenes/Chapter1/Room_V1_05.unity
+    MapRect:
+      serializedVersion: 2
+      x: 200
+      y: 0
+      width: 50
+      height: 23
+    Doors:
+    - Id: W1
+      TargetRoom: Room_V1_04
+      TargetDoor: E1
+      Requires: []
+    - Id: E1
+      TargetRoom: Room_V1_06
+      TargetDoor: W1
+      Requires: []
+  - Id: Room_V1_06
+    Region: v1
+    ScenePath: Assets/_Project/Scenes/Chapter1/Room_V1_06.unity
+    MapRect:
+      serializedVersion: 2
+      x: 250
+      y: 0
+      width: 40
+      height: 23
+    Doors:
+    - Id: W1
+      TargetRoom: Room_V1_05
+      TargetDoor: E1
+      Requires: []
+    - Id: E1
+      TargetRoom: Room_V2_01
+      TargetDoor: W1
+      Requires: []
+  - Id: Room_V2_01
+    Region: v2
+    ScenePath: Assets/_Project/Scenes/Chapter1/Room_V2_01.unity
+    MapRect:
+      serializedVersion: 2
+      x: 290
+      y: -17
+      width: 40
+      height: 40
+    Doors:
+    - Id: W1
+      TargetRoom: Room_V1_06
+      TargetDoor: E1
+      Requires: []
+    - Id: S1
+      TargetRoom: Room_V2_02
+      TargetDoor: N1
+      Requires:
+      - myomere_dash
+  - Id: Room_V2_02
+    Region: v2
+    ScenePath: Assets/_Project/Scenes/Chapter1/Room_V2_02.unity
+    MapRect:
+      serializedVersion: 2
+      x: 290
+      y: -62
+      width: 40
+      height: 45
+    Doors:
+    - Id: N1
+      TargetRoom: Room_V2_01
+      TargetDoor: S1
+      Requires: []
+    - Id: S1
+      TargetRoom: Room_V2_03
+      TargetDoor: N1
+      Requires: []
+    - Id: E1
+      TargetRoom: Room_V2_S1
+      TargetDoor: W1
+      Requires: []
+  - Id: Room_V2_03
+    Region: v2
+    ScenePath: Assets/_Project/Scenes/Chapter1/Room_V2_03.unity
+    MapRect:
+      serializedVersion: 2
+      x: 290
+      y: -85
+      width: 40
+      height: 23
+    Doors:
+    - Id: N1
+      TargetRoom: Room_V2_02
+      TargetDoor: S1
+      Requires: []
+    - Id: E1
+      TargetRoom: Room_V2_04
+      TargetDoor: W1
+      Requires: []
+  - Id: Room_V2_04
+    Region: v2
+    ScenePath: Assets/_Project/Scenes/Chapter1/Room_V2_04.unity
+    MapRect:
+      serializedVersion: 2
+      x: 330
+      y: -85
+      width: 40
+      height: 23
+    Doors:
+    - Id: W1
+      TargetRoom: Room_V2_03
+      TargetDoor: E1
+      Requires: []
+    - Id: S1
+      TargetRoom: Room_V2_05
+      TargetDoor: N1
+      Requires: []
+  - Id: Room_V2_05
+    Region: v2
+    ScenePath: Assets/_Project/Scenes/Chapter1/Room_V2_05.unity
+    MapRect:
+      serializedVersion: 2
+      x: 330
+      y: -115
+      width: 40
+      height: 30
+    Doors:
+    - Id: N1
+      TargetRoom: Room_V2_04
+      TargetDoor: S1
+      Requires: []
+    - Id: S1
+      TargetRoom: Room_V2_06
+      TargetDoor: N2
+      Requires: []
+  - Id: Room_V2_06
+    Region: v2
+    ScenePath: Assets/_Project/Scenes/Chapter1/Room_V2_06.unity
+    MapRect:
+      serializedVersion: 2
+      x: 280
+      y: -145
+      width: 50
+      height: 30
+    Doors:
+    - Id: N1
+      TargetRoom: Room_V1_01
+      TargetDoor: S1
+      Requires: []
+    - Id: N2
+      TargetRoom: Room_V2_05
+      TargetDoor: S1
+      Requires: []
+    - Id: E1
+      TargetRoom: Room_V3_01
+      TargetDoor: W1
+      Requires: []
+  - Id: Room_V2_S1
+    Region: v2
+    ScenePath: Assets/_Project/Scenes/Chapter1/Room_V2_S1.unity
+    MapRect:
+      serializedVersion: 2
+      x: 330
+      y: -50
+      width: 30
+      height: 23
+    Doors:
+    - Id: W1
+      TargetRoom: Room_V2_02
+      TargetDoor: E1
+      Requires: []
+  - Id: Room_V3_01
+    Region: v3
+    ScenePath: Assets/_Project/Scenes/Chapter1/Room_V3_01.unity
+    MapRect:
+      serializedVersion: 2
+      x: 330
+      y: -175
+      width: 80
+      height: 23
+    Doors:
+    - Id: W1
+      TargetRoom: Room_V2_06
+      TargetDoor: E1
+      Requires: []
+    - Id: E1
+      TargetRoom: Room_V3_02
+      TargetDoor: W1
+      Requires: []
+  - Id: Room_V3_02
+    Region: v3
+    ScenePath: Assets/_Project/Scenes/Chapter1/Room_V3_02.unity
+    MapRect:
+      serializedVersion: 2
+      x: 410
+      y: -182
+      width: 60
+      height: 30
+    Doors:
+    - Id: W1
+      TargetRoom: Room_V3_01
+      TargetDoor: E1
+      Requires: []
+    - Id: E1
+      TargetRoom: Room_V3_03
+      TargetDoor: W1
+      Requires: []
+  - Id: Room_V3_03
+    Region: v3
+    ScenePath: Assets/_Project/Scenes/Chapter1/Room_V3_03.unity
+    MapRect:
+      serializedVersion: 2
+      x: 470
+      y: -182
+      width: 200
+      height: 30
+    Doors:
+    - Id: W1
+      TargetRoom: Room_V3_02
+      TargetDoor: E1
+      Requires: []
+    - Id: E1
+      TargetRoom: Room_V3_04
+      TargetDoor: W1
+      Requires: []
+  - Id: Room_V3_04
+    Region: v3
+    ScenePath: Assets/_Project/Scenes/Chapter1/Room_V3_04.unity
+    MapRect:
+      serializedVersion: 2
+      x: 670
+      y: -182
+      width: 30
+      height: 30
+    Doors:
+    - Id: W1
+      TargetRoom: Room_V3_03
+      TargetDoor: E1
+      Requires: []
+    - Id: S1
+      TargetRoom: Room_V3_05
+      TargetDoor: N1
+      Requires:
+      - burrow
+  - Id: Room_V3_05
+    Region: v3
+    ScenePath: Assets/_Project/Scenes/Chapter1/Room_V3_05.unity
+    MapRect:
+      serializedVersion: 2
+      x: 665
+      y: -212
+      width: 40
+      height: 30
+    Doors:
+    - Id: N1
+      TargetRoom: Room_V3_04
+      TargetDoor: S1
+      Requires: []
+    - Id: E1
+      TargetRoom: Room_V4_01
+      TargetDoor: W1
+      Requires: []
+  - Id: Room_V4_01
+    Region: v4
+    ScenePath: Assets/_Project/Scenes/Chapter1/Room_V4_01.unity
+    MapRect:
+      serializedVersion: 2
+      x: 705
+      y: -212
+      width: 50
+      height: 23
+    Doors:
+    - Id: W1
+      TargetRoom: Room_V3_05
+      TargetDoor: E1
+      Requires: []
+    - Id: E1
+      TargetRoom: Room_V4_02
+      TargetDoor: W1
+      Requires: []
+  - Id: Room_V4_02
+    Region: v4
+    ScenePath: Assets/_Project/Scenes/Chapter1/Room_V4_02.unity
+    MapRect:
+      serializedVersion: 2
+      x: 755
+      y: -212
+      width: 40
+      height: 23
+    Doors:
+    - Id: W1
+      TargetRoom: Room_V4_01
+      TargetDoor: E1
+      Requires: []
+    - Id: E1
+      TargetRoom: Room_V4_03
+      TargetDoor: W1
+      Requires: []
+  - Id: Room_V4_03
+    Region: v4
+    ScenePath: Assets/_Project/Scenes/Chapter1/Room_V4_03.unity
+    MapRect:
+      serializedVersion: 2
+      x: 795
+      y: -219
+      width: 40
+      height: 30
+    Doors:
+    - Id: W1
+      TargetRoom: Room_V4_02
+      TargetDoor: E1
+      Requires: []
+    - Id: E1
+      TargetRoom: Room_V4_04
+      TargetDoor: W1
+      Requires: []
+  - Id: Room_V4_04
+    Region: v4
+    ScenePath: Assets/_Project/Scenes/Chapter1/Room_V4_04.unity
+    MapRect:
+      serializedVersion: 2
+      x: 835
+      y: -212
+      width: 40
+      height: 23
+    Doors:
+    - Id: W1
+      TargetRoom: Room_V4_03
+      TargetDoor: E1
+      Requires: []
+    - Id: E1
+      TargetRoom: Room_V4_05
+      TargetDoor: W1
+      Requires: []
+  - Id: Room_V4_05
+    Region: v4
+    ScenePath: Assets/_Project/Scenes/Chapter1/Room_V4_05.unity
+    MapRect:
+      serializedVersion: 2
+      x: 875
+      y: -219
+      width: 120
+      height: 30
+    Doors:
+    - Id: W1
+      TargetRoom: Room_V4_04
+      TargetDoor: E1
+      Requires: []
+    - Id: E1
+      TargetRoom: Room_V5_01
+      TargetDoor: W1
+      Requires:
+      - extended_gills
+  - Id: Room_V5_01
+    Region: v5
+    ScenePath: Assets/_Project/Scenes/Chapter1/Room_V5_01.unity
+    MapRect:
+      serializedVersion: 2
+      x: 995
+      y: -249
+      width: 30
+      height: 60
+    Doors:
+    - Id: W1
+      TargetRoom: Room_V4_05
+      TargetDoor: E1
+      Requires: []
+    - Id: S1
+      TargetRoom: Room_V5_02
+      TargetDoor: N1
+      Requires:
+      - extended_gills
+  - Id: Room_V5_02
+    Region: v5
+    ScenePath: Assets/_Project/Scenes/Chapter1/Room_V5_02.unity
+    MapRect:
+      serializedVersion: 2
+      x: 995
+      y: -272
+      width: 30
+      height: 23
+    Doors:
+    - Id: N1
+      TargetRoom: Room_V5_01
+      TargetDoor: S1
+      Requires: []
+    - Id: E1
+      TargetRoom: Room_V5_03
+      TargetDoor: W1
+      Requires: []
+  - Id: Room_V5_03
+    Region: v5
+    ScenePath: Assets/_Project/Scenes/Chapter1/Room_V5_03.unity
+    MapRect:
+      serializedVersion: 2
+      x: 1025
+      y: -294
+      width: 80
+      height: 45
+    Doors:
+    - Id: W1
+      TargetRoom: Room_V5_02
+      TargetDoor: E1
+      Requires: []

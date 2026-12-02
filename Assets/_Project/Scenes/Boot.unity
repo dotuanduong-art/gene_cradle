@@ -344,7 +344,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fa2b7651df3b6e0428efc3585918e5c9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Gene.World::Gene.World.RoomService
-  _map: {fileID: 0}
+  _map: {fileID: 11400000, guid: 499c0fd29381bb04fb5f1989931477c8, type: 2}
   _player: {fileID: 1864961219}
   _camera: {fileID: 659033858}
   _confiner: {fileID: 659033862}
