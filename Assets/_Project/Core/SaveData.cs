@@ -32,6 +32,19 @@ namespace Gene.Core
         public GeneShellData Shell = new();
         public float PlayTimeSeconds;
         public int Deaths;
+        /// <summary>Kills per species as "id:count" (see SpeciesLog); a species with a kill is also in SeenSpecies.</summary>
+        public List<string> KillCounts = new();
+        public List<MapPin> Pins = new();
+    }
+
+    /// <summary>A pin the player placed on the map (UIUX 3). Kind indexes the six pin kinds; Position is in map units.</summary>
+    [Serializable]
+    public sealed class MapPin
+    {
+        public string Chapter;
+        public string Room;
+        public Vector2 Position;
+        public int Kind;
     }
 
     [Serializable]

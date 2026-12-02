@@ -1,0 +1,27 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/_Project/UI/Styles/UI.uss" />
+    <Style src="project://database/Assets/_Project/UI/Styles/MapMenus.uss" />
+    <ui:VisualElement class="screen overlay">
+        <ui:Label text="#evo.title" class="heading" style="margin-bottom: 0px;" />
+        <ui:Label name="dna" class="text" />
+        <ui:VisualElement class="evo-row">
+            <ui:VisualElement name="body" class="evo-body">
+                <ui:VisualElement name="body-image" class="evo-body-image" />
+                <ui:Label name="slot-0" class="evo-slot" />
+                <ui:Label name="slot-1" class="evo-slot" />
+                <ui:Label name="slot-2" class="evo-slot" />
+            </ui:VisualElement>
+            <ui:VisualElement name="trait-list" class="evo-trait-list" />
+        </ui:VisualElement>
+        <ui:VisualElement class="evo-detail">
+            <ui:Label name="trait-bio" class="evo-bio" />
+            <ui:VisualElement name="stat-list" />
+            <ui:Label name="action" class="evo-action" />
+            <ui:VisualElement class="hold-bar">
+                <ui:VisualElement name="hold-fill" class="hold-fill" />
+            </ui:VisualElement>
+            <ui:Label name="abilities" class="text-small" />
+        </ui:VisualElement>
+        <ui:Label text="#evo.hint" class="text-small" />
+    </ui:VisualElement>
+</ui:UXML>

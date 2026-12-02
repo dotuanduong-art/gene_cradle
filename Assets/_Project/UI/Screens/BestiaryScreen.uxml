@@ -1,0 +1,24 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/_Project/UI/Styles/UI.uss" />
+    <Style src="project://database/Assets/_Project/UI/Styles/MapMenus.uss" />
+    <ui:VisualElement class="screen overlay">
+        <ui:Label text="#bestiary.title" class="heading" style="margin-bottom: 4px;" />
+        <ui:VisualElement class="tab-row">
+            <ui:Label name="tab-0" text="#bestiary.tab.creatures" class="tab" />
+            <ui:Label name="tab-1" text="#bestiary.tab.reliefs" class="tab" />
+            <ui:Label name="tab-2" text="#bestiary.tab.memories" class="tab" />
+        </ui:VisualElement>
+        <ui:VisualElement name="page-row" class="page-row">
+            <ui:ScrollView name="species-list" class="species-list" />
+            <ui:VisualElement name="species-page" class="species-page">
+                <ui:VisualElement name="species-image" class="species-image" />
+                <ui:Label name="species-name" class="species-name" />
+                <ui:Label name="species-period" class="text-small" />
+                <ui:Label name="species-kills" class="text-small" />
+                <ui:Label name="species-desc" class="species-desc" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:Label name="empty-state" text="#bestiary.empty" class="text" style="display:none" />
+        <ui:Label text="#bestiary.hint" class="text-small" />
+    </ui:VisualElement>
+</ui:UXML>

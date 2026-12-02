@@ -1,0 +1,160 @@
+/* Styles of the map, bestiary and evolution screens (UI-3). Layout is drawn for 640x360 UI pixels. Text sizes are multiples of 8. */
+
+.map-area {
+    width: 480px;
+    height: 216px;
+    background-color: rgba(8, 16, 24, 0.9);
+    border-width: 1px;
+    border-color: rgba(143, 227, 255, 0.4);
+}
+
+.tab-row {
+    flex-direction: row;
+    margin-bottom: 8px;
+}
+
+.tab {
+    width: 120px;
+    padding: 2px 0;
+    font-size: 16px;
+    -unity-text-align: middle-center;
+    color: rgb(168, 184, 198);
+    border-bottom-width: 1px;
+    border-color: rgba(143, 227, 255, 0);
+}
+
+.tab.active {
+    color: rgb(143, 227, 255);
+    border-color: rgb(143, 227, 255);
+}
+
+.page-row {
+    flex-direction: row;
+    width: 520px;
+    height: 240px;
+}
+
+.species-list {
+    width: 160px;
+    height: 240px;
+}
+
+.species-btn {
+    width: 152px;
+    font-size: 16px;
+}
+
+.species-page {
+    flex-grow: 1;
+    margin-left: 16px;
+    align-items: flex-start;
+}
+
+.species-image {
+    width: 64px;
+    height: 64px;
+    -unity-background-scale-mode: scale-to-fit;
+    margin-bottom: 8px;
+}
+
+.species-name {
+    font-size: 16px;
+    color: rgb(143, 227, 255);
+    -unity-font-style: italic;
+}
+
+.species-desc {
+    font-size: 16px;
+    white-space: normal;
+    width: 330px;
+    margin-top: 8px;
+}
+
+.evo-row {
+    flex-direction: row;
+    align-items: flex-start;
+}
+
+.evo-body {
+    width: 224px;
+    height: 160px;
+    margin-right: 16px;
+}
+
+.evo-body-image {
+    position: absolute;
+    left: 80px;
+    top: 48px;
+    width: 64px;
+    height: 64px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.evo-slot {
+    position: absolute;
+    width: 80px;
+    font-size: 8px;
+    white-space: normal;
+    -unity-text-align: middle-center;
+    color: rgb(232, 240, 247);
+    border-width: 1px;
+    border-color: rgba(143, 227, 255, 0.5);
+    background-color: rgba(31, 52, 71, 0.9);
+}
+
+.evo-trait-list {
+    width: 240px;
+}
+
+.evo-trait {
+    width: 240px;
+    height: 16px;
+    margin: 1px 0;
+    font-size: 8px;
+}
+
+.evo-detail {
+    width: 480px;
+    margin-top: 8px;
+    align-items: flex-start;
+}
+
+.evo-bio {
+    font-size: 8px;
+    white-space: normal;
+    width: 480px;
+    color: rgb(168, 184, 198);
+}
+
+.stat-better {
+    font-size: 8px;
+    color: rgb(127, 214, 128);
+}
+
+.stat-worse {
+    font-size: 8px;
+    color: rgb(217, 67, 75);
+}
+
+.evo-action {
+    font-size: 8px;
+    margin-top: 4px;
+    color: rgb(143, 227, 255);
+}
+
+.evo-action.dim {
+    opacity: 0.4;
+}
+
+.hold-bar {
+    width: 240px;
+    height: 4px;
+    margin-top: 2px;
+    background-color: rgb(31, 52, 71);
+}
+
+.hold-fill {
+    width: 0;
+    height: 4px;
+    background-color: rgb(143, 227, 255);
+}
