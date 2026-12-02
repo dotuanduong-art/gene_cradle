@@ -16,7 +16,7 @@ namespace Gene.World
 
         private void Start()
         {
-            if (!Services.Get<EvolutionService>().Data.OpenedDoors.Contains(_id)) return;
+            if (string.IsNullOrEmpty(_id) || !Services.Get<EvolutionService>().Data.OpenedDoors.Contains(_id)) return;
             _open = true;
             _blocker.SetActive(false);
         }
@@ -27,7 +27,7 @@ namespace Gene.World
             _open = true;
             _blocker.SetActive(false);
             var data = Services.Get<EvolutionService>().Data;
-            if (!data.OpenedDoors.Contains(_id)) data.OpenedDoors.Add(_id);
+            if (!string.IsNullOrEmpty(_id) && !data.OpenedDoors.Contains(_id)) data.OpenedDoors.Add(_id);
             Services.Get<GameSession>().Save();
         }
     }
