@@ -231,6 +231,8 @@ namespace Gene.Tests.EditMode
             Assert.AreEqual(1f, rules.IsoxysShellTime);
             Assert.AreEqual(3, rules.WiwaxiaScaleArmor);
             Assert.AreEqual(2f, rules.VauxiaPullSpeed);
+            Assert.AreEqual(5f, rules.CtenophoreLureRadius);
+            Assert.AreEqual(1.5f, rules.CtenophoreLureKeep);
 
             var flock = Load<FlockSettings>("Enemies/FlockSettings.asset");
             Assert.AreEqual(2f, flock.NeighborRadius);
