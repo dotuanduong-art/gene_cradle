@@ -1,5 +1,9 @@
 using System.IO;
 using Gene.Combat;
+using System.Linq;
+using Gene.Combat;
+using Gene.Core;
+using Gene.Player;
 using Gene.UI;
 using Gene.World;
 using UnityEditor;
@@ -25,6 +29,7 @@ namespace Gene.Editor
         private const string ThemePath = UiDir + "/GameTheme.tss";
         private const string ControlsPath = "Assets/_Project/Player/GameControls.inputactions";
         private const string RootName = "UI";
+        private const string AssistPath = "Assets/_Project/Data/Settings/AssistRules.asset";
 
         // Sorting order of the UIDocuments sharing the panel (higher draws on top).
         public const int OrderHud = 0, OrderMenu = 10, OrderPause = 20, OrderSettings = 30, OrderTitle = 40;
@@ -54,6 +59,7 @@ namespace Gene.Editor
             // UI-2 (HUD), UI-3 (Map, Evolution), UI-4 (Settings): add BuildXxx(root.transform, panel) here.
             BuildHud(root.transform, panel);
             BuildMapMenus(root.transform, panel);
+            BuildSettings(root, panel, scene);
 
             EditorSceneManager.MarkSceneDirty(scene);
             EditorSceneManager.SaveScene(scene);
@@ -69,6 +75,33 @@ namespace Gene.Editor
         }
 
         private static void BuildPause(Transform root, PanelSettings panel) => AddScreen<PauseScreen>(root, panel, "PauseScreen", OrderPause);
+
+        // The settings service (applies options to the player, feedback and time) and the Settings screen.
+        private static void BuildSettings(GameObject root, PanelSettings panel, Scene scene)
+        {
+            var player = scene.GetRootGameObjects().Select(g => g.GetComponentInChildren<PlayerController>(true)).FirstOrDefault(c => c)
+                ?? throw new System.InvalidOperationException("No PlayerController in Boot.");
+            var feedback = scene.GetRootGameObjects().Select(g => g.GetComponentInChildren<HitFeedback>(true)).FirstOrDefault(c => c)
+                ?? throw new System.InvalidOperationException("No HitFeedback in Boot.");
+            Set(root.AddComponent<SettingsService>(),
+                ("_controls", AssetDatabase.LoadAssetAtPath<InputActionAsset>(ControlsPath)), ("_feedback", feedback.Settings), ("_assist", EnsureAssistRules()),
+                ("_playerHealth", player.GetComponent<Health>()), ("_playerOxygen", player.GetComponent<PlayerOxygen>()));
+            AddScreen<SettingsScreen>(root.transform, panel, "SettingsScreen", OrderSettings);
+        }
+
+        // Values from UIUX section 4: damage taken 50%, game speed 70%. Written once; later edits to the asset are kept.
+        private static AssistRules EnsureAssistRules()
+        {
+            var rules = AssetDatabase.LoadAssetAtPath<AssistRules>(AssistPath);
+            if (rules) return rules;
+            rules = ScriptableObject.CreateInstance<AssistRules>();
+            var so = new SerializedObject(rules);
+            so.FindProperty("_damageTakenScale").floatValue = 0.5f;
+            so.FindProperty("_slowGameScale").floatValue = 0.7f;
+            so.ApplyModifiedPropertiesWithoutUndo();
+            AssetDatabase.CreateAsset(rules, AssistPath);
+            return rules;
+        }
 
         private static void BuildChapterEnd(Transform root, PanelSettings panel) => AddScreen<ChapterEndScreen>(root, panel, "ChapterEndScreen", OrderMenu);
 

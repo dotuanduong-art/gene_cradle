@@ -159,3 +159,49 @@ ability.myomere_dash.name,Bứt cơ,Myomere dash
 ability.compound_eye.name,Mắt kép,Compound eye
 ability.burrow.name,Đào bùn,Mud burrow
 ability.extended_gills.name,Mang mở rộng,Extended gills
+settings.title,Cài đặt,Settings
+settings.hint,Trái/phải: đổi giá trị. Q/E: đổi nhóm.,Left/right: change value. Q/E: switch group.
+settings.back,Quay lại,Back
+settings.group.audio,Âm thanh,Audio
+settings.group.video,Hình ảnh,Video
+settings.group.controls,Điều khiển,Controls
+settings.group.language,Ngôn ngữ,Language
+settings.group.assist,Hỗ trợ,Assist
+settings.on,Bật,On
+settings.off,Tắt,Off
+settings.unlimited,Không giới hạn,Unlimited
+settings.press.key,Nhấn phím...,Press a key...
+settings.master,Âm lượng chung,Master volume
+settings.music,Nhạc,Music
+settings.sfx,Hiệu ứng,Effects
+settings.ambient,Âm nền,Ambient
+settings.subtitles,Phụ đề âm thanh,Sound subtitles
+settings.fullscreen,Toàn màn hình,Fullscreen
+settings.resolution,Độ phân giải,Resolution
+settings.vsync,VSync,VSync
+settings.fps,Giới hạn FPS,FPS cap
+settings.shake,Rung màn,Screen shake
+settings.flash,Nháy sáng,Flashes
+settings.rumble,Rung tay cầm,Controller rumble
+settings.holddash,Giữ để dash,Hold to dash
+settings.resetkeys,Đặt lại phím,Reset keys
+settings.key.Move.Up,Di chuyển lên,Move up
+settings.key.Move.Down,Di chuyển xuống,Move down
+settings.key.Move.Left,Di chuyển trái,Move left
+settings.key.Move.Right,Di chuyển phải,Move right
+settings.key.Bite,Cắn,Bite
+settings.key.Dash,Dash,Dash
+settings.key.Pause,Tạm dừng,Pause
+settings.key.Map,Bản đồ,Map
+settings.key.Interact,Tương tác,Interact
+settings.language,Ngôn ngữ,Language
+settings.lang.vi,Tiếng Việt,Tiếng Việt
+settings.lang.en,English,English
+settings.halfdamage,Nhận một nửa sát thương,Take half damage
+settings.oxygenoff,Tắt đồng hồ oxy và cái lạnh,No oxygen or cold timer
+settings.slow,Làm chậm game (70%),Slow game (70%)
+settings.colorblind,Chế độ màu,Colour mode
+settings.cb.0,Tắt,Off
+settings.cb.1,Mù màu đỏ,Protanopia
+settings.cb.2,Mù màu lục,Deuteranopia
+settings.cb.3,Mù màu lam,Tritanopia
