@@ -24,6 +24,8 @@ namespace Gene.Core
         public List<string> DefeatedBosses = new();
         public List<string> ExploredRooms = new();
         public List<string> CollectedSecrets = new();
+        /// <summary>Light doors (LightDoor) that were opened; they stay open.</summary>
+        public List<string> OpenedDoors = new();
         public List<string> SeenSpecies = new();
         /// <summary>Hearts gained from biomass per region Id ("v1:2"); capped per region.</summary>
         public List<string> RegionHearts = new();

@@ -73,6 +73,8 @@ namespace Gene.Tests.EditMode
             "Isoxys shell,1,isoxys_shell_time\n" +
             "Wiwaxia armor,3,wiwaxia_scale_armor\n" +
             "Vauxia pull,2,vauxia_pull_speed\n" +
+            "Lure radius,5,ctenophore_lure_radius\n" +
+            "Lure keep,1.5,ctenophore_lure_keep\n" +
             "Charge factor,2.5,boss_charge_speed_factor\n" +
             "Grab hold,1.5,grab_hold_time\n" +
             "Grab presses,6,grab_escape_presses\n" +
@@ -231,6 +233,8 @@ namespace Gene.Tests.EditMode
             Assert.AreEqual(1f, rules.IsoxysShellTime);
             Assert.AreEqual(3, rules.WiwaxiaScaleArmor);
             Assert.AreEqual(2f, rules.VauxiaPullSpeed);
+            Assert.AreEqual(5f, rules.CtenophoreLureRadius);
+            Assert.AreEqual(1.5f, rules.CtenophoreLureKeep);
 
             var flock = Load<FlockSettings>("Enemies/FlockSettings.asset");
             Assert.AreEqual(2f, flock.NeighborRadius);

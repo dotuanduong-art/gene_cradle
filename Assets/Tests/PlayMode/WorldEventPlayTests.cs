@@ -1,4 +1,5 @@
 using System.Collections;
+using System.IO;
 using Gene.Combat;
 using Gene.Core;
 using Gene.Enemies;
@@ -202,6 +203,40 @@ namespace Gene.Tests.PlayMode
             Jelly(jelly, Origin + Vector2.right * 10f);
             yield return Steps(5);
             Assert.IsFalse(blocker.activeSelf);
+        }
+
+        [UnityTest]
+        public IEnumerator LightDoor_StaysOpen_AfterASaveReload()
+        {
+            var session = Services.Get<GameSession>();
+            var dir = Path.Combine(Path.GetTempPath(), "GeneLightDoor_" + System.Guid.NewGuid().ToString("N"));
+            session.SaveDirectory = dir;
+#if UNITY_EDITOR
+            Services.Get<RoomService>().Map = UnityEditor.AssetDatabase.LoadAssetAtPath<MapData>("Assets/_Project/Scenes/Dev/Rooms/Map_Test.asset");
+#endif
+            yield return session.StartNew(0, "Room_Test_01", "C1");
+            try
+            {
+                var plate = Spawn<LightPlate>(Origin, Vector2.one * 2f, true);
+                var blocker = Plain("Blocker", Origin + Vector2.up * 10f);
+                Spawn<LightDoor>(Origin + Vector2.up * 10f, Vector2.one, true, ("_id", "light_T"), ("_plates", new[] { plate }), ("_blocker", blocker));
+                Jelly(Make<EnemyData>(("_id", "ctenophore"), ("_maxHealth", 10), ("_speed", 0f), ("_detectRange", 0f), ("_knockbackFactor", 0f)), Origin);
+                yield return Steps(5);
+                Assert.IsFalse(blocker.activeSelf, "lit");
+
+                yield return session.Continue(0); // reads the slot back from disk
+                CollectionAssert.Contains(session.Data.OpenedDoors, "light_T");
+
+                var unlit = Spawn<LightPlate>(Origin + Vector2.right * 30f, Vector2.one, true);
+                var blocker2 = Plain("Blocker2", Origin + Vector2.up * 20f);
+                Spawn<LightDoor>(Origin + Vector2.up * 20f, Vector2.one, true, ("_id", "light_T"), ("_plates", new[] { unlit }), ("_blocker", blocker2));
+                yield return Steps(3);
+                Assert.IsFalse(blocker2.activeSelf, "opened from the save on Start, plates unlit");
+            }
+            finally
+            {
+                if (Directory.Exists(dir)) Directory.Delete(dir, true);
+            }
         }
 
         private void Jelly(EnemyData data, Vector2 at)

@@ -13,6 +13,8 @@ namespace Gene.Enemies
         [SerializeField] private float _isoxysShellTime;
         [SerializeField] private int _wiwaxiaScaleArmor;
         [SerializeField] private float _vauxiaPullSpeed;
+        [SerializeField] private float _ctenophoreLureRadius;
+        [SerializeField] private float _ctenophoreLureKeep;
 
         /// <summary>Base push speed, scaled by EnemyData.KnockbackFactor.</summary>
         public float KnockbackSpeed => _knockbackSpeed;
@@ -26,5 +28,9 @@ namespace Gene.Enemies
         public int WiwaxiaScaleArmor => _wiwaxiaScaleArmor;
         /// <summary>unit/s a Vauxia drags the player in its detect range.</summary>
         public float VauxiaPullSpeed => _vauxiaPullSpeed;
+        /// <summary>Tiles within which a Ctenophore drifts after the player (light puzzle, LDD_Ch1 6.3).</summary>
+        public float CtenophoreLureRadius => _ctenophoreLureRadius;
+        /// <summary>Tiles from the player at which a lured Ctenophore stops.</summary>
+        public float CtenophoreLureKeep => _ctenophoreLureKeep;
     }
 }

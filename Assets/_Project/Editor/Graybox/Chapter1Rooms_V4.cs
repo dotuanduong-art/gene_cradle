@@ -35,11 +35,11 @@ namespace Gene.Editor
             Markers = { "TODO_PentaradialVariants" },
         };
 
-        // Light puzzle: dark room; the Ctenophore at the west must be led down into the plate pit, which lights the door (L) in the east corridor.
+        // Light puzzle: dark room; the Ctenophore at the west must be led down into the plate pit (the whole 5x2 pit is the plate), which lights the door (L) in the east corridor.
         private static RoomDef V4_03() => new("V4_03", 795, -219, new RoomCanvas(40, 30).Floor(2, 3, 7).Ceiling(1, 3, 8)
             .Fill(8, 1, 3, 9, '#').Fill(20, 12, 3, 10, '#').Fill(26, 1, 3, 7, '#')
             .Fill(34, 14, 5, 3, '#').Fill(34, 20, 5, 3, '#')
-            .Fill(12, 27, 5, 2, '.').Fill(14, 28, 1, 1, 'P')
+            .Fill(12, 27, 5, 2, '.').Fill(12, 27, 5, 2, 'P')
             .Fill(36, 17, 1, 3, 'L')
             .Fill(5, 12, 1, 1, 'e')
             .Rows())

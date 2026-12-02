@@ -34,7 +34,7 @@ namespace Gene.Enemies
         public EnemyData Data => _data;
         /// <summary>The player body last seen; cleared LoseTargetTime after it was lost.</summary>
         public Hurtbox Target { get; private set; }
-        public Vector2 Home { get; private set; }
+        public Vector2 Home { get; protected set; }
         protected Rigidbody2D Body { get; private set; }
         protected float Speed => _data.Speed;
         protected EnemyRules Rules => _rules;

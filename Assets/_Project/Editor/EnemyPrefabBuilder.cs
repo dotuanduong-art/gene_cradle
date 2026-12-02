@@ -101,6 +101,7 @@ namespace Gene.Editor
                 "Ottoia" => go.AddComponent<Ottoia>(),
                 "Hallucigenia" => go.AddComponent<Hallucigenia>(),
                 "Wiwaxia" => go.AddComponent<Wiwaxia>(),
+                "Ctenophore" => go.AddComponent<Ctenophore>(),
                 _ => go.AddComponent<Enemy>(),
             };
             Assign(enemy, ("_data", data), ("_rules", rules), ("_patrolRadius", s.Patrol));

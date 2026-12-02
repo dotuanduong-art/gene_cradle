@@ -131,7 +131,8 @@ namespace Gene.Editor
                 ("_knockbackSpeed", ai.GetFloat("enemy_knockback_speed", Value)), ("_knockbackTime", ai.GetFloat("enemy_knockback_time", Value)),
                 ("_stunTime", ai.GetFloat("stun_time", Value)), ("_loseTargetTime", ai.GetFloat("lose_target_time", Value)),
                 ("_isoxysShellTime", ai.GetFloat("isoxys_shell_time", Value)), ("_wiwaxiaScaleArmor", ai.GetInt("wiwaxia_scale_armor", Value)),
-                ("_vauxiaPullSpeed", ai.GetFloat("vauxia_pull_speed", Value)));
+                ("_vauxiaPullSpeed", ai.GetFloat("vauxia_pull_speed", Value)),
+                ("_ctenophoreLureRadius", ai.GetFloat("ctenophore_lure_radius", Value)), ("_ctenophoreLureKeep", ai.GetFloat("ctenophore_lure_keep", Value)));
             WriteAsset<FlockSettings>(enemyDir + "/FlockSettings.asset",
                 ("_neighborRadius", ai.GetFloat("flock_neighbor_radius", Value)), ("_separationDistance", ai.GetFloat("flock_separation_distance", Value)),
                 ("_separationWeight", ai.GetFloat("flock_separation_weight", Value)), ("_alignmentWeight", ai.GetFloat("flock_alignment_weight", Value)),
