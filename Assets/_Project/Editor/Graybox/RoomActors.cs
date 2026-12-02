@@ -24,7 +24,7 @@ namespace Gene.Editor
                 sr.sortingOrder = -5;
                 var box = go.AddComponent<BoxCollider2D>();
                 box.isTrigger = true;
-                box.size = new Vector2(2f, 1.5f);
+                box.size = new Vector2(1f, 1.5f);
                 Set(go.AddComponent<GeneCradle>(), ("_id", d.Cradles[i]));
                 // The jade grooves pulse over four frames (about one breath) and the pod lights the water around it.
                 AddClip(go.AddComponent<Gene.Visuals.SpriteFlipbook>(), "Pulse", 4f, true, Enumerable.Range(0, 4).Select(f => Placeholder($"PH_Deco_Cradle_{f}")).ToArray());

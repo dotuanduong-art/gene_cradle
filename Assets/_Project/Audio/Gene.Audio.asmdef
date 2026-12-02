@@ -1,7 +1,7 @@
 {
     "name": "Gene.Audio",
     "rootNamespace": "",
-    "references": ["Gene.Core", "Gene.Combat", "Gene.Enemies", "Gene.Player", "Gene.World"],
+    "references": ["Gene.Core", "Gene.Combat", "Gene.Enemies", "Gene.Player"],
     "includePlatforms": [],
     "excludePlatforms": [],
     "allowUnsafeCode": false,
